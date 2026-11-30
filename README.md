@@ -51,6 +51,7 @@
 - **367 raster icons.** The catalog combines 342 era variants with 25 exact icons for popular third-party apps.
 - **Broad app coverage.** 671 component mappings connect the artwork to common Android apps and system tools.
 - **Android themed icons.** Every catalog icon includes a monochrome vector and a transparent glyph variant.
+- **Shape preview.** The Preview Icon Shapes card shows every era cropped the way launchers crop icons, from squircle and circle to teardrop.
 - **Six original wallpapers.** Each included background was designed for this pack and works offline.
 - **No ads or tracking.** There are no analytics SDKs, in-app purchases, or license checks.
 

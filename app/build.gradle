@@ -129,6 +129,7 @@ android {
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
+        test.java.srcDirs += 'src/test/kotlin'
         main.res.srcDir generatedSvgResDir
     }
 
@@ -229,4 +230,5 @@ dependencies {
     implementation(Libs.blueprint) {
         transitive = true
     }
+    testImplementation(Libs.junit)
 }

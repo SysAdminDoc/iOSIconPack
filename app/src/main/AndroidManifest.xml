@@ -169,6 +169,23 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ShapePreviewActivity"
+            android:exported="true"
+            android:label="@string/shape_preview_title"
+            android:theme="@android:style/Theme.Material.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="preview"
+                    android:scheme="iosiconpack" />
+            </intent-filter>
+        </activity>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileProvider"

@@ -9,4 +9,11 @@
     <string name="launcher_apply_unavailable">Could not open %1$s. Install the launcher or choose iOS Icon Pack in its icon settings.</string>
     <string name="launcher_apply_unavailable_report">Could not open %1$s. Launcher diagnostics were copied for a bug report. Install the launcher or choose iOS Icon Pack in its icon settings.</string>
     <string name="launcher_apply_unknown_report">This launcher shortcut is not available. Launcher diagnostics were copied for a bug report.</string>
+    <string name="shape_preview_title">Preview Icon Shapes</string>
+    <string name="shape_preview_subtitle">See how the icons look when your launcher crops them to a shape.</string>
+    <string name="shape_preview_squircle">Squircle</string>
+    <string name="shape_preview_circle">Circle</string>
+    <string name="shape_preview_rounded">Rounded square</string>
+    <string name="shape_preview_square">Square</string>
+    <string name="shape_preview_teardrop">Teardrop</string>
 </resources>
