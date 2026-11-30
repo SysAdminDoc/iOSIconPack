@@ -2399,6 +2399,24 @@ def _issue_labels(issue: dict[str, object]) -> set[str]:
     return names
 
 
+# Android needs two or more dot-separated segments, each starting with a letter.
+ANDROID_PACKAGE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$")
+
+
+def _is_icon_request(issue: dict[str, object]) -> bool:
+    """True for the icon request form, labeled or not.
+
+    GitHub drops a form's `icon-request` label when the repo has no label by
+    that name, so the form's title prefix and field headings count too.
+    """
+    if "icon-request" in _issue_labels(issue):
+        return True
+    if str(issue.get("title") or "").strip().lower().startswith("[icon]"):
+        return True
+    headings = {line.strip().lower() for line in str(issue.get("body") or "").splitlines()}
+    return {"### app name", "### package name"} <= headings
+
+
 def _normalize_issue(issue: dict[str, object]) -> dict[str, object]:
     body = str(issue.get("body") or "")
     package_name = _issue_field(body, "Package name")
@@ -2437,13 +2455,13 @@ def _fetch_icon_request_issues(repo: str, errors: list[str]) -> list[dict[str, o
     issues: list[dict[str, object]] = []
     page = 1
     while True:
-        endpoint = f"issues?state=open&labels=icon-request&per_page=100&page={page}"
+        endpoint = f"issues?state=open&per_page=100&page={page}"
         data = _github_json(repo, endpoint, errors)
         if not isinstance(data, list):
             break
         page_issues = [
             item for item in data
-            if isinstance(item, dict) and "pull_request" not in item
+            if isinstance(item, dict) and "pull_request" not in item and _is_icon_request(item)
         ]
         issues.extend(page_issues)
         if len(data) < 100:
@@ -2591,7 +2609,7 @@ def _coverage_parse_appfilter_source(name: str, locator: str, content: str) -> l
 def _coverage_issue_signals(raw_issues: list[dict[str, object]], include_all: bool) -> list[dict[str, object]]:
     signals: list[dict[str, object]] = []
     for issue in raw_issues:
-        if not include_all and "icon-request" not in _issue_labels(issue):
+        if not include_all and not _is_icon_request(issue):
             continue
         normalized = _normalize_issue(issue)
         package_name = str(normalized.get("package") or "")
@@ -4771,7 +4789,7 @@ def cmd_request_audit(args: argparse.Namespace) -> int:
     requests = [
         _normalize_issue(issue)
         for issue in raw_issues
-        if "icon-request" in _issue_labels(issue) or args.input
+        if _is_icon_request(issue) or args.input
     ]
 
     groups: dict[str, list[dict[str, object]]] = {}
@@ -4794,7 +4812,7 @@ def cmd_request_audit(args: argparse.Namespace) -> int:
             already_covered.append((request, f"{component_hit} -> {drawable}"))
         elif component:
             ready.append(request)
-        elif package_name:
+        elif ANDROID_PACKAGE_RE.match(package_name):
             needs_component.append(request)
         else:
             malformed.append(request)
