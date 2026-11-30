@@ -2,6 +2,14 @@
 
 All notable changes to iOSIconPack will be documented in this file.
 
+## Unreleased
+
+### Fixed
+- The Settings icon was Apple's Shortcuts art in every era. It's a gray gear now, and the iOS 26 version sits on a lighter glass tile like the real one.
+- Gmail, Google Maps, Google Search, Google Photos, Google Calendar, Google Translate and Spotify were showing Apple's own Mail, Maps, Safari, Photos, Calendar, Translate and Music icons. All seven use their real icons again in every era.
+- `fetch_icons.py` looks up each app by its exact App Store bundle ID and refuses a result for any other app. A cached source image is downloaded again when the app it came from changes.
+- `icontool.py request-audit` and `coverage-gap` see icon requests that arrive without the `icon-request` label, and they list package names Android can't have (like `Settings`) as malformed.
+
 ## [v1.2.6], 2026-09-07
 
 ### Added

@@ -12,6 +12,7 @@
 build
 buildSrc/build
 buildSrc/.kotlin/
+/.kotlin/
 icons_raw/
 gen_icons.py
 CLAUDE.md
