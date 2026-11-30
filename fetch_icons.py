@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch real iOS app icons from Apple's iTunes Search API and store as PNGs.
+"""Fetch real iOS app icons from Apple's iTunes Lookup API and store as PNGs.
+
+Every App Store source is pinned to an app id or bundle id, and a lookup that
+returns a different app is refused. Settings is not on the App Store, so its
+gear is drawn locally by `_render_settings_art`.
 
 Downloads 1024x1024 originals into `icons_raw/`, resizes to 192x192 for the
 xxxhdpi bucket, applies a per-era color grade or Liquid Glass material pass,
@@ -32,6 +36,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -86,42 +91,39 @@ APPLE_APP_IDS = {
     "phone": 1146562108,
     "camera": 1584216193,
 }
-APPLE_SEARCH_ONLY = {
-    # No public App Store app id is available for Settings, but the existing
-    # pack ships a Settings icon and the search path keeps rebuilds complete.
-    "settings": "Settings Apple iPhone",
-}
-SEARCH_TERMS = {k: f"{k.title()} Apple" for k in APPLE_APP_IDS}
-SEARCH_TERMS["music"] = "Apple Music"
-SEARCH_TERMS["maps"] = "Apple Maps"
-SEARCH_TERMS["appstore"] = "App Store Apple"
+# Settings is not on the App Store, so its art is drawn by
+# `_render_settings_art` instead of downloaded.
+GENERATED_ICONS = ("settings",)
 
+# Third-party apps are looked up by their exact App Store bundle id. The old
+# search-term lookup preferred any Apple-published hit, which shipped Apple
+# Mail as Gmail, Safari as Google Search and Apple Music as Spotify.
 THIRD_PARTY = {
-    "instagram": "Instagram",
-    "whatsapp": "WhatsApp Messenger",
-    "telegram": "Telegram Messenger",
-    "discord": "Discord",
-    "spotify": "Spotify Music",
-    "netflix": "Netflix",
-    "youtube": "YouTube",
-    "twitter": "X Twitter",
-    "tiktok": "TikTok",
-    "snapchat": "Snapchat",
-    "facebook": "Facebook",
-    "chrome": "Google Chrome",
-    "gmail": "Gmail Google",
-    "google_maps": "Google Maps",
-    "uber": "Uber",
-    "reddit": "Reddit",
-    "slack": "Slack",
-    "zoom": "Zoom Workplace",
-    "pinterest": "Pinterest",
-    "amazon": "Amazon Shopping",
-    "paypal": "PayPal",
-    "venmo": "Venmo",
-    "robinhood": "Robinhood",
-    "strava": "Strava",
-    "shazam": "Shazam",
+    "instagram": "com.burbn.instagram",
+    "whatsapp": "net.whatsapp.WhatsApp",
+    "telegram": "ph.telegra.Telegraph",
+    "discord": "com.hammerandchisel.discord",
+    "spotify": "com.spotify.client",
+    "netflix": "com.netflix.Netflix",
+    "youtube": "com.google.ios.youtube",
+    "twitter": "com.atebits.Tweetie2",
+    "tiktok": "com.zhiliaoapp.musically",
+    "snapchat": "com.toyopagroup.picaboo",
+    "facebook": "com.facebook.Facebook",
+    "chrome": "com.google.chrome.ios",
+    "gmail": "com.google.Gmail",
+    "google_maps": "com.google.Maps",
+    "uber": "com.ubercab.UberClient",
+    "reddit": "com.reddit.Reddit",
+    "slack": "com.tinyspeck.chatlyio",
+    "zoom": "us.zoom.videomeetings",
+    "pinterest": "pinterest",
+    "amazon": "com.amazon.Amazon",
+    "paypal": "com.yourcompany.PPClient",
+    "venmo": "net.kortina.labs.Venmo",
+    "robinhood": "com.robinhood.release.Robinhood",
+    "strava": "com.strava.stravaride",
+    "shazam": "com.shazam.Shazam",
 }
 
 # Apps that should exist as per-era variants (`ios18_instagram`,
@@ -129,22 +131,22 @@ THIRD_PARTY = {
 # APK builds can show more than Apple stock icons.
 ERA_APP_VARIANTS = {
     **THIRD_PARTY,
-    "google_search": "Google Search",
-    "google_drive": "Google Drive",
-    "google_docs": "Google Docs",
-    "google_sheets": "Google Sheets",
-    "google_slides": "Google Slides",
-    "google_photos": "Google Photos",
-    "google_meet": "Google Meet",
-    "google_calendar": "Google Calendar",
-    "google_keep": "Google Keep",
-    "google_translate": "Google Translate",
-    "google_one": "Google One",
-    "google_classroom": "Google Classroom",
+    "google_search": "com.google.GoogleMobile",
+    "google_drive": "com.google.Drive",
+    "google_docs": "com.google.Docs",
+    "google_sheets": "com.google.Sheets",
+    "google_slides": "com.google.Slides",
+    "google_photos": "com.google.photos",
+    "google_meet": "com.google.Tachyon",
+    "google_calendar": "com.google.calendar",
+    "google_keep": "com.google.Keep",
+    "google_translate": "com.google.Translate",
+    "google_one": "com.google.one",
+    "google_classroom": "com.google.Classroom",
 }
 
 ERAS = ("ios18", "ios17", "ios16", "ios15", "ios14")
-LIQUID_GLASS_SUBSET = set(APPLE_APP_IDS) | set(APPLE_SEARCH_ONLY) | set(ERA_APP_VARIANTS)
+LIQUID_GLASS_SUBSET = set(APPLE_APP_IDS) | set(GENERATED_ICONS) | set(ERA_APP_VARIANTS)
 
 # Per-era color grade parameters applied to every resized icon.
 # Keys match ERAS + "ios26_lg" + "tp" (third-party, no grade).
@@ -164,6 +166,11 @@ LICENSE_NOTE = (
     "Source URL is provenance metadata, not a license grant; app icons and "
     "trademarks remain with their respective owners."
 )
+GENERATED_LICENSE_NOTE = (
+    "Original artwork drawn by fetch_icons.py and released under the "
+    "repository's MIT license."
+)
+GENERATED_SOURCE_URL = "https://github.com/SysAdminDoc/iOSIconPack/blob/main/fetch_icons.py"
 
 # --- Hash cache ---------------------------------------------------------
 
@@ -194,24 +201,30 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _bundle_lookup_url(bundle_id: str) -> str:
+    return f"https://itunes.apple.com/lookup?bundleId={quote_plus(bundle_id)}&country=us"
+
+
 def _source_api_url(name: str) -> str:
+    if name in GENERATED_ICONS:
+        return GENERATED_SOURCE_URL
     if name in APPLE_APP_IDS:
         return f"https://itunes.apple.com/lookup?id={APPLE_APP_IDS[name]}&country=us"
-    term = APPLE_SEARCH_ONLY.get(name) or ERA_APP_VARIANTS.get(name) or THIRD_PARTY.get(name) or name
-    encoded = quote_plus(term)
-    return f"https://itunes.apple.com/search?term={encoded}&entity=software&country=us&limit=5"
+    return _bundle_lookup_url(ERA_APP_VARIANTS.get(name) or name)
 
 
 def _source_provider(name: str) -> str:
-    if name in APPLE_APP_IDS:
-        return "Apple iTunes Lookup API"
-    return "Apple iTunes Search API"
+    if name in GENERATED_ICONS:
+        return "fetch_icons.py generated art"
+    return "Apple iTunes Lookup API"
 
 
 def _source_query(name: str) -> str:
+    if name in GENERATED_ICONS:
+        return f"generated:{name}"
     if name in APPLE_APP_IDS:
         return str(APPLE_APP_IDS[name])
-    return APPLE_SEARCH_ONLY.get(name) or ERA_APP_VARIANTS.get(name) or THIRD_PARTY.get(name) or name
+    return ERA_APP_VARIANTS.get(name) or name
 
 
 # --- HTTP helpers -------------------------------------------------------
@@ -270,21 +283,52 @@ def _icon_by_id(app_id: int) -> str | None:
     return _upgrade_artwork_url(art) if art else None
 
 
-def _icon_by_search(term: str) -> str | None:
-    encoded = term.replace(" ", "+")
-    data = _fetch_json(
-        f"https://itunes.apple.com/search?term={encoded}&entity=software&country=us&limit=5"
-    )
-    if not data or data.get("resultCount", 0) == 0:
+def _icon_by_bundle(bundle_id: str) -> str | None:
+    """Return 1024px artwork for exactly *bundle_id*, or None.
+
+    A result for any other app is refused, so a store-side mix-up fails the
+    fetch instead of shipping the wrong app's icon.
+    """
+    data = _fetch_json(_bundle_lookup_url(bundle_id))
+    if not data:
         return None
-    for result in data["results"]:
-        seller = (result.get("sellerName") or "").lower()
-        artist = (result.get("artistName") or "").lower()
-        if "apple" in seller or "apple" in artist:
-            art = result.get("artworkUrl512") or result.get("artworkUrl100")
-            return _upgrade_artwork_url(art) if art else None
-    art = data["results"][0].get("artworkUrl512") or data["results"][0].get("artworkUrl100")
-    return _upgrade_artwork_url(art) if art else None
+    for result in data.get("results") or []:
+        if (result.get("bundleId") or "").lower() != bundle_id.lower():
+            continue
+        art = result.get("artworkUrl512") or result.get("artworkUrl100")
+        return _upgrade_artwork_url(art) if art else None
+    return None
+
+
+def _source_key(raw: Path) -> str:
+    return f"source:{raw}"
+
+
+def _raw_is_current(raw: Path, icon_url: str, cache: dict[str, str] | None) -> bool:
+    """True when *raw* exists and was downloaded from *icon_url*.
+
+    Without this a raw file was never refreshed once it existed, so a fixed
+    source kept serving the wrong app's cached art.
+    """
+    if not raw.exists():
+        return False
+    if cache is None:
+        return True
+    return cache.get(_source_key(raw)) == icon_url
+
+
+def _remember_source(raw: Path, icon_url: str, cache: dict[str, str] | None) -> None:
+    if cache is not None:
+        cache[_source_key(raw)] = icon_url
+
+
+def _fetch_raw(raw: Path, icon_url: str, cache: dict[str, str] | None) -> bool:
+    if _raw_is_current(raw, icon_url, cache):
+        return True
+    if not _download(icon_url, raw, cache):
+        return False
+    _remember_source(raw, icon_url, cache)
+    return True
 
 
 # --- Pipeline -----------------------------------------------------------
@@ -418,6 +462,117 @@ def _liquid_glass_transform(img: Image.Image, size: int) -> Image.Image:
     return material
 
 
+# Settings gear geometry, as fractions of the icon size.
+SETTINGS_GEAR_TEETH = 36
+SETTINGS_GEAR_ROOT = 0.372
+SETTINGS_GEAR_TIP = 0.418
+
+
+def _column_gradient(
+    size: int,
+    top: tuple[int, int, int],
+    bottom: tuple[int, int, int],
+) -> Image.Image:
+    column = Image.new("RGBA", (1, size))
+    column.putdata([
+        tuple(int(top[c] + (bottom[c] - top[c]) * y / max(1, size - 1)) for c in range(3)) + (255,)
+        for y in range(size)
+    ])
+    return column.resize((size, size), Image.Resampling.NEAREST)
+
+
+def _gear_points(
+    center: float,
+    root: float,
+    tip: float,
+    teeth: int,
+) -> list[tuple[float, float]]:
+    # Per tooth period: flat root, flank up, flat tip, flank down.
+    profile = ((0.0, root), (0.2, root), (0.4, root), (0.5, tip), (0.7, tip), (0.9, tip))
+    period = 2 * math.pi / teeth
+    points = []
+    for tooth in range(teeth):
+        for frac, radius in profile:
+            angle = -math.pi / 2 + (tooth + frac - 0.45) * period
+            points.append((center + radius * math.cos(angle), center + radius * math.sin(angle)))
+    return points
+
+
+def _disc(draw: ImageDraw.ImageDraw, center: float, radius: float, fill: int = 255) -> None:
+    draw.ellipse((center - radius, center - radius, center + radius, center + radius), fill=fill)
+
+
+# Tile, gear, face, wheel and hub gradients (top, bottom). The glass palette is
+# a lighter tile with a darker gear so the Liquid Glass frost pass keeps the
+# gear readable, matching the lighter iOS 26 Settings icon.
+SETTINGS_PALETTES = {
+    "classic": (
+        ((182, 182, 188), (126, 126, 132)),
+        ((84, 84, 90), (46, 46, 50)),
+        ((150, 150, 156), (226, 226, 232)),
+        ((92, 92, 98), (52, 52, 56)),
+        ((206, 206, 212), (150, 150, 156)),
+    ),
+    "glass": (
+        ((246, 246, 250), (196, 196, 204)),
+        ((58, 58, 64), (22, 22, 26)),
+        ((196, 196, 204), (250, 250, 252)),
+        ((70, 70, 76), (28, 28, 32)),
+        ((238, 238, 244), (178, 178, 186)),
+    ),
+}
+
+
+def _render_settings_art(size: int = 1024, style: str = "classic") -> Image.Image:
+    """Draw the Settings icon: a gray gear on a gray tile, full-bleed and opaque."""
+    tile, gear, face_grad, wheel_grad, hub_grad = SETTINGS_PALETTES[style]
+    hi = size * 2
+    c = hi / 2
+    canvas = _column_gradient(hi, *tile)
+
+    def paint(mask: Image.Image, top: tuple[int, int, int], bottom: tuple[int, int, int]) -> None:
+        canvas.paste(_column_gradient(hi, top, bottom), (0, 0), mask)
+
+    teeth = _gear_points(c, hi * SETTINGS_GEAR_ROOT, hi * SETTINGS_GEAR_TIP, SETTINGS_GEAR_TEETH)
+
+    shadow = Image.new("L", (hi, hi), 0)
+    ImageDraw.Draw(shadow).polygon([(x, y + hi * 0.012) for x, y in teeth], fill=90)
+    paint(shadow.filter(ImageFilter.GaussianBlur(hi * 0.01)), (60, 60, 64), (40, 40, 44))
+
+    outer = Image.new("L", (hi, hi), 0)
+    ImageDraw.Draw(outer).polygon(teeth, fill=255)
+    paint(outer, *gear)
+
+    face = Image.new("L", (hi, hi), 0)
+    _disc(ImageDraw.Draw(face), c, hi * 0.318)
+    paint(face, *face_grad)
+
+    wheel = Image.new("L", (hi, hi), 0)
+    draw = ImageDraw.Draw(wheel)
+    _disc(draw, c, hi * 0.262)
+    _disc(draw, c, hi * 0.212, fill=0)
+    spoke = hi * 0.024
+    for k in range(6):
+        angle = -math.pi / 2 + k * math.pi / 3
+        dx, dy = math.cos(angle), math.sin(angle)
+        px, py = -dy * spoke, dx * spoke
+        reach = hi * 0.24
+        draw.polygon([
+            (c + px, c + py),
+            (c - px, c - py),
+            (c + dx * reach - px, c + dy * reach - py),
+            (c + dx * reach + px, c + dy * reach + py),
+        ], fill=255)
+    _disc(draw, c, hi * 0.092)
+    paint(wheel, *wheel_grad)
+
+    hub = Image.new("L", (hi, hi), 0)
+    _disc(ImageDraw.Draw(hub), c, hi * 0.042)
+    paint(hub, *hub_grad)
+
+    return canvas.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def _resize(src: Path, dst: Path, size: int = 192, era: str = "tp") -> bool:
     try:
         img = Image.open(src).convert("RGBA")
@@ -448,7 +603,9 @@ def _split_drawable_name(drawable: str) -> tuple[str, str]:
 def _source_role(name: str, era: str) -> str:
     if era == "tp":
         return "third_party_exact"
-    if name in APPLE_APP_IDS or name in APPLE_SEARCH_ONLY:
+    if name in GENERATED_ICONS:
+        return "generated_era_variant"
+    if name in APPLE_APP_IDS:
         return "apple_stock_era_variant"
     if name in ERA_APP_VARIANTS:
         return "third_party_era_variant"
@@ -470,12 +627,19 @@ def _transform_record(era: str) -> dict[str, object]:
     }
 
 
+def _raw_name(name: str, era: str) -> str:
+    if era == "tp":
+        return f"tp_{name}_1024.png"
+    if era == "ios26_lg" and name in GENERATED_ICONS:
+        return f"{name}_lg_1024.png"
+    return f"{name}_1024.png"
+
+
 def _provenance_entry(path: Path) -> dict[str, object]:
     drawable = path.stem
     era, name = _split_drawable_name(drawable)
     rel_path = path.relative_to(SCRIPT_DIR).as_posix()
-    raw_name = f"tp_{name}_1024.png" if era == "tp" else f"{name}_1024.png"
-    raw_path = (RAW_DIR / raw_name).relative_to(SCRIPT_DIR).as_posix()
+    raw_path = (RAW_DIR / _raw_name(name, era)).relative_to(SCRIPT_DIR).as_posix()
     return {
         "file": rel_path,
         "sha256": _sha256_file(path),
@@ -485,7 +649,7 @@ def _provenance_entry(path: Path) -> dict[str, object]:
         "source_name": name,
         "source_role": _source_role(name, era),
         "raw_artifact": raw_path,
-        "license_note": LICENSE_NOTE,
+        "license_note": GENERATED_LICENSE_NOTE if name in GENERATED_ICONS else LICENSE_NOTE,
         "transform": _transform_record(era),
     }
 
@@ -530,14 +694,15 @@ def _provenance_check() -> int:
     return 0
 
 
-def _process(name: str, icon_url: str, prefix: str, dry_run: bool,
+def _process(name: str, icon_url: str | None, prefix: str, dry_run: bool,
              cache: dict[str, str] | None = None) -> bool:
+    """Write one era variant; *icon_url* None means the raw is already local."""
     raw = RAW_DIR / f"{name}_1024.png"
     pack = PACK_DIR / f"{prefix}_{name}.png"
     if dry_run:
         print(f"    [dry-run] would write {pack.relative_to(SCRIPT_DIR)}")
         return True
-    if not raw.exists() and not _download(icon_url, raw, cache):
+    if icon_url is not None and not _fetch_raw(raw, icon_url, cache):
         return False
     era_key = prefix if prefix in ERA_GRADES else "tp"
     return _resize(raw, pack, era=era_key)
@@ -545,7 +710,7 @@ def _process(name: str, icon_url: str, prefix: str, dry_run: bool,
 
 def _process_era_variants(
     name: str,
-    icon_url: str,
+    icon_url: str | None,
     eras: tuple[str, ...],
     include_lg: bool,
     dry_run: bool,
@@ -635,7 +800,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.list:
         print("Apple stock apps:")
-        for name in sorted(set(APPLE_APP_IDS) | set(APPLE_SEARCH_ONLY)):
+        for name in sorted(APPLE_APP_IDS):
+            print(f"  {name}")
+        print("\nGenerated art:")
+        for name in GENERATED_ICONS:
             print(f"  {name}")
         print("\nPer-era app variants:")
         for name in sorted(ERA_APP_VARIANTS):
@@ -660,8 +828,6 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[{name}] lookup id={app_id}")
             icon_url = _icon_by_id(app_id)
             if not icon_url:
-                icon_url = _icon_by_search(SEARCH_TERMS.get(name, name))
-            if not icon_url:
                 failed.append(name)
                 print(f"    SKIPPED")
                 continue
@@ -670,26 +836,34 @@ def main(argv: list[str] | None = None) -> int:
             )
             time.sleep(0.3)
 
-        for name, term in APPLE_SEARCH_ONLY.items():
+        for name in GENERATED_ICONS:
             if only_names and name not in only_names:
                 continue
-            print(f"[{name}] search='{term}'")
-            icon_url = _icon_by_search(term)
-            if not icon_url:
-                failed.append(name)
-                print("    SKIPPED")
-                continue
+            print(f"[{name}] generated")
+            if not args.dry_run:
+                _render_settings_art().save(RAW_DIR / f"{name}_1024.png", "PNG")
             success += _process_era_variants(
-                name, icon_url, eras, include_lg, args.dry_run, cache
+                name, None, eras, False, args.dry_run, cache
             )
-            time.sleep(0.3)
+            if include_lg:
+                lg_pack = PACK_DIR / f"ios26_lg_{name}.png"
+                if args.dry_run:
+                    print(f"    [dry-run] would write {lg_pack.relative_to(SCRIPT_DIR)}")
+                    success += 1
+                    continue
+                lg_raw = RAW_DIR / _raw_name(name, "ios26_lg")
+                _render_settings_art(style="glass").save(lg_raw, "PNG")
+                if _resize(lg_raw, lg_pack, era="ios26_lg"):
+                    success += 1
+                else:
+                    failed.append(lg_pack.stem)
 
         print("\n--- Per-Era App Variants ---")
-        for name, term in ERA_APP_VARIANTS.items():
+        for name, bundle_id in ERA_APP_VARIANTS.items():
             if only_names and name not in only_names:
                 continue
-            print(f"[{name}] search='{term}'")
-            icon_url = _icon_by_search(term)
+            print(f"[{name}] bundle={bundle_id}")
+            icon_url = _icon_by_bundle(bundle_id)
             if not icon_url:
                 failed.append(name)
                 print("    SKIPPED")
@@ -701,11 +875,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.tp_only or not args.era:
         print("\n--- Third-Party Apps ---")
-        for name, term in THIRD_PARTY.items():
+        for name, bundle_id in THIRD_PARTY.items():
             if only_names and name not in only_names:
                 continue
-            print(f"[{name}] search='{term}'")
-            icon_url = _icon_by_search(term)
+            print(f"[{name}] bundle={bundle_id}")
+            icon_url = _icon_by_bundle(bundle_id)
             if not icon_url:
                 failed.append(f"tp_{name}")
                 print(f"    SKIPPED")
@@ -716,9 +890,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"    [dry-run] would write {pack.relative_to(SCRIPT_DIR)}")
                 success += 1
             else:
-                if not raw.exists():
-                    _download(icon_url, raw, cache)
-                if raw.exists() and _resize(raw, pack, era="tp"):
+                if _fetch_raw(raw, icon_url, cache) and _resize(raw, pack, era="tp"):
                     success += 1
                 else:
                     failed.append(f"tp_{name}")
