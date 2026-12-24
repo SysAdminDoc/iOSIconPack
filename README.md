@@ -49,7 +49,7 @@
 
 - **Six iOS eras.** Browse iOS 14, 15, 16, 17, 18, and the iOS 26 Liquid Glass look. Each era includes 57 matching icons.
 - **367 raster icons.** The catalog combines 342 era variants with 25 exact icons for popular third-party apps.
-- **Broad app coverage.** 671 component mappings connect the artwork to common Android apps and system tools.
+- **Broad app coverage.** 687 component mappings connect the artwork to common Android apps and system tools.
 - **Android themed icons.** Every catalog icon includes a monochrome vector and a transparent glyph variant.
 - **Shape preview.** The Preview Icon Shapes card shows every era cropped the way launchers crop icons, from squircle and circle to teardrop.
 - **Side by side with your apps.** Compare With Your Apps puts your current icons next to the pack's, in any era, and counts how many of your apps are covered. It all happens on your phone.
@@ -86,7 +86,7 @@ SHA-256: DB:A1:AA:88:E3:7B:90:15:5F:CA:31:35:CA:3B:78:1D:E9:2C:22:51:07:E4:7C:98
 |---|---:|---|
 | Era artwork | 342 | 57 icons across each of six iOS styles |
 | Exact third-party artwork | 25 | Recognizable icons for apps without an Apple counterpart |
-| App component mappings | 671 | Package and activity matches used by Android launchers |
+| App component mappings | 687 | Package and activity matches used by Android launchers |
 | Monochrome vectors | 367 | Material You themed-icon support |
 | Transparent glyphs | 367 | Alternate artwork for supported launchers and widgets |
 | Original wallpapers | 6 | Offline backgrounds matched to the six eras |

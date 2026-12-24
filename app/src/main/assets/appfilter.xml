@@ -221,7 +221,6 @@
     <item component="ComponentInfo{com.microsoft.office.excel/com.microsoft.office.apphost.LaunchActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{com.microsoft.office.powerpoint/com.microsoft.office.apphost.LaunchActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{com.microsoft.office.officehubrow/com.microsoft.office.apphost.LaunchActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.microsoft.office.outlook/com.microsoft.office.outlook.MainActivity}" drawable="ios18_mail" />
     <item component="ComponentInfo{com.microsoft.todos/com.microsoft.todos.ui.LauncherActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{com.microsoft.onedrive/com.microsoft.onedrive.MainActivity}" drawable="ios18_files" />
 
@@ -303,7 +302,6 @@
 
     <!-- ==================== THIRD-PARTY (iOS Icon Pack v1.1.1) ==================== -->
     <!-- Apps that ship a dedicated tp_* PNG rather than reusing a stock iOS glyph. -->
-    <item component="ComponentInfo{com.amazon.mShop.android.shopping/com.amazon.mShop.home.HomeActivity}" drawable="tp_amazon" />
     <item component="ComponentInfo{com.amazon.windowshop/com.amazon.windowshop.WindowshopActivity}" drawable="tp_amazon" />
     <item component="ComponentInfo{com.shazam.android/com.shazam.android.activities.LaunchActivity}" drawable="tp_shazam" />
     <!-- Threads (by Instagram team) - use Instagram tp icon until dedicated art ships -->
@@ -339,10 +337,6 @@
     <item component="ComponentInfo{com.audible.application/com.audible.application.SplashActivity}" drawable="tp_amazon" />
     <!-- GitHub mobile -->
     <item component="ComponentInfo{com.github.android/com.github.android.activities.MainActivity}" drawable="ios18_files" />
-    <!-- Obsidian notes -->
-    <item component="ComponentInfo{md.obsidian/md.obsidian.MainActivity}" drawable="ios18_notes" />
-    <!-- Google Keep -->
-    <item component="ComponentInfo{com.google.android.keep/com.google.android.keep.activities.BrowseActivity}" drawable="ios18_google_keep" />
     <!-- Notion -->
     <item component="ComponentInfo{notion.id/notion.id.main.MainActivity}" drawable="ios18_notes" />
     <!-- Bear Notes - use notes icon -->
@@ -350,7 +344,6 @@
     <!-- Todoist -->
     <item component="ComponentInfo{com.todoist/com.todoist.MainActivity}" drawable="ios18_calendar" />
     <!-- Google Calendar -->
-    <item component="ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}" drawable="ios18_google_calendar" />
     <item component="ComponentInfo{com.yahoo.mobile.client.android.mail/com.yahoo.mobile.client.android.mail.MainActivity}" drawable="ios18_mail" />
     <!-- Proton Mail -->
     <item component="ComponentInfo{ch.protonmail.android/ch.protonmail.android.MainActivity}" drawable="ios18_mail" />
@@ -599,11 +592,9 @@
     <item component="ComponentInfo{com.google.android.apps.googlevoice/com.google.android.apps.googlevoice.SplashActivity}" drawable="ios18_phone" />
     <item component="ComponentInfo{com.google.android.apps.tasks/com.google.android.apps.tasks.ui.TaskListsActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{com.google.android.apps.chromecast.app/com.google.android.apps.chromecast.app.DiscoveryActivity}" drawable="ios18_settings" />
-    <item component="ComponentInfo{com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity}" drawable="ios18_music" />
     <item component="ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.home.TopLevelActivity}" drawable="ios18_health" />
     <item component="ComponentInfo{com.google.android.apps.safetyhub/com.google.android.apps.safetyhub.home.SafetyHubActivity}" drawable="ios18_health" />
     <item component="ComponentInfo{com.google.android.projection.gearhead/com.google.android.projection.gearhead.companion.MainActivity}" drawable="tp_google_maps" />
-    <item component="ComponentInfo{com.google.android.apps.nbu.files/com.google.android.apps.nbu.files.home.HomeActivity}" drawable="ios18_files" />
     <item component="ComponentInfo{com.google.android.apps.adwords/com.google.android.apps.adwords.ui.LaunchActivity}" drawable="tp_google_maps" />
     <item component="ComponentInfo{com.google.android.apps.paidtasks/com.google.android.apps.paidtasks.ui.overview.OverviewActivity}" drawable="ios18_wallet" />
     <item component="ComponentInfo{com.google.android.apps.youtube.gaming/com.google.android.apps.youtube.gaming.MainActivity}" drawable="ios18_youtube" />
@@ -645,9 +636,6 @@
     <item component="ComponentInfo{com.realme.compass/com.realme.compass.MainActivity}" drawable="ios18_compass" />
 
     <!-- Additional popular apps mapped to existing drawables -->
-    <item component="ComponentInfo{com.microsoft.onedrive/com.microsoft.onedrive.MainActivity}" drawable="ios18_files" />
-    <item component="ComponentInfo{com.microsoft.office.outlook/com.microsoft.office.outlook.MainActivity}" drawable="ios18_mail" />
-    <item component="ComponentInfo{com.microsoft.office.word/com.microsoft.office.apphost.LaunchActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{com.azure.authenticator/com.azure.authenticator.ui.main.AuthenticatorActivity}" drawable="ios18_settings" />
 
     <!-- Banking / Finance variants -->
@@ -675,40 +663,25 @@
 
     <!-- Music -->
     <item component="ComponentInfo{com.apple.android.music/com.apple.android.music.player.activity.MusicPlayerActivity}" drawable="ios18_music" />
-    <item component="ComponentInfo{com.pandora.android/com.pandora.android.Main}" drawable="ios18_music" />
-    <item component="ComponentInfo{com.soundcloud.android/com.soundcloud.android.main.LauncherActivity}" drawable="ios18_music" />
     <item component="ComponentInfo{com.aspiro.tidal/com.aspiro.tidal.ui.activities.LoginActivity}" drawable="ios18_music" />
     <item component="ComponentInfo{deezer.android.app/deezer.android.app.activity.LauncherActivity}" drawable="ios18_music" />
     <item component="ComponentInfo{com.amazon.mp3/com.amazon.mp3.ui.activity.LaunchActivity}" drawable="ios18_music" />
     <item component="ComponentInfo{com.iheartradio.android/com.iheartradio.android.activities.SplashActivity}" drawable="ios18_music" />
-    <item component="ComponentInfo{code.name.monkey.retromusic/code.name.monkey.retromusic.activities.MainActivity}" drawable="ios18_music" />
-    <item component="ComponentInfo{com.maxmpz.audioplayer/com.maxmpz.audioplayer.StartupActivity}" drawable="ios18_music" />
 
     <!-- Reading / Education -->
     <item component="ComponentInfo{com.amazon.kindle/com.amazon.kindle.otter.StartupActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.google.android.apps.books/com.google.android.apps.books.app.BooksActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{com.audible.application/com.audible.application.MainActivity}" drawable="ios18_music" />
     <item component="ComponentInfo{com.duolingo/com.duolingo.app.splash.SplashActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{org.khanacademy.android/org.khanacademy.android.ui.library.NavigationActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{com.google.android.apps.classroom/com.google.android.apps.classroom.ClassListActivity}" drawable="ios18_google_classroom" />
 
     <!-- Productivity / Notes apps -->
-    <item component="ComponentInfo{notion.id/notion.id.MainActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{md.obsidian/md.obsidian.MainActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{com.todoist/com.todoist.activity.HomeActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.evernote/com.evernote.ui.HomeActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{net.cozic.joplin/net.cozic.joplin.MainActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.automattic.simplenote/com.automattic.simplenote.NotesActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.standardnotes/com.standardnotes.MainActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{org.standardnotes/org.standardnotes.MainActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.bear.notes/com.bear.notes.MainActivity}" drawable="ios18_notes" />
 
     <!-- VPN / Security -->
-    <item component="ComponentInfo{com.nordvpn.android/com.nordvpn.android.app.main.MainActivity}" drawable="ios18_settings" />
     <item component="ComponentInfo{com.expressvpn.vpn/com.expressvpn.vpn.activities.splash.SplashActivity}" drawable="ios18_settings" />
-    <item component="ComponentInfo{com.wireguard.android/com.wireguard.android.activity.MainActivity}" drawable="ios18_settings" />
     <item component="ComponentInfo{org.torproject.torbrowser/org.torproject.torbrowser.BrowserApp}" drawable="ios18_safari" />
-    <item component="ComponentInfo{org.torproject.android/org.torproject.android.OrbotMainActivity}" drawable="ios18_settings" />
 
     <!-- Travel / Navigation -->
     <item component="ComponentInfo{com.lyft.android/com.lyft.android.ui.MainLauncherActivity}" drawable="tp_uber" />
@@ -726,23 +699,15 @@
     <item component="ComponentInfo{com.runkeeper.android/com.fitnesskeeper.runkeeper.ui.main.splash.SplashActivity}" drawable="ios18_health" />
 
     <!-- Alt app stores -->
-    <item component="ComponentInfo{com.aurora.store/com.aurora.store.view.ui.splash.SplashActivity}" drawable="ios18_appstore" />
-    <item component="ComponentInfo{io.github.droidify/io.github.droidify.MainActivity}" drawable="ios18_appstore" />
-    <item component="ComponentInfo{org.fdroid.fdroid/org.fdroid.fdroid.views.main.MainActivity}" drawable="ios18_appstore" />
     <item component="ComponentInfo{com.apkpure.aegon/com.apkpure.aegon.main.activity.MainTabActivity}" drawable="ios18_appstore" />
 
     <!-- Social (additional) -->
-    <item component="ComponentInfo{xyz.blueskyweb.app/xyz.blueskyweb.app.MainActivity}" drawable="tp_twitter" />
     <item component="ComponentInfo{com.bereal.ft/com.bereal.ft.home.HomeActivity}" drawable="tp_instagram" />
-    <item component="ComponentInfo{org.joinmastodon.android/org.joinmastodon.android.MainActivity}" drawable="tp_twitter" />
     <item component="ComponentInfo{com.imo.android.imoim/com.imo.android.imoim.MainActivity}" drawable="tp_whatsapp" />
     <item component="ComponentInfo{network.loki.messenger/network.loki.messenger.home.HomeActivity}" drawable="tp_whatsapp" />
-    <item component="ComponentInfo{com.jerboa/com.jerboa.MainActivity}" drawable="tp_reddit" />
-    <item component="ComponentInfo{com.jerboa.debug/com.jerboa.MainActivity}" drawable="tp_reddit" />
 
     <!-- Podcasts / Audio -->
     <item component="ComponentInfo{com.google.android.apps.podcasts/com.google.android.apps.podcasts.app.LauncherActivity}" drawable="ios18_music" />
-    <item component="ComponentInfo{com.bambuna.podcastaddict/com.bambuna.podcastaddict.activity.MainActivity}" drawable="ios18_music" />
     <item component="ComponentInfo{fm.castbox.audiobook.radio.podcast/fm.castbox.audiobook.radio.podcast.PlayerActivity}" drawable="ios18_music" />
 
     <!-- Password Managers (additional entries) -->
@@ -750,54 +715,33 @@
     <item component="ComponentInfo{com.kunzisoft.keepass.free/com.kunzisoft.keepass.activities.GroupActivity}" drawable="ios18_settings" />
 
     <!-- Email (additional) -->
-    <item component="ComponentInfo{com.fastmail.app/com.fastmail.app.MainActivity}" drawable="ios18_mail" />
-    <item component="ComponentInfo{eu.faircode.email/eu.faircode.email.ActivityMain}" drawable="ios18_mail" />
     <item component="ComponentInfo{me.proton.android.mail/me.proton.android.mail.MainActivity}" drawable="ios18_mail" />
-    <item component="ComponentInfo{com.fsck.k9/com.fsck.k9.activity.MessageList}" drawable="ios18_mail" />
     <item component="ComponentInfo{me.mEmail.client/me.mEmail.client.activity.MessageList}" drawable="ios18_mail" />
     <item component="ComponentInfo{org.kman.AquaMail/org.kman.AquaMail.ui.AccountFoldersActivity}" drawable="ios18_mail" />
     <item component="ComponentInfo{com.yahoo.mobile.client.android.mail/com.yahoo.mobile.client.android.mail.app.YahooMailActivity}" drawable="ios18_mail" />
 
     <!-- Weather (additional) -->
-    <item component="ComponentInfo{org.breezyweather/org.breezyweather.main.MainActivity}" drawable="ios18_weather" />
-    <item component="ComponentInfo{org.climasense/org.climasense.main.MainActivity}" drawable="ios18_weather" />
-    <item component="ComponentInfo{de.metacrew.livewetter/de.metacrew.livewetter.MainActivity}" drawable="ios18_weather" />
-    <item component="ComponentInfo{fr.hbis.weather/fr.hbis.weather.MainActivity}" drawable="ios18_weather" />
     <item component="ComponentInfo{com.weather.forecast.channel.daily.radar/com.weather.forecast.channel.daily.radar.activities.SplashActivity}" drawable="ios18_weather" />
 
-    <!-- File managers (additional) -->
-    <item component="ComponentInfo{com.lonelycatgames.Xplore/com.lonelycatgames.Xplore.Xplore}" drawable="ios18_files" />
-    <item component="ComponentInfo{me.zhanghai.android.files/me.zhanghai.android.files.filelist.FileListActivity}" drawable="ios18_files" />
-    <item component="ComponentInfo{com.amaze.filemanager/com.amaze.filemanager.ui.activities.MainActivity}" drawable="ios18_files" />
 
     <!-- Cloud storage -->
     <item component="ComponentInfo{com.dropbox.android/com.dropbox.android.activity.DbxMainActivity}" drawable="ios18_files" />
-    <item component="ComponentInfo{com.box.android/com.box.android.activities.SplashActivity}" drawable="ios18_files" />
 
     <!-- Calendar (additional) -->
     <item component="ComponentInfo{ws.xsoh.etar/ws.xsoh.etar.AllInOneActivity}" drawable="ios18_calendar" />
     <item component="ComponentInfo{com.appgenix.bizcal/com.appgenix.bizcal.MainActivity}" drawable="ios18_calendar" />
 
     <!-- Launchers -->
-    <item component="ComponentInfo{com.teslacoilsw.launcher/com.teslacoilsw.launcher.NovaLauncher}" drawable="ios18_settings" />
-    <item component="ComponentInfo{com.microsoft.launcher/com.microsoft.launcher.Launcher}" drawable="ios18_settings" />
     <item component="ComponentInfo{com.niagara.launcher/com.niagara.launcher.settings.SettingsActivity}" drawable="ios18_settings" />
-    <item component="ComponentInfo{app.lawnchair/app.lawnchair.LawnchairLauncher}" drawable="ios18_settings" />
     <item component="ComponentInfo{ch.deletescape.lawnchair.ci/ch.deletescape.lawnchair.ci.LawnchairLauncher}" drawable="ios18_settings" />
 
     <!-- Misc popular -->
-    <item component="ComponentInfo{com.termux/com.termux.app.TermuxActivity}" drawable="ios18_settings" />
-    <item component="ComponentInfo{com.noodleofdeath.noteful/com.noodleofdeath.noteful.MainActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{md.samir65436.simple_notes/md.samir65436.simple_notes.activities.MainActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{ginlemon.iconpackstudio/ginlemon.iconpackstudio.activity.LauncherActivity}" drawable="ios18_appstore" />
     <item component="ComponentInfo{com.guardian/com.guardian.features.home.HomeActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.google.ar.lens/com.google.vr.apps.ornament.app.MainActivity}" drawable="ios18_camera" />
     <item component="ComponentInfo{com.google.android.apps.recorder/com.google.android.apps.recorder.activity.RecorderActivity}" drawable="ios18_music" />
-    <item component="ComponentInfo{com.android.soundrecorder/com.android.soundrecorder.SoundRecorder}" drawable="ios18_music" />
     <item component="ComponentInfo{com.samsung.android.app.soundrecorder/com.samsung.android.app.soundrecorder.RecordActivity}" drawable="ios18_music" />
     <item component="ComponentInfo{com.whoop.android/com.whoop.android.activity.main.MainActivity}" drawable="ios18_health" />
     <item component="ComponentInfo{com.visa.app.android/com.visa.app.android.MainActivity}" drawable="ios18_wallet" />
-    <item component="ComponentInfo{com.barclays.android.barclaysmobilebanking/com.barclays.android.barclaysmobilebanking.LoginActivity}" drawable="ios18_wallet" />
     <item component="ComponentInfo{com.robinhood.android/com.robinhood.android.feature.login.LoginAndroidActivity}" drawable="tp_robinhood" />
 
     <!-- ==================== AI ASSISTANTS ==================== -->
@@ -846,7 +790,6 @@
     <!-- ==================== FINANCE / CRYPTO ==================== -->
     <item component="ComponentInfo{com.binance.dev/com.binance.dev.ui.splash.SplashActivity}" drawable="ios18_wallet" />
     <item component="ComponentInfo{com.coinbase.android/com.coinbase.android.SplashActivity}" drawable="ios18_wallet" />
-    <item component="ComponentInfo{com.squareup.cash/com.squareup.cash.ui.MainActivity}" drawable="ios18_wallet" />
 
     <!-- ==================== SAMSUNG SYSTEM APPS ==================== -->
     <item component="ComponentInfo{com.sec.android.app.myfiles/com.sec.android.app.myfiles.MainTabActivity}" drawable="ios18_files" />

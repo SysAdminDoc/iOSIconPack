@@ -125,11 +125,12 @@ def _parse_drawables() -> list[tuple[str, list[str]]]:
 
 
 def _parse_component_counts() -> dict[str, int]:
-    """Return {drawable_name: component_count}."""
+    """Return {drawable_name: unique component count}."""
     text = APPFILTER_XML.read_text(encoding="utf-8")
+    by_component = dict(re.findall(r'<item\s+component="([^"]+)"\s+drawable="([^"]+)"', text))
     counts: dict[str, int] = defaultdict(int)
-    for m in re.finditer(r'drawable="([^"]+)"', text):
-        counts[m.group(1)] += 1
+    for drawable in by_component.values():
+        counts[drawable] += 1
     return dict(counts)
 
 

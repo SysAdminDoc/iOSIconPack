@@ -5796,15 +5796,16 @@ def cmd_stats(args: argparse.Namespace) -> int:  # noqa: ARG001
         if prefix:
             era_counts[prefix] = era_counts.get(prefix, 0) + 1
 
-    # ── component counts per drawable (from appfilter.xml) ───────────────────
-    af = _read(APPFILTER_RES)
+    # ── unique component counts per drawable (from appfilter.xml) ────────────
+    # Counted per unique component so a repeated row never inflates the
+    # published totals (README, store listings and gallery use this number).
+    by_component, by_package = _af_component_index(_read(APPFILTER_RES))
     mapping_counts: dict[str, int] = {}
-    for m in re.finditer(r'drawable="([^"]+)"', af):
-        name = m.group(1)
+    for name in by_component.values():
         mapping_counts[name] = mapping_counts.get(name, 0) + 1
 
     total_pngs     = sum(era_counts.values())
-    total_mappings = sum(mapping_counts.values())
+    total_mappings = len(by_component)
 
     # ── era name lookup ───────────────────────────────────────────────────────
     prefix_to_name: dict[str, str] = {
@@ -5831,6 +5832,8 @@ def cmd_stats(args: argparse.Namespace) -> int:  # noqa: ARG001
 
     print("-" * 42)
     print(f"  {'TOTAL':<22} {total_pngs:>6}  {total_mappings:>8}")
+    print()
+    print(f"Unique appfilter components: {total_mappings} across {len(by_package)} packages")
     print()
 
     # ── top N drawables by mapping count ─────────────────────────────────────

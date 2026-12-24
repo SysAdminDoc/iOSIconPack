@@ -145,11 +145,19 @@ def _collect_drawables() -> set[str]:
     return drawables
 
 
+def _display(path: Path) -> str:
+    try:
+        return str(path.relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
+
+
 def _validate_appfilter(path: Path, drawables: set[str], errors: list[str]) -> None:
+    label = _display(path)
     try:
         tree = ET.parse(path)
     except ET.ParseError as exc:
-        errors.append(f"{path.relative_to(REPO_ROOT)}: xml parse error: {exc}")
+        errors.append(f"{label}: xml parse error: {exc}")
         return
     components: dict[str, str] = {}
     for item in tree.getroot().findall("item"):
@@ -159,26 +167,32 @@ def _validate_appfilter(path: Path, drawables: set[str], errors: list[str]) -> N
             continue
         if drawable not in drawables:
             errors.append(
-                f"{path.relative_to(REPO_ROOT)}: missing drawable '{drawable}' "
+                f"{label}: missing drawable '{drawable}' "
                 f"for component {component}"
             )
-        if component in components and components[component] != drawable:
-            errors.append(
-                f"{path.relative_to(REPO_ROOT)}: duplicate component {component} "
-                f"maps to both '{components[component]}' and '{drawable}'"
-            )
+        if component in components:
+            # A repeat inflates every published mapping count even when it
+            # points at the same drawable, so any repeat fails.
+            if components[component] != drawable:
+                errors.append(
+                    f"{label}: duplicate component {component} "
+                    f"maps to both '{components[component]}' and '{drawable}'"
+                )
+            else:
+                errors.append(f"{label}: duplicate component {component} (listed more than once)")
+            continue
         components[component] = drawable
     for component, expected_suffix in GOOGLE_APPFILTER_DEFAULTS.items():
         drawable = components.get(component)
         if not drawable:
             errors.append(
-                f"{path.relative_to(REPO_ROOT)}: missing Google default mapping "
+                f"{label}: missing Google default mapping "
                 f"for {component}"
             )
             continue
         if _drawable_suffix(drawable) != expected_suffix:
             errors.append(
-                f"{path.relative_to(REPO_ROOT)}: {component} maps to '{drawable}', "
+                f"{label}: {component} maps to '{drawable}', "
                 f"expected era-specific '*_{expected_suffix}'"
             )
 
