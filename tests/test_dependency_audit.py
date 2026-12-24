@@ -40,6 +40,26 @@ class DependencyAuditHelpersTest(unittest.TestCase):
 
         self.assertEqual(ids, ["GHSA-test-1", "CVE-2099-0001"])
 
+    def test_unreachable_pillow_advisory_is_annotated_until_code_uses_it(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            clean = Path(tmp) / "clean.py"
+            clean.write_text("from PIL import Image\n", encoding="utf-8")
+            user = Path(tmp) / "user.py"
+            user.write_text("from PIL import ImageMath\n", encoding="utf-8")
+
+            reachable, unreachable = self.icontool._split_unreachable_advisories(
+                "pillow", ["GHSA-rr9w-vmjp-9cg9", "GHSA-new-0001"], [clean]
+            )
+            self.assertEqual(reachable, ["GHSA-new-0001"])
+            self.assertEqual([item["id"] for item in unreachable], ["GHSA-rr9w-vmjp-9cg9"])
+            self.assertIn("ImageMath", unreachable[0]["reason"])
+
+            reachable, unreachable = self.icontool._split_unreachable_advisories(
+                "pillow", ["GHSA-rr9w-vmjp-9cg9"], [clean, user]
+            )
+            self.assertEqual(reachable, ["GHSA-rr9w-vmjp-9cg9"])
+            self.assertEqual(unreachable, [])
+
     def test_gradle_wrapper_version_parses_distribution_url(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             properties = Path(tmp) / "gradle-wrapper.properties"

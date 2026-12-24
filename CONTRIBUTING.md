@@ -108,6 +108,8 @@ After manual edits, run `python3 scripts/icontool.py sync` to copy the
 
 ### Validation
 
+The scripts need Python 3.11 or newer and Pillow 13 (`python3 -m pip install -r requirements.txt`). Pillow 13 dropped Python 3.10.
+
 ```bash
 python3 scripts/validate_appfilter.py
 # or via icontool:

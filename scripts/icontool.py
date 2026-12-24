@@ -222,6 +222,17 @@ PSEUDO_ACCENT_MAP = str.maketrans(
 GITHUB_REPO = "SysAdminDoc/iOSIconPack"
 GITHUB_API_ROOT = "https://api.github.com"
 OSV_QUERYBATCH_URL = "https://api.osv.dev/v1/querybatch"
+# OSV advisories that no repo code can reach. dependency-audit prints them with
+# their reason instead of failing, and treats one as reachable again as soon as
+# any repo Python file matches its `uses` pattern (an import of the module).
+UNREACHABLE_ADVISORIES: dict[str, dict[str, dict[str, str]]] = {
+    "pillow": {
+        "GHSA-rr9w-vmjp-9cg9": {
+            "reason": "ImageMath integer division crash; no repo script uses PIL.ImageMath",
+            "uses": r"^\s*(?:from\s+PIL\s+import\s+[^#\n]*\bImageMath\b|import\s+PIL\.ImageMath\b|from\s+PIL\.ImageMath\s+import\b)",
+        },
+    },
+}
 GRADLE_SERVICES_VERSIONS_URL = "https://services.gradle.org/versions/all"
 VERSION_TAG_RE = re.compile(r"^v([0-9]+(?:\.[0-9]+){2})$")
 ANDROID_NS = "{http://schemas.android.com/apk/res/android}"
@@ -3661,6 +3672,46 @@ def _osv_vuln_ids(result: object) -> list[str]:
     return ids
 
 
+def _repo_python_sources() -> list[Path]:
+    skip = {".git", ".gradle", "build", "node_modules", ".venv", "venv", "icons_raw"}
+    sources: list[Path] = []
+    for path in REPO_ROOT.rglob("*.py"):
+        if skip.intersection(path.relative_to(REPO_ROOT).parts):
+            continue
+        sources.append(path)
+    return sources
+
+
+def _split_unreachable_advisories(
+    dep_id: str,
+    advisory_ids: list[str],
+    sources: list[Path] | None = None,
+) -> tuple[list[str], list[dict[str, str]]]:
+    known = UNREACHABLE_ADVISORIES.get(dep_id, {})
+    if not known or not advisory_ids:
+        return list(advisory_ids), []
+    texts: list[tuple[Path, str]] | None = None
+    reachable: list[str] = []
+    unreachable: list[dict[str, str]] = []
+    for advisory_id in advisory_ids:
+        entry = known.get(advisory_id)
+        if entry is None:
+            reachable.append(advisory_id)
+            continue
+        if texts is None:
+            texts = [
+                (path, path.read_text(encoding="utf-8", errors="replace"))
+                for path in (_repo_python_sources() if sources is None else sources)
+            ]
+        pattern = re.compile(entry["uses"], re.MULTILINE)
+        users = [path for path, text in texts if pattern.search(text)]
+        if users:
+            reachable.append(advisory_id)
+            continue
+        unreachable.append({"id": advisory_id, "reason": entry["reason"]})
+    return reachable, unreachable
+
+
 def _osv_query(deps: list[dict[str, str]], timeout: float) -> tuple[dict[str, list[str]], str]:
     query_deps = [dep for dep in deps if dep.get("advisory_version")]
     if not query_deps:
@@ -5302,7 +5353,12 @@ def cmd_dependency_audit(args: argparse.Namespace) -> int:
     else:
         advisories, advisory_error = _osv_query(deps, args.timeout)
         for record in records:
-            record["advisories"] = advisories.get(str(record["id"]), [])
+            reachable, unreachable = _split_unreachable_advisories(
+                str(record["id"]),
+                advisories.get(str(record["id"]), []),
+            )
+            record["advisories"] = reachable
+            record["unreachable_advisories"] = unreachable
 
     vulnerable = [
         record for record in records
@@ -5354,6 +5410,8 @@ def cmd_dependency_audit(args: argparse.Namespace) -> int:
                 print(f"    advisories: {', '.join(str(item) for item in advisory_ids)}")
             elif not args.skip_osv:
                 print("    advisories: none")
+            for item in record.get("unreachable_advisories") or []:
+                print(f"    unreachable: {item['id']} ({item['reason']})")
 
         if errors or metadata_errors:
             print("\nMetadata errors")
