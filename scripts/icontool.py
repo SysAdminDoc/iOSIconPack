@@ -3425,7 +3425,7 @@ def _declared_maven_repositories() -> tuple[list[dict[str, str]], list[str]]:
 
     known_urls = {repo["url"] for repo in MAVEN_REPOSITORIES}
     known_urls.add("https://jitpack.io")
-    for match in re.finditer(r"maven\s*\{\s*url\s+['\"]([^'\"]+)['\"]", text, re.DOTALL):
+    for match in re.finditer(r"maven\s*\{\s*url\s*=?\s*['\"]([^'\"]+)['\"]", text, re.DOTALL):
         url = match.group(1).rstrip("/")
         if url not in known_urls:
             errors.append(f"undocumented Maven repository in build.gradle: {url}")
@@ -3889,21 +3889,53 @@ def _toolchain_update_records(timeout: float) -> tuple[list[dict[str, object]], 
     gradle_status = "unknown"
     if latest_gradle and current_gradle:
         gradle_status = "update available" if _is_newer_version(latest_gradle, current_gradle) else "current"
-    records.append(
-        {
-            "id": "gradle-wrapper",
-            "name": "Gradle wrapper",
-            "ecosystem": "Gradle",
-            "package": "gradle-wrapper",
-            "current": current_gradle,
-            "latest": latest_gradle,
-            "latest_source": gradle_source,
-            "status": gradle_status,
-            "scope": "local build",
-            "target_file": "gradle/wrapper/gradle-wrapper.properties",
-        }
-    )
+    gradle_record: dict[str, object] = {
+        "id": "gradle-wrapper",
+        "name": "Gradle wrapper",
+        "ecosystem": "Gradle",
+        "package": "gradle-wrapper",
+        "current": current_gradle,
+        "latest": latest_gradle,
+        "latest_source": gradle_source,
+        "status": gradle_status,
+        "scope": "local build",
+        "target_file": "gradle/wrapper/gradle-wrapper.properties",
+    }
+    if gradle_status == "update available" and _gradle_wrapper_pins_checksum():
+        checksum, checksum_error = _gradle_distribution_sha256(latest_gradle, timeout)
+        if checksum_error:
+            metadata_errors.append(f"Gradle wrapper: {checksum_error}")
+        else:
+            gradle_record["distribution_sha256"] = checksum
+    records.append(gradle_record)
     return records, errors + metadata_errors
+
+
+def _gradle_wrapper_distribution_type(properties_path: Path = GRADLE_WRAPPER_PROPERTIES) -> str:
+    if not properties_path.exists():
+        return "bin"
+    match = re.search(r"gradle-[0-9.]+-(bin|all)\.zip", properties_path.read_text(encoding="utf-8"))
+    return match.group(1) if match else "bin"
+
+
+def _gradle_wrapper_pins_checksum(properties_path: Path = GRADLE_WRAPPER_PROPERTIES) -> bool:
+    if not properties_path.exists():
+        return False
+    return re.search(r"(?m)^distributionSha256Sum=", properties_path.read_text(encoding="utf-8")) is not None
+
+
+def _gradle_distribution_sha256(version: str, timeout: float) -> tuple[str, str]:
+    url = (
+        "https://services.gradle.org/distributions/"
+        f"gradle-{version}-{_gradle_wrapper_distribution_type()}.zip.sha256"
+    )
+    content, error = _fetch_text(url, timeout)
+    if content is None:
+        return "", f"distribution checksum unavailable from {url}: {error}"
+    checksum = content.strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", checksum):
+        return "", f"distribution checksum from {url} is not a SHA-256 hex digest"
+    return checksum, ""
 
 
 def _toolchain_planned_updates(records: list[dict[str, object]]) -> list[dict[str, object]]:
@@ -3934,7 +3966,7 @@ def _toolchain_replace_requirement(workspace: Path, package: str, version: str) 
     path.write_text(updated, encoding="utf-8")
 
 
-def _toolchain_replace_gradle_wrapper(workspace: Path, version: str) -> None:
+def _toolchain_replace_gradle_wrapper(workspace: Path, version: str, sha256: str = "") -> None:
     path = workspace / GRADLE_WRAPPER_PROPERTIES.relative_to(REPO_ROOT)
     content = path.read_text(encoding="utf-8")
     updated, count = re.subn(
@@ -3944,6 +3976,11 @@ def _toolchain_replace_gradle_wrapper(workspace: Path, version: str) -> None:
     )
     if count != 1:
         raise ValueError(f"{_display_path(path)}: could not update Gradle wrapper distributionUrl")
+    # A pinned checksum must move with the URL, or the wrapper refuses the new download.
+    if re.search(r"(?m)^distributionSha256Sum=", updated):
+        if not sha256:
+            raise ValueError(f"{_display_path(path)}: pinned distributionSha256Sum needs the new distribution's checksum")
+        updated = re.sub(r"(?m)^distributionSha256Sum=.*$", f"distributionSha256Sum={sha256}", updated)
     path.write_text(updated, encoding="utf-8")
 
 
@@ -3967,7 +4004,7 @@ def _toolchain_apply_updates(workspace: Path, updates: list[dict[str, object]]) 
             elif dep_id == "pillow":
                 _toolchain_replace_requirement(workspace, "Pillow", latest)
             elif dep_id == "gradle-wrapper":
-                _toolchain_replace_gradle_wrapper(workspace, latest)
+                _toolchain_replace_gradle_wrapper(workspace, latest, str(record.get("distribution_sha256") or ""))
         except (OSError, ValueError) as exc:
             errors.append(str(exc))
     return errors
@@ -5938,6 +5975,13 @@ def cmd_dependency_audit(args: argparse.Namespace) -> int:
 def cmd_toolchain_upgrade_rehearsal(args: argparse.Namespace) -> int:
     records, errors = _toolchain_update_records(float(args.timeout))
     updates = _toolchain_planned_updates(records)
+    only = {item.strip() for value in (args.only or []) for item in value.split(",") if item.strip()}
+    if only:
+        unknown = sorted(only - {str(record["id"]) for record in records})
+        if unknown:
+            print(f"toolchain upgrade rehearsal: unknown --only id(s): {', '.join(unknown)}", file=sys.stderr)
+            return 2
+        updates = [record for record in updates if str(record["id"]) in only]
 
     if args.json:
         payload = {
@@ -6962,6 +7006,12 @@ def _build_parser() -> argparse.ArgumentParser:
         "--skip-gradle",
         action="store_true",
         help="Skip Gradle tasks in execute mode.",
+    )
+    rehearsal_p.add_argument(
+        "--only",
+        action="append",
+        default=None,
+        help="Limit planned updates to these ids (repeatable or comma-separated: agp, kotlin, ksp, blueprint, pillow, gradle-wrapper).",
     )
     rehearsal_p.add_argument(
         "--json",

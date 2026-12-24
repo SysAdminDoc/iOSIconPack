@@ -92,6 +92,7 @@ class DependencyAuditHelpersTest(unittest.TestCase):
             )
             requirements.write_text("Pillow>=10.0.0\n", encoding="utf-8")
             wrapper.write_text(
+                "distributionSha256Sum=" + "a" * 64 + "\n"
                 "distributionUrl=https\\://services.gradle.org/distributions/gradle-8.13-bin.zip\n",
                 encoding="utf-8",
             )
@@ -101,14 +102,42 @@ class DependencyAuditHelpersTest(unittest.TestCase):
                 [
                     {"id": "agp", "name": "Android Gradle Plugin", "latest": "8.13.0"},
                     {"id": "pillow", "name": "Pillow", "latest": "12.0.0"},
-                    {"id": "gradle-wrapper", "name": "Gradle wrapper", "latest": "9.2.1"},
+                    {
+                        "id": "gradle-wrapper",
+                        "name": "Gradle wrapper",
+                        "latest": "9.2.1",
+                        "distribution_sha256": "b" * 64,
+                    },
                 ],
             )
 
             self.assertEqual(errors, [])
             self.assertIn('const val gradle = "8.13.0"', versions.read_text(encoding="utf-8"))
             self.assertEqual(requirements.read_text(encoding="utf-8"), "Pillow>=12.0.0\n")
-            self.assertIn("gradle-9.2.1-bin.zip", wrapper.read_text(encoding="utf-8"))
+            wrapper_text = wrapper.read_text(encoding="utf-8")
+            self.assertIn("gradle-9.2.1-bin.zip", wrapper_text)
+            self.assertIn("distributionSha256Sum=" + "b" * 64 + "\n", wrapper_text)
+            self.assertNotIn("a" * 64, wrapper_text)
+
+    def test_toolchain_wrapper_bump_refuses_pinned_checksum_without_new_one(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp)
+            wrapper = workspace / self.icontool.GRADLE_WRAPPER_PROPERTIES.relative_to(REPO_ROOT)
+            wrapper.parent.mkdir(parents=True)
+            original = (
+                "distributionSha256Sum=" + "a" * 64 + "\n"
+                "distributionUrl=https\\://services.gradle.org/distributions/gradle-8.14.9-bin.zip\n"
+            )
+            wrapper.write_text(original, encoding="utf-8")
+
+            errors = self.icontool._toolchain_apply_updates(
+                workspace,
+                [{"id": "gradle-wrapper", "name": "Gradle wrapper", "latest": "9.9.4"}],
+            )
+
+            self.assertEqual(len(errors), 1)
+            self.assertIn("distributionSha256Sum", errors[0])
+            self.assertEqual(wrapper.read_text(encoding="utf-8"), original)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,6 @@ buildscript {
     repositories {
         google()
         mavenCentral()
-        maven { url 'https://jitpack.io' }
     }
 
     dependencies {
@@ -16,7 +15,19 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        maven { url 'https://jitpack.io' }
+        // JitPack serves anything published under com.github.*, so it is only asked for the
+        // reviewed dashboard transitives listed in FDROID_JITPACK_EXCEPTIONS (scripts/icontool.py).
+        maven {
+            url = 'https://jitpack.io'
+            content {
+                includeGroup 'com.github.LeonardoSM04'
+                includeGroup 'com.github.MikeOrtiz'
+                includeGroup 'com.github.jahirfiquitiva'
+                includeGroup 'com.github.javiersantos'
+                includeGroup 'com.github.sarsamurmu'
+                includeGroup 'com.jahirfiquitiva'
+            }
+        }
     }
 }
 
