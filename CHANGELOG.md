@@ -10,6 +10,8 @@ All notable changes to iOSIconPack will be documented in this file.
 
 ### Fixed
 - Tapping a launcher card on the home screen (Nova, Lawnchair, Samsung One UI and the rest) opened a browser picker instead of applying the pack. The cards go straight to the launcher now.
+- Settings, Phone, Clock, Calendar, Weather, Files and other built-in apps stayed unthemed on Xiaomi, Huawei, Honor, OPPO, OnePlus and vivo phones, because those makers rename the apps' launch screens. 70 of them are mapped now.
+- The Lawnchair card used an action only the old Lawnchair package understood. It opens current Lawnchair's apply screen again, including the Play and nightly builds.
 - The Settings icon was Apple's Shortcuts art in every era. It's a gray gear now, and the iOS 26 version sits on a lighter glass tile like the real one.
 - Gmail, Google Maps, Google Search, Google Photos, Google Calendar, Google Translate and Spotify were showing Apple's own Mail, Maps, Safari, Photos, Calendar, Translate and Music icons. All seven use their real icons again in every era.
 - `fetch_icons.py` looks up each app by its exact App Store bundle ID and refuses a result for any other app. A cached source image is downloaded again when the app it came from changes.
