@@ -5,6 +5,7 @@
     <string name="icon_request_consent_accept">Continue</string>
     <string name="icon_request_consent_deny">Not now</string>
     <string name="launcher_apply_samsung_notice">Samsung One UI applies third-party icon packs through Good Lock Theme Park. Apply the pack there again after each update so new icons show up.</string>
+    <string name="launcher_apply_lawnchair_notice">Updated the pack? Force-stop Lawnchair to load new icons.</string>
     <string name="launcher_apply_diagnostics_clip_label" translatable="false">iOS Icon Pack launcher diagnostics</string>
     <string name="launcher_apply_unavailable">Could not open %1$s. Install the launcher or choose iOS Icon Pack in its icon settings.</string>
     <string name="launcher_apply_unavailable_report">Could not open %1$s. Launcher diagnostics were copied for a bug report. Install the launcher or choose iOS Icon Pack in its icon settings.</string>

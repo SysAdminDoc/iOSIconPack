@@ -231,6 +231,9 @@ class LauncherApplyActivity : Activity() {
             "lawnchair" to ApplyTarget(
                 label = "Lawnchair",
                 fallbackPackage = "app.lawnchair",
+                // Lawnchair reads a pack's appfilter once per process and never drops it,
+                // even when the pack is updated or picked again.
+                noticeResId = R.string.launcher_apply_lawnchair_notice,
             ) { context ->
                 LauncherIntents.lawnchair(context.packageName) { pkg ->
                     context.packageManager.getLaunchIntentForPackage(pkg) != null

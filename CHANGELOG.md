@@ -2,6 +2,11 @@
 
 All notable changes to iOSIconPack will be documented in this file.
 
+## Unreleased
+
+### Fixed
+- The Lawnchair card now tells you to force-stop Lawnchair after you update the pack. Lawnchair keeps the icon list it read before the update until it restarts, even if you pick the pack again, so new icons and the live Clock didn't show.
+
 ## [v1.2.7], 2026-12-24
 
 ### Added

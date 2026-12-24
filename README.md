@@ -62,7 +62,7 @@ The default app mapping uses the iOS 18 set. You can still browse every era in t
 
 ## Install
 
-You need a launcher that accepts third-party icon packs. If you're picking one, start with Lawnchair or Kvaesitso. Both are free and open source, and both read the whole pack.
+You need a launcher that accepts third-party icon packs. If you're picking one, start with Lawnchair or Kvaesitso. Both are free and open source, and both read the whole pack. Both also keep the icon list they read before you update the pack, so new icons and the live Clock won't show until you force-stop Lawnchair in your phone's app settings, or pick iOS Icon Pack again in Kvaesitso's icon settings.
 
 Niagara, Smart Launcher, Action Launcher, Apex, ADW, OnePlus Launcher and Projectivy work too. Nova still applies the pack, though its original developer left the project in September 2025. Samsung phones apply packs through Theme Park, and you'll need to apply the pack there again after each update so new icons show up. Stock Pixel Launcher still has no third-party icon-pack picker (as of December 2026).
 
