@@ -8,6 +8,9 @@ All notable changes to iOSIconPack will be documented in this file.
 - A Preview Icon Shapes card on the home screen. It shows any era cropped to a squircle, circle, rounded square, square or teardrop, so you can see how the pack will look before picking a launcher shape.
 - A Compare With Your Apps card. It puts the icons you have now next to the pack's, in any era and shape, and tells you how many of your apps are covered. Nothing leaves your phone.
 
+### Changed
+- Lawnchair is the first launcher card on the home screen now, and Nova moved down the list. The Samsung note also reminds you to apply the pack in Theme Park again after each update so new icons show up.
+
 ### Fixed
 - Tapping a launcher card on the home screen (Nova, Lawnchair, Samsung One UI and the rest) opened a browser picker instead of applying the pack. The cards go straight to the launcher now.
 - Settings, Phone, Clock, Calendar, Weather, Files and other built-in apps stayed unthemed on Xiaomi, Huawei, Honor, OPPO, OnePlus and vivo phones, because those makers rename the apps' launch screens. 70 of them are mapped now.

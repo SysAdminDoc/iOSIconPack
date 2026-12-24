@@ -34,7 +34,7 @@
   &nbsp;&middot;&nbsp;
   <a href="https://github.com/SysAdminDoc/iOSIconPack/releases/latest"><strong>Download the APK</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22:%22com.sysadmindoc.iosicons%22,%22url%22:%22https://github.com/SysAdminDoc/iOSIconPack%22,%22author%22:%22SysAdminDoc%22,%22name%22:%22iOS%20Icon%20Pack%22,%22additionalSettings%22:%22%7B%5C%22apkFilterRegEx%5C%22:%5C%22release%5C%22%7D%22%7D"><strong>Add to Obtainium</strong></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22:%22com.sysadmindoc.iosicons%22,%22url%22:%22https://github.com/SysAdminDoc/iOSIconPack%22,%22author%22:%22SysAdminDoc%22,%22name%22:%22iOS%20Icon%20Pack%22,%22additionalSettings%22:%22%7B%5C%22apkFilterRegEx%5C%22:%5C%22release%5C%22,%5C%22allowedSigningCertHashes%5C%22:%5C%22DB:A1:AA:88:E3:7B:90:15:5F:CA:31:35:CA:3B:78:1D:E9:2C:22:51:07:E4:7C:98:06:E7:5B:F8:80:55:FD:D8%5C%22%7D%22%7D"><strong>Add to Obtainium</strong></a>
 </p>
 
 ## See it in action
@@ -54,23 +54,31 @@
 - **Shape preview.** The Preview Icon Shapes card shows every era cropped the way launchers crop icons, from squircle and circle to teardrop.
 - **Side by side with your apps.** Compare With Your Apps puts your current icons next to the pack's, in any era, and counts how many of your apps are covered. It all happens on your phone.
 - **Six original wallpapers.** Each included background was designed for this pack and works offline.
-- **No ads or tracking.** There are no analytics SDKs, in-app purchases, or license checks.
+- **No ads or tracking.** There are no analytics and nothing to buy. The dashboard library ships Google's billing and license-check code, but this app keeps it switched off.
 
 The default app mapping uses the iOS 18 set. You can still browse every era in the dashboard and choose individual alternatives through launchers that provide an icon picker.
 
 ## Install
 
-You need a launcher that accepts third-party icon packs. Nova, Lawnchair, Niagara, Action Launcher, Smart Launcher, Apex, ADW, OnePlus Launcher, and Projectivy are supported. Samsung users can apply packs through Theme Park. Stock Pixel Launcher does not offer a third-party icon-pack picker.
+You need a launcher that accepts third-party icon packs. If you're picking one, start with Lawnchair or Kvaesitso. Both are free and open source, and both read the whole pack.
+
+Niagara, Smart Launcher, Action Launcher, Apex, ADW, OnePlus Launcher and Projectivy work too. Nova still applies the pack, though its original developer left the project in September 2025. Samsung phones apply packs through Theme Park, and you'll need to apply the pack there again after each update so new icons show up. Stock Pixel Launcher still has no third-party icon-pack picker (as of December 2026).
 
 ### Obtainium
 
 1. Install [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest).
-2. Open the [iOS Icon Pack Obtainium link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22:%22com.sysadmindoc.iosicons%22,%22url%22:%22https://github.com/SysAdminDoc/iOSIconPack%22,%22author%22:%22SysAdminDoc%22,%22name%22:%22iOS%20Icon%20Pack%22,%22additionalSettings%22:%22%7B%5C%22apkFilterRegEx%5C%22:%5C%22release%5C%22%7D%22%7D) on your phone.
+2. Open the [iOS Icon Pack Obtainium link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22:%22com.sysadmindoc.iosicons%22,%22url%22:%22https://github.com/SysAdminDoc/iOSIconPack%22,%22author%22:%22SysAdminDoc%22,%22name%22:%22iOS%20Icon%20Pack%22,%22additionalSettings%22:%22%7B%5C%22apkFilterRegEx%5C%22:%5C%22release%5C%22,%5C%22allowedSigningCertHashes%5C%22:%5C%22DB:A1:AA:88:E3:7B:90:15:5F:CA:31:35:CA:3B:78:1D:E9:2C:22:51:07:E4:7C:98:06:E7:5B:F8:80:55:FD:D8%5C%22%7D%22%7D) on your phone.
 3. Install the latest signed release, then select iOS Icon Pack in your launcher's appearance settings.
 
 ### Manual install
 
 Download `iOSIconPack-v1.2.6-release.apk` from [GitHub Releases](https://github.com/SysAdminDoc/iOSIconPack/releases/latest). Android 8.0 or newer is required.
+
+Official APKs are signed with this certificate. The Obtainium link checks it for you, and `apksigner verify --print-certs` shows it for a downloaded file.
+
+```
+SHA-256: DB:A1:AA:88:E3:7B:90:15:5F:CA:31:35:CA:3B:78:1D:E9:2C:22:51:07:E4:7C:98:06:E7:5B:F8:80:55:FD:D8
+```
 
 ## Icon coverage
 
@@ -88,6 +96,8 @@ The [live gallery](https://sysadmindoc.github.io/iOSIconPack/) lists every shipp
 ## Privacy
 
 iOS Icon Pack does not collect analytics, show ads, or sell data. The optional icon-request flow can include package names and basic device details so missing apps can be mapped correctly. Nothing is uploaded unless you submit the GitHub request.
+
+The dashboard library, Blueprint, bundles code for Google Play billing, Google's license check, PiracyChecker and parts of Google Play services. This app turns billing and license checks off and removes their permissions.
 
 ## Build locally
 
@@ -130,4 +140,6 @@ The Android dashboard is built with [Blueprint](https://github.com/jahirfiquitiv
 
 ## License
 
-Released under the [MIT License](LICENSE).
+The code is released under the [MIT License](LICENSE).
+
+The icon artwork is a different matter. Icons made from App Store app icons belong to their owners and aren't covered by the MIT License, and app names and logos are their owners' trademarks. This project isn't affiliated with or endorsed by Apple or any app maker shown here.

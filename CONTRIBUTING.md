@@ -49,6 +49,12 @@ JAVA_HOME="C:/Program Files/Android/Android Studio/jbr" ./gradlew assembleReleas
 > dashboard (browse-only) regardless of the active era. The active era only
 > controls what gets applied automatically by your launcher.
 
+## Artwork sources and licensing
+
+The code in this repo is MIT-licensed. The icon artwork isn't. Icons made from App Store app icons belong to their owners, and app names and logos are their owners' trademarks. `app/src/main/assets/icon_provenance.json` records where each shipped PNG came from, but a source URL there is provenance only, not permission to reuse the art.
+
+Only send art you made yourself or art whose license lets this project ship it, and say which in your pull request. Run `python fetch_icons.py --write-provenance` after adding a PNG so its provenance record stays current.
+
 ## Appfilter + drawable wiring
 
 Every new icon must be wired into four XML files. The `icontool` script does

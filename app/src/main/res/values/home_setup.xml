@@ -12,15 +12,15 @@
         <item>Compare With Your Apps</item>
         <item>Download the Latest Release</item>
         <item>Request an Icon</item>
-        <item>Nova Launcher</item>
-        <item>Action Launcher</item>
-        <item>Smart Launcher</item>
-        <item>OnePlus Launcher</item>
         <item>Lawnchair</item>
         <item>Niagara Launcher</item>
+        <item>Smart Launcher</item>
+        <item>Action Launcher</item>
+        <item>OnePlus Launcher</item>
         <item>Projectivy Launcher</item>
         <item>ADW Launcher</item>
         <item>Apex Launcher</item>
+        <item>Nova Launcher</item>
         <item>Samsung One UI</item>
     </string-array>
     <string-array name="home_list_descriptions">
@@ -29,15 +29,15 @@
         <item>See your current icons next to the ones in this pack</item>
         <item>Get the signed APK from GitHub Releases</item>
         <item>Send the app name and package details on GitHub</item>
-        <item>Apply this pack through Nova Launcher</item>
-        <item>Apply this pack through Action Launcher</item>
-        <item>Apply this pack through Smart Launcher</item>
-        <item>Open the OnePlus icon pack selector</item>
         <item>Apply this pack through Lawnchair</item>
         <item>Apply this pack through Niagara Launcher</item>
+        <item>Apply this pack through Smart Launcher</item>
+        <item>Apply this pack through Action Launcher</item>
+        <item>Open the OnePlus icon pack selector</item>
         <item>Apply this pack through Projectivy Launcher</item>
         <item>Apply this pack through ADW Launcher</item>
         <item>Apply this pack through Apex Launcher</item>
+        <item>Apply this pack through Nova Launcher</item>
         <item>Open Samsung Theme Park guidance for One UI</item>
     </string-array>
     <string-array name="home_list_icons" translatable="false">
@@ -63,15 +63,15 @@
         <item>iosiconpack://preview/apps</item>
         <item>https://github.com/SysAdminDoc/iOSIconPack/releases/latest</item>
         <item>https://github.com/SysAdminDoc/iOSIconPack/issues/new?template=icon-request.yml&amp;labels=icon-request</item>
-        <item>iosiconpack://apply/nova</item>
-        <item>iosiconpack://apply/action</item>
-        <item>iosiconpack://apply/smart</item>
-        <item>iosiconpack://apply/oneplus</item>
         <item>iosiconpack://apply/lawnchair</item>
         <item>iosiconpack://apply/niagara</item>
+        <item>iosiconpack://apply/smart</item>
+        <item>iosiconpack://apply/action</item>
+        <item>iosiconpack://apply/oneplus</item>
         <item>iosiconpack://apply/projectivy</item>
         <item>iosiconpack://apply/adw</item>
         <item>iosiconpack://apply/apex</item>
+        <item>iosiconpack://apply/nova</item>
         <item>iosiconpack://apply/samsung</item>
     </string-array>
 </resources>
