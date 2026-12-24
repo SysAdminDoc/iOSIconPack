@@ -160,6 +160,32 @@ class DependencyAuditHelpersTest(unittest.TestCase):
             self.assertIn("distributionSha256Sum", errors[0])
             self.assertEqual(wrapper.read_text(encoding="utf-8"), original)
 
+    def test_rehearsal_gradle_step_writes_hashes_for_upgraded_artifacts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp)
+            gradle = workspace / "gradlew"
+
+            without = self.icontool._toolchain_gradle_command(workspace, gradle, ["assembleRelease"])
+            (workspace / "gradle").mkdir()
+            (workspace / "gradle" / "verification-metadata.xml").write_text("<verification-metadata/>\n")
+            with_metadata = self.icontool._toolchain_gradle_command(workspace, gradle, ["assembleRelease"])
+
+        self.assertEqual(without, [str(gradle), "assembleRelease", "--no-daemon"])
+        self.assertEqual(
+            with_metadata,
+            [str(gradle), "--write-verification-metadata", "sha256", "assembleRelease", "--no-daemon"],
+        )
+
+    def test_shipped_verification_metadata_pins_sha256(self) -> None:
+        text = (REPO_ROOT / "gradle" / "verification-metadata.xml").read_bytes()
+
+        self.assertNotIn(b"\r\n", text)
+        self.assertIn(b"<verify-metadata>true</verify-metadata>", text)
+        self.assertIn(b'<trust file=".*-sources[.]jar" regex="true"/>', text)
+        # aapt2 ships one jar per OS; a Windows-only list breaks Linux and macOS builds.
+        for platform in (b"windows", b"linux", b"osx"):
+            self.assertRegex(text, rb'artifact name="aapt2-[^"]+-' + platform + rb'\.jar"')
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -207,6 +207,43 @@ your real launcher is left alone. Uninstall any release build of the pack first:
 the debug build is signed with a different key and won't install over it. Gradle
 uninstalls the debug app when the run ends.
 
+### Dependency verification
+
+Gradle checks every dependency it downloads against the SHA-256 sums in
+`gradle/verification-metadata.xml`. A changed or unlisted artifact stops the
+build. That covers JitPack too, where anyone can publish under `com.github.*`.
+
+After you change a dependency, the Android Gradle plugin, Kotlin or the Gradle
+wrapper, regenerate the file and read the diff before you commit it:
+
+```bash
+rm gradle/verification-metadata.xml
+./gradlew --write-verification-metadata sha256 test assembleDebug assembleRelease \
+  lintRelease verifyNoStoreLibraries assembleDebugAndroidTest \
+  :app:dependencies --configuration releaseRuntimeClasspath buildEnvironment
+# then, with an emulator running:
+./gradlew --write-verification-metadata sha256 connectedDebugAndroidTest
+```
+
+Use the real build tasks rather than `help`. Lint, aapt2 and R8 fetch their own
+tools while tasks run, and a `help` run never sees them. Deleting the old file
+first drops entries for dependencies you removed. Then add back by hand the two
+things one machine can't record:
+
+- The `<trusted-artifacts>` rules for `-sources.jar` and `-javadoc.jar`, which
+  Android Studio downloads when it syncs.
+- aapt2's jars for the other two systems. Gradle lists only the one for yours
+  (`aapt2-<version>-windows.jar`, `-linux.jar` or `-osx.jar`). Download the
+  other two from
+  `https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/<version>/`
+  and add their SHA-256 sums.
+
+On Windows Gradle writes the file with CRLF line endings, so convert it to LF
+before committing. `python -m pytest tests` fails if the file has CRLF or lacks
+an aapt2 jar for any of the three systems. `icontool.py toolchain-upgrade-rehearsal
+--execute` writes the hashes of upgraded artifacts into its temporary worktree so
+they don't stop its build; the real upgrade still needs the steps above.
+
 ## Commit style
 
 - One commit per logical change. "Why" in the subject, not "what".

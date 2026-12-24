@@ -4091,6 +4091,20 @@ def _toolchain_worktree_remove(workspace: Path) -> None:
     )
 
 
+def _toolchain_gradle_command(workspace: Path, gradle: Path, tasks: list[str]) -> list[str]:
+    """The rehearsal's Gradle command line.
+
+    Upgraded artifacts have no entry in gradle/verification-metadata.xml, so
+    the rehearsal writes their hashes into the temporary worktree's copy
+    instead of failing verification. A real upgrade regenerates the file as
+    CONTRIBUTING.md describes and reviews the diff.
+    """
+    command = [str(gradle)]
+    if (workspace / "gradle" / "verification-metadata.xml").exists():
+        command += ["--write-verification-metadata", "sha256"]
+    return [*command, *tasks, "--no-daemon"]
+
+
 def _toolchain_run_step(label: str, command: list[str], workspace: Path) -> int:
     print(f"\nrehearsal: {label}")
     print("  " + " ".join(command))
@@ -6126,7 +6140,7 @@ def cmd_toolchain_upgrade_rehearsal(args: argparse.Namespace) -> int:
             gradle_tasks = list(args.gradle_task or ["test", "lintRelease", "assembleRelease"])
             gradle_rc = _toolchain_run_step(
                 "Gradle build/lint after temporary upgrades",
-                [str(workspace / gradle), *gradle_tasks, "--no-daemon"],
+                _toolchain_gradle_command(workspace, workspace / gradle, gradle_tasks),
                 workspace,
             )
             if gradle_rc != 0 and rc == 0:

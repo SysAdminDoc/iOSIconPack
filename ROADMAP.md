@@ -8,16 +8,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
 
 ### P3
 
-- [ ] P3 — Add Gradle dependency verification metadata
-  Why: the build resolves from JitPack, where anyone can publish under `com.github.*`. Gradle fixed silent repository fall-through (GHSA-j5m7-59rp-24f5), but nothing pins artifact checksums.
-  Evidence: `build.gradle` repositories; the GHSA-j5m7-59rp-24f5 advisory page; the Gradle 8.14.9 dependency verification guide (`gradle --write-verification-metadata sha256 help`); Gradle's "Securing the Build Tool" page.
-  Touches: new `gradle/verification-metadata.xml` (via `--write-verification-metadata sha256`); `CONTRIBUTING.md` (how to refresh it).
-  Acceptance:
-  - `./gradlew assembleRelease` fails when any artifact hash is altered.
-  - `preflight` passes on a clean checkout.
-  Complexity: M
-  State: not started. The CONTRIBUTING text is drafted in `.claude/pending/dependency-verification-CONTRIBUTING-draft.md`. Once metadata exists, the rehearsal's Gradle step needs `--write-verification-metadata sha256`.
-
 - [ ] P3 — Split `scripts/icontool.py` into a package
   Why: one 6,437-line file holds 28 subcommands, so validators, network audits and generators share module state and are hard to test in isolation.
   Evidence: `scripts/icontool.py` line count; `tests/` imports.
