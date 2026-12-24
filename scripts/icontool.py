@@ -104,6 +104,7 @@ APPFILTER_ASSET = ASSETS / "appfilter.xml"
 DRAWABLE_XML_RES = RES_XML / "drawable.xml"
 DRAWABLE_XML_ASSET = ASSETS / "drawable.xml"
 APPMAP_XML = RES_XML / "appmap.xml"
+GRAYSCALE_ICON_MAP_XML = RES_XML / "grayscale_icon_map.xml"
 ICON_PACK_XML = REPO_ROOT / "app/src/main/res/values/icon_pack.xml"
 MYAPP_KT = REPO_ROOT / "buildSrc/src/main/java/MyApp.kt"
 VERSIONS_KT = REPO_ROOT / "buildSrc/src/main/java/Versions.kt"
@@ -772,6 +773,72 @@ def _parse_component(raw: str) -> tuple[str, str]:
 def _norm_component(raw: str) -> str:
     pkg, act = _parse_component(raw)
     return f"ComponentInfo{{{pkg}/{act}}}"
+
+
+# ---------------------------------------------------------------------------
+# Lawnchair themed-icon source (res/xml/grayscale_icon_map.xml)
+# ---------------------------------------------------------------------------
+
+def _grayscale_icon_map_entries(
+    appfilter_text: str,
+    mono_names: set[str] | None = None,
+) -> list[tuple[str, str]]:
+    """Return sorted (package, mono drawable) pairs for Lawnchair's themed icons.
+
+    Lawnchair keys themed icons by package, not component, so each package takes
+    the drawable most of its appfilter components use (the first one seen wins a
+    tie). Only drawables with a `<name>_mono` vector are listed, which leaves out
+    ph_* placeholders.
+    """
+    if mono_names is None:
+        mono_names = {path.stem for path in DRAWABLE_VEC.glob("*_mono.xml")}
+    counts: dict[str, dict[str, int]] = {}
+    for item in ET.fromstring(appfilter_text).iter("item"):
+        component = item.get("component") or ""
+        drawable = item.get("drawable") or ""
+        if not _COMPONENT_INFO_RE.search(component):
+            continue
+        mono = f"{drawable}_mono"
+        if mono not in mono_names:
+            continue
+        package, _ = _parse_component(component)
+        per_package = counts.setdefault(package, {})
+        per_package[mono] = per_package.get(mono, 0) + 1
+    return [
+        (package, max(per_package, key=per_package.__getitem__))
+        for package, per_package in sorted(counts.items())
+    ]
+
+
+def _grayscale_icon_map_xml(entries: list[tuple[str, str]]) -> str:
+    lines = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        "<!--",
+        "    Generated from appfilter.xml by `python scripts/icontool.py rebuild`; do not edit.",
+        "    Lawnchair 14+ lists the pack under Settings > Themed icons (the",
+        "    app.lawnchair.icons.THEMED_ICON filter on MainActivity) and reads this map:",
+        "    each package gets the monochrome layer of the icon appfilter.xml gives it.",
+        "    The drawable must be an @drawable reference; Lawnchair reads it with",
+        "    getAttributeResourceValue and skips plain names.",
+        "-->",
+        "<icons>",
+    ]
+    lines.extend(
+        f'    <icon package="{package}" drawable="@drawable/{mono}" />'
+        for package, mono in entries
+    )
+    lines.append("</icons>")
+    return "\n".join(lines) + "\n"
+
+
+def _sync_grayscale_icon_map(appfilter_text: str | None = None) -> None:
+    """Regenerate grayscale_icon_map.xml so Lawnchair's themed icons follow appfilter."""
+    text = appfilter_text if appfilter_text is not None else _read(APPFILTER_RES)
+    content = _grayscale_icon_map_xml(_grayscale_icon_map_entries(text))
+    if GRAYSCALE_ICON_MAP_XML.exists() and _read(GRAYSCALE_ICON_MAP_XML) == content:
+        return
+    _write(GRAYSCALE_ICON_MAP_XML, content)
+    print(f"  wrote {GRAYSCALE_ICON_MAP_XML.relative_to(REPO_ROOT)}")
 
 
 # ---------------------------------------------------------------------------
@@ -4187,6 +4254,7 @@ def cmd_add(args: argparse.Namespace) -> int:
         print(f"  = drawable.xml: skipped appfilter-only drawable {drawable}")
 
     _write_pair(APPFILTER_RES, APPFILTER_ASSET, af)
+    _sync_grayscale_icon_map(af)
     _write_pair(DRAWABLE_XML_RES, DRAWABLE_XML_ASSET, dw)
     _sync_icon_pack_xml(dw)
     _write(APPMAP_XML, am)
@@ -4216,6 +4284,7 @@ def cmd_link(args: argparse.Namespace) -> int:
         print(f"  + {norm} -> {drawable}")
 
     _write_pair(APPFILTER_RES, APPFILTER_ASSET, af)
+    _sync_grayscale_icon_map(af)
     _write(APPMAP_XML, am)
     print(f"  wrote {APPMAP_XML.relative_to(REPO_ROOT)}")
     print(f"\nDone: {added} component(s) linked to '{drawable}'.")
@@ -4283,6 +4352,7 @@ def cmd_remove(args: argparse.Namespace) -> int:
                 print(f"  skip prune: {drawable} not found in drawable.xml")
 
     _write_pair(APPFILTER_RES, APPFILTER_ASSET, af)
+    _sync_grayscale_icon_map(af)
     _write_pair(DRAWABLE_XML_RES, DRAWABLE_XML_ASSET, dw)
     _write(APPMAP_XML, am)
     print(f"  wrote {APPMAP_XML.relative_to(REPO_ROOT)}")
@@ -4352,6 +4422,16 @@ def cmd_launcher_compat_check(args: argparse.Namespace) -> int:  # noqa: ARG001
                 {"ch.deletescape.lawnchair.PICK_ICON"},
             ),
             "ch.deletescape.lawnchair.ICONPACK + PICK_ICON",
+        ),
+        (
+            "Lawnchair themed icons",
+            GRAYSCALE_ICON_MAP_XML.exists()
+            and _has_intent_filter(
+                filters,
+                {"app.lawnchair.icons.THEMED_ICON"},
+                {"android.intent.category.DEFAULT"},
+            ),
+            "app.lawnchair.icons.THEMED_ICON + DEFAULT and res/xml/grayscale_icon_map.xml",
         ),
         (
             "Smart Launcher",
@@ -5977,6 +6057,7 @@ def cmd_rebuild(args: argparse.Namespace) -> int:
         print("drawable.xml is already in sync with disk. Nothing to do.")
         if not dry_run:
             _sync_icon_pack_xml(dw)
+            _sync_grayscale_icon_map()
         return 0
 
     if missing:
@@ -6008,6 +6089,7 @@ def cmd_rebuild(args: argparse.Namespace) -> int:
 
     _write_pair(DRAWABLE_XML_RES, DRAWABLE_XML_ASSET, dw)
     _sync_icon_pack_xml(dw)
+    _sync_grayscale_icon_map()
     print(f"\nDone: {len(missing)} added, {len(stale)} removed.")
     return 0
 

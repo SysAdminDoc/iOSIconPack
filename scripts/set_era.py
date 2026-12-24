@@ -38,6 +38,7 @@ from icontool import (  # noqa: E402
     DRAWABLE_HDPI,
     DRAWABLE_VEC,
     _read,
+    _sync_grayscale_icon_map,
     _write_pair,
 )
 
@@ -246,6 +247,7 @@ def cmd_set(args: argparse.Namespace) -> int:
         return 0
 
     _write_pair(APPFILTER_RES, APPFILTER_ASSET, new_content)
+    _sync_grayscale_icon_map(new_content)
     print(f"\nDone. Run `python3 scripts/icontool.py check` to validate.")
     return 0
 

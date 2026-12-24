@@ -50,7 +50,7 @@
 - **Six iOS eras.** Each era includes 57 matching icons. iOS 18 uses each app's current App Store art, and iOS 14 to 17 are color variations of it, from the warm, rich iOS 14 tones to the flatter iOS 17 look. iOS 26 Liquid Glass adds a frosted glass finish and stands furthest apart.
 - **367 raster icons.** The catalog combines 342 era variants with 25 exact icons for popular third-party apps.
 - **Broad app coverage.** 687 component mappings connect the artwork to common Android apps and system tools.
-- **Android themed icons.** Every catalog icon includes a monochrome vector and a transparent glyph variant.
+- **Android themed icons.** Every catalog icon includes a monochrome vector and a transparent glyph variant. In Lawnchair you can pick the pack as the themed icon source, so mapped apps get its glyphs when themed icons are on.
 - **Shape preview.** The Preview Icon Shapes card shows every era cropped the way launchers crop icons, from squircle and circle to teardrop.
 - **Side by side with your apps.** Compare With Your Apps puts your current icons next to the pack's, in any era, and counts how many of your apps are covered. It all happens on your phone.
 - **Six original wallpapers.** Each included background was designed for this pack and works offline.

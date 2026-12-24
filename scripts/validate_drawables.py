@@ -11,6 +11,8 @@ Checks:
   6. iOS 26 Liquid Glass icons use clipped squircle corners and opaque centers.
   7. Glyph-only variants exist for vector monochrome sources and stay vector.
   8. Every icon_pack.xml Previews filter has a non-empty array of shipped drawables.
+  9. Lawnchair's grayscale_icon_map.xml points every package at an existing
+     @drawable/*_mono vector, and every package is one appfilter.xml maps.
 
 Exit 0 on success, 1 on any failure.
 """
@@ -36,6 +38,8 @@ ANDROID_MANIFEST = REPO_ROOT / "app/src/main/AndroidManifest.xml"
 WALLPAPERS_XML = REPO_ROOT / "app/src/main/res/values/wallpapers.xml"
 FRAMES_SETUP_XML = REPO_ROOT / "app/src/main/res/values/frames_setup.xml"
 PROVENANCE_JSON = ASSETS_DIR / "icon_provenance.json"
+APPFILTER_XML = REPO_ROOT / "app/src/main/res/xml/appfilter.xml"
+GRAYSCALE_ICON_MAP_XML = REPO_ROOT / "app/src/main/res/xml/grayscale_icon_map.xml"
 RAW_GITHUB_PREFIX = "https://raw.githubusercontent.com/SysAdminDoc/iOSIconPack/master/"
 
 EXPECTED_SIZE = 192          # px
@@ -379,6 +383,58 @@ def check_glyph_variants() -> tuple[list[str], int]:
     return errors, len(glyph_files)
 
 
+def _appfilter_packages(appfilter_path: Path) -> set[str]:
+    packages: set[str] = set()
+    for item in ET.parse(appfilter_path).getroot().iter("item"):
+        component = item.get("component") or ""
+        if component.startswith("ComponentInfo{") and "/" in component:
+            packages.add(component.removeprefix("ComponentInfo{").split("/", 1)[0].strip())
+    return packages
+
+
+def check_grayscale_icon_map(
+    map_path: Path = GRAYSCALE_ICON_MAP_XML,
+    appfilter_path: Path = APPFILTER_XML,
+    vec_dir: Path = VEC_DIR,
+) -> tuple[list[str], int]:
+    """Lawnchair's themed-icon map: every entry is an existing *_mono vector
+    referenced as @drawable/..., and every package is one appfilter maps."""
+    label = map_path.name
+    if not map_path.exists():
+        return [f"  MISSING THEMED MAP  {label} (run `python scripts/icontool.py rebuild`)"], 0
+    try:
+        root = ET.parse(map_path).getroot()
+        packages = _appfilter_packages(appfilter_path)
+    except ET.ParseError as exc:
+        return [f"  MALFORMED THEMED MAP  {exc}"], 0
+
+    errors: list[str] = []
+    seen: set[str] = set()
+    count = 0
+    for icon in root.iter("icon"):
+        count += 1
+        package = (icon.get("package") or "").strip()
+        drawable = (icon.get("drawable") or "").strip()
+        if not package:
+            errors.append(f"  THEMED MAP  {label}: <icon> without a package")
+            continue
+        if package in seen:
+            errors.append(f"  THEMED MAP  {label}: {package} is listed twice")
+        seen.add(package)
+        if package not in packages:
+            errors.append(f"  THEMED MAP  {label}: {package} is not mapped in appfilter.xml")
+        # Lawnchair reads the attribute with getAttributeResourceValue, so a
+        # plain drawable name (no @drawable/) is silently skipped on device.
+        name = drawable.removeprefix("@drawable/")
+        if not drawable.startswith("@drawable/") or not name.endswith("_mono"):
+            errors.append(f"  THEMED MAP  {label}: {package} -> {drawable!r} must be @drawable/<icon>_mono")
+        elif not (vec_dir / f"{name}.xml").exists():
+            errors.append(f"  THEMED MAP  {label}: {package} -> {drawable} has no {name}.xml")
+    if count == 0:
+        errors.append(f"  THEMED MAP  {label}: no <icon> entries")
+    return errors, count
+
+
 def _resource_name(value: str) -> str:
     return value.strip().removeprefix("@").split("/")[-1]
 
@@ -634,6 +690,7 @@ def main() -> int:
     filter_errors = check_icon_filters()
     themed_errors, themed_background_count = check_themed_backgrounds()
     glyph_errors, glyph_count = check_glyph_variants()
+    themed_map_errors, themed_map_count = check_grayscale_icon_map()
     wallpaper_errors = check_wallpaper_assets()
     launcher_errors = check_launcher_resources()
     liquid_glass_errors = check_liquid_glass_masks()
@@ -656,6 +713,7 @@ def main() -> int:
     all_errors.extend(filter_errors)
     all_errors.extend(themed_errors)
     all_errors.extend(glyph_errors)
+    all_errors.extend(themed_map_errors)
     all_errors.extend(wallpaper_errors)
     all_errors.extend(launcher_errors)
     all_errors.extend(liquid_glass_errors)
@@ -676,6 +734,7 @@ def main() -> int:
         f"{glyph_count} transparent glyph variant(s), "
         f"{themed_count} themed wrapper(s), "
         f"{themed_background_count} era background(s), "
+        f"{themed_map_count} Lawnchair themed-map package(s), "
         f"{provenance_count} provenance record(s))"
     )
     if squircle_warnings:
