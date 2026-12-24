@@ -2936,12 +2936,12 @@ def _inventory_classify_records(
                 "work_profile_ambiguous": bool(record.get("work_profile_ambiguous")),
                 "users": list(record.get("users", [])),
                 "candidate_appfilter_item": suggested_appfilter,
+                # Keys match the icon request form's field labels.
                 "request_record": {
                     "App name": str(record.get("app_name") or package_name),
-                    "Package name": package_name,
-                    "ComponentInfo (optional)": component,
-                    "Play Store URL": _inventory_issue_url(package_name),
-                    "Notes / reference imagery": (
+                    "Play Store link": _inventory_issue_url(package_name),
+                    "Package name or ComponentInfo (optional)": component or package_name,
+                    "Anything else": (
                         "Imported from local package inventory; verify personal/work-profile component before mapping."
                         if record.get("work_profile_ambiguous")
                         else "Imported from local package inventory."
