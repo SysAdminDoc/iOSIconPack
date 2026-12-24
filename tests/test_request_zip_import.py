@@ -1,4 +1,4 @@
-"""request-zip-import against Blueprint 2.5.1's emailed request format.
+"""request-zip-import against Blueprint's emailed request format (2.5.1 and 2.6.0).
 
 tests/fixtures/request_zip/IconRequest-20261224_101500/ holds the files
 Blueprint's SendIconRequest writes in email mode (no Request Manager key):
@@ -6,7 +6,8 @@ appfilter_/appmap_/theme_resources_<yyyyMMdd_HHmmss>.xml plus one
 <drawable>.png per app, zipped flat as IconRequest-<stamp>.zip. The text was
 built from the string templates in Blueprint-2.5.1.aar. A real request from
 the v1.2.7 release APK (API 36 emulator, 2026-12-24) has the same file names,
-layout and whitespace; only the apps and the PNG bytes differ.
+layout and whitespace; only the apps and the PNG bytes differ. A request from
+the Blueprint 2.6.0 build writes the same files.
 """
 from __future__ import annotations
 

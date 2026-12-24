@@ -15,21 +15,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   Acceptance: `./gradlew :app:connectedDebugAndroidTest` on an API 35 or 36 emulator taps "Preview Icon Shapes", "Compare With Your Apps" and the Lawnchair apply card. It asserts that the resumed activity is never a `ResolverActivity` or browser, and the test fails when `MainActivity.startActivity` unwrapping is disabled.
   Complexity: M
 
-- [ ] P1 — Upgrade to Blueprint 2.6.0, Kotlin 2.4.20 or later and KSP 2.3.16 through the rehearsal tool
-  Why:
-  - Kotlin Gradle plugin 2.2.21 is affected by GHSA-r937-wjx7-w2jp (unsafe deserialization in the Kotlin build cache), fixed in 2.4.20-Beta1.
-  - Blueprint 2.6.0 (2026-10-11) needs kotlin-stdlib 2.4.20 and brings Kuper 2.7.0 and Frames 3.8.0. Frames 3.8.0 replaces the JitPack `HarmonicColorExtractor` with `dev.jahir:harmonic-colors`.
-  Evidence: `icontool.py dependency-audit` output; the OSV entry for GHSA-r937; the Blueprint 2.6.0, Kuper 2.7.0 and Frames 3.8.0 POMs; Blueprint 2.6.0 release notes; Blueprint #340 ("App crashes when selecting the icon category twice").
-  Touches: `buildSrc/src/main/java/Versions.kt`, `buildSrc/src/main/java/Libs.kt`, `app/build.gradle`, and `FDROID_JITPACK_EXCEPTIONS` in `scripts/icontool.py` (the `HarmonicColorExtractor` entry goes away). Run it through `scripts/icontool.py toolchain-upgrade-rehearsal --execute`. compileSdk is already 37, which the Blueprint 2.6.0 AAR metadata demands.
-  Acceptance:
-  - The rehearsal passes `check` and `test lintRelease assembleRelease`.
-  - `dependency-audit` shows no Kotlin advisory.
-  - An emulator smoke test where an icon category is selected twice does not crash.
-  - The APK stays within the 13 MiB budget.
-  Complexity: M
-  State: WIP, unbuilt. `.claude/pending/0004-wip-item-2.patch` (Kotlin 2.5.0, Blueprint 2.6.0, HarmonicColorExtractor group and Jetifier removed, rehearsal CRLF fix) applies on top of the AGP 9.5.3 and Gradle 9.9.4 move, which is on master. Kotlin can't go under 2.3 because Blueprint 2.6.0 is built with 2.4.20.
-  Next: apply 0004, run the governor build, `release` size, `provenance-check --strict-fdroid`, `dependency-audit`, rewrite the commit message, and the select-a-category-twice emulator smoke.
-
 ### P2
 
 - [ ] P2 — Add a fallback squircle back and mask for unmapped apps

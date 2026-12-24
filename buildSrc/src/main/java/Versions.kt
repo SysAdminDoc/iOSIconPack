@@ -3,7 +3,7 @@
 object Versions {
     // Plugins
     const val gradle = "9.5.3"
-    const val kotlin = "2.2.21"
+    const val kotlin = "2.5.0"
 
     // App
     // minSdk 26 (Android 8.0) — adaptive icons are a mandatory feature of the
@@ -16,5 +16,5 @@ object Versions {
     const val buildTools = "36.0.0"
 
     // Blueprint
-    const val blueprint = "2.5.1"
+    const val blueprint = "2.6.0"
 }

@@ -20,7 +20,6 @@ allprojects {
         maven {
             url = 'https://jitpack.io'
             content {
-                includeGroup 'com.github.LeonardoSM04'
                 includeGroup 'com.github.MikeOrtiz'
                 includeGroup 'com.github.jahirfiquitiva'
                 includeGroup 'com.github.sarsamurmu'

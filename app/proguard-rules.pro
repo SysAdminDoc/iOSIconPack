@@ -6,3 +6,8 @@
 # the missing classes as an error.
 -dontwarn com.android.billingclient.**
 -dontwarn com.github.javiersantos.piracychecker.**
+
+# Blueprint 2.6.0 marks RequestApp and RequestManagerResponse with @Parcelize.
+# The annotation has binary retention and nothing loads it at run time; the
+# Parcelable code was generated when Blueprint was compiled.
+-dontwarn kotlinx.parcelize.Parcelize

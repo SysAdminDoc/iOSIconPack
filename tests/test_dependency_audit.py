@@ -81,13 +81,12 @@ class DependencyAuditHelpersTest(unittest.TestCase):
             versions.parent.mkdir(parents=True)
             requirements.parent.mkdir(parents=True, exist_ok=True)
             wrapper.parent.mkdir(parents=True)
-            versions.write_text(
-                'object Versions {\n'
-                '    const val gradle = "8.12.0"\n'
-                '    const val kotlin = "2.2.21"\n'
-                '    const val blueprint = "2.5.1"\n'
-                '}\n',
-                encoding="utf-8",
+            versions.write_bytes(
+                b'object Versions {\n'
+                b'    const val gradle = "8.12.0"\n'
+                b'    const val kotlin = "2.2.21"\n'
+                b'    const val blueprint = "2.5.1"\n'
+                b'}\n'
             )
             requirements.write_text("Pillow>=10.0.0\n", encoding="utf-8")
             wrapper.write_text(
@@ -112,6 +111,8 @@ class DependencyAuditHelpersTest(unittest.TestCase):
 
             self.assertEqual(errors, [])
             self.assertIn('const val gradle = "8.13.0"', versions.read_text(encoding="utf-8"))
+            # The repo is LF everywhere; a rehearsal must not turn a touched file into CRLF.
+            self.assertNotIn(b"\r", versions.read_bytes())
             self.assertEqual(requirements.read_text(encoding="utf-8"), "Pillow>=12.0.0\n")
             wrapper_text = wrapper.read_text(encoding="utf-8")
             self.assertIn("gradle-9.2.1-bin.zip", wrapper_text)

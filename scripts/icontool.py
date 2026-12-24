@@ -301,7 +301,7 @@ MAVEN_REPOSITORIES: tuple[dict[str, str], ...] = (
         "name": "JitPack",
         "url": "https://jitpack.io",
         "declaration": "https://jitpack.io",
-        "reason": "Blueprint 2.5.1 transitives still resolve GitHub-hosted artifacts such as TouchImageView, sectioned-recyclerview, RecyclerView-FastScroll, and AdaptiveIconBitmap.",
+        "reason": "Blueprint 2.6.0 transitives still resolve GitHub-hosted artifacts such as TouchImageView, sectioned-recyclerview, RecyclerView-FastScroll, and AdaptiveIconBitmap.",
     },
 )
 MAVEN_REPOSITORY_BY_ID = {repo["id"]: repo for repo in MAVEN_REPOSITORIES}
@@ -310,7 +310,6 @@ JITPACK_HINT_PREFIXES = (
     "com.jahirfiquitiva",
 )
 FDROID_JITPACK_EXCEPTIONS: dict[str, str] = {
-    "com.github.LeonardoSM04:HarmonicColorExtractor:1.0.0": "Blueprint 2.5.1 transitive runtime dependency; POM includes license and source.",
     "com.github.MikeOrtiz:TouchImageView:3.7.1": "Blueprint/Frames image-view transitive; POM includes MIT license and source.",
     "com.github.jahirfiquitiva:RecyclerView-FastScroll:9463d46": "Blueprint dashboard transitive pinned to upstream commit.",
     "com.github.sarsamurmu:AdaptiveIconBitmap:1.0.2": "Blueprint adaptive-icon helper transitive pinned by the dashboard stack.",
@@ -3166,7 +3165,7 @@ def _inventory_classify_records(
     return classified
 
 
-# Blueprint 2.5.1 emails in-app requests as IconRequest-<yyyyMMdd_HHmmss>.zip
+# Blueprint 2.5.1 and 2.6.0 email in-app requests as IconRequest-<yyyyMMdd_HHmmss>.zip
 # holding appfilter_<stamp>.xml, appmap_<stamp>.xml, theme_resources_<stamp>.xml
 # and one <drawable>.png per app (dev.jahir.blueprint.data.requests.SendIconRequest).
 # Each appfilter entry is "<!-- App name -->" followed by a multi-line <item>.
@@ -3989,17 +3988,18 @@ def _toolchain_planned_updates(records: list[dict[str, object]]) -> list[dict[st
 
 def _toolchain_replace_version_constant(workspace: Path, name: str, version: str) -> None:
     path = workspace / VERSIONS_KT.relative_to(REPO_ROOT)
-    content = path.read_text(encoding="utf-8")
+    # Bytes in and out: text mode would rewrite every LF as CRLF on Windows.
+    content = path.read_bytes().decode("utf-8")
     pattern = rf'(const\s+val\s+{re.escape(name)}\s*=\s*")([^"]+)(")'
     updated, count = re.subn(pattern, rf"\g<1>{version}\3", content)
     if count != 1:
         raise ValueError(f"{_display_path(path)}: could not update Versions.{name}")
-    path.write_text(updated, encoding="utf-8")
+    path.write_bytes(updated.encode("utf-8"))
 
 
 def _toolchain_replace_requirement(workspace: Path, package: str, version: str) -> None:
     path = workspace / REQUIREMENTS_TXT.relative_to(REPO_ROOT)
-    content = path.read_text(encoding="utf-8")
+    content = path.read_bytes().decode("utf-8")
     pattern = re.compile(rf"(?im)^(\s*{re.escape(package)}\s*)([<>=!~]=?)([A-Za-z0-9_.!+\-]+)(.*)$")
 
     def replace(match: re.Match[str]) -> str:
@@ -4008,12 +4008,12 @@ def _toolchain_replace_requirement(workspace: Path, package: str, version: str) 
     updated, count = pattern.subn(replace, content)
     if count != 1:
         raise ValueError(f"{_display_path(path)}: could not update {package} requirement")
-    path.write_text(updated, encoding="utf-8")
+    path.write_bytes(updated.encode("utf-8"))
 
 
 def _toolchain_replace_gradle_wrapper(workspace: Path, version: str, sha256: str = "") -> None:
     path = workspace / GRADLE_WRAPPER_PROPERTIES.relative_to(REPO_ROOT)
-    content = path.read_text(encoding="utf-8")
+    content = path.read_bytes().decode("utf-8")
     updated, count = re.subn(
         r"gradle-[0-9]+(?:\.[0-9]+){1,3}-(bin|all)\.zip",
         f"gradle-{version}-\\1.zip",
@@ -4025,8 +4025,8 @@ def _toolchain_replace_gradle_wrapper(workspace: Path, version: str, sha256: str
     if re.search(r"(?m)^distributionSha256Sum=", updated):
         if not sha256:
             raise ValueError(f"{_display_path(path)}: pinned distributionSha256Sum needs the new distribution's checksum")
-        updated = re.sub(r"(?m)^distributionSha256Sum=.*$", f"distributionSha256Sum={sha256}", updated)
-    path.write_text(updated, encoding="utf-8")
+        updated = re.sub(r"(?m)^distributionSha256Sum=[^\r\n]*", f"distributionSha256Sum={sha256}", updated)
+    path.write_bytes(updated.encode("utf-8"))
 
 
 def _toolchain_apply_updates(workspace: Path, updates: list[dict[str, object]]) -> list[str]:
@@ -5750,7 +5750,7 @@ def cmd_maven_provenance_check(args: argparse.Namespace) -> int:
     jitpack_used = any(item["repository"] == "jitpack" for item in resolved)
     jitpack_declared = any(repo["id"] == "jitpack" for repo in declared_repos)
     if jitpack_used:
-        print("  JitPack rationale: Blueprint 2.5.1 transitives require JitPack-hosted artifacts.")
+        print("  JitPack rationale: Blueprint 2.6.0 transitives require JitPack-hosted artifacts.")
 
     print("\nArtifacts")
     for item in resolved:

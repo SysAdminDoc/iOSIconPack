@@ -9,6 +9,8 @@ All notable changes to iOSIconPack will be documented in this file.
 - The Apply Icons button and the Apply tab's Lawnchair entry now open Lawnchair's apply screen. They used to show "Lawnchair does not support applying icons directly", because they sent the apply request that only Lawnchair 11 and older answer.
 
 ### Changed
+- The dashboard is on Blueprint 2.6.0 (with Frames 3.8.0 and Kuper 2.7.0), built with Kotlin 2.5.0. That clears GHSA-r937-wjx7-w2jp in the Kotlin Gradle plugin and drops the JitPack HarmonicColorExtractor dependency and Jetifier.
+- Release builds now apply Android's default R8 keep rules instead of a stub that had none. Blueprint 2.6.0 needs them to open an icon category.
 - The build moved to Android Gradle Plugin 9.5.3 and Gradle 9.9.4, and compiles against API 37. Gradle 9.9.4 is the first 9.x release with the GHSA-586q-8676-p43g fix, and the wrapper still pins the distribution's SHA-256. KSP and the separate Kotlin Android plugin are gone, since nothing used them and AGP 9 compiles Kotlin itself.
 
 ## [v1.2.7], 2026-12-24

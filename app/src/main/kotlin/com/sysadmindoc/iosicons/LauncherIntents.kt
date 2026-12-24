@@ -36,7 +36,7 @@ internal object LauncherIntents {
     }
 
     /**
-     * Blueprint 2.5.1's Apply button and Apply tab send [LAWNCHAIR_LEGACY_ACTION] with no package.
+     * Blueprint's Apply button and Apply tab (2.5.1 and 2.6.0) send [LAWNCHAIR_LEGACY_ACTION] with no package.
      * Lawnchair 12+ doesn't answer it, so Blueprint shows "does not support applying icons
      * directly". Returns the intent [lawnchair] picks instead, or null for any other action.
      */
