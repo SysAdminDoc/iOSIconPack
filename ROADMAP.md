@@ -8,34 +8,15 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
 
 ### P1
 
-- [ ] P1 — Expose the 367 monochrome layers to Lawnchair as a themed-icon source
-  Why: the 734 `*_mono` and `*_themed` drawables are referenced by no appfilter, appmap, theme_resources or drawable.xml. So the README's "Android themed icons" feature reaches no launcher.
-  Evidence: grep across the four XMLs (0 hits). Lawnchair `LawnchairIconProvider.kt` reads `grayscale_icon_map` from the chosen pack. Lawnchair `res/values/config.xml` sets `icon_packs_intent_name` = `app.lawnchair.icons.THEMED_ICON`. The Lawnicons manifest is the reference implementation.
-  Touches:
-  - New `app/src/main/res/xml/grayscale_icon_map.xml`: `<icon package="…" drawable="ios18_<name>_mono"/>`, generated from the default appfilter mapping.
-  - `AndroidManifest.xml`: an `app.lawnchair.icons.THEMED_ICON` intent-filter on `MainActivity`.
-  - `scripts/icontool.py rebuild`, `scripts/validate_drawables.py`.
-  - `app/src/main/res/raw/com_sysadmindoc_iosicons_keep.xml` (`@xml/grayscale_icon_map`), README themed-icon copy.
-  Acceptance:
-  - Every map entry resolves to an existing `*_mono` drawable, and every mapped package also appears in appfilter. The validator fails on a fixture that breaks either rule.
-  - In Lawnchair 16 Beta 1, Settings › Themed icons lists iOS Icon Pack as a source, and mapped apps show pack glyphs.
-  Complexity: M
-
-- [ ] P1 — Move the Gradle wrapper to 8.14.9 with a pinned checksum, and restrict JitPack to its groups
-  Why: Gradle 8.13 is end of life, and these advisories cover it:
-  - GHSA-586q-8676-p43g (Kotlin DSL accessors code injection; `buildSrc` uses `kotlin-dsl`), fixed in 8.14.9.
-  - GHSA-j5m7-59rp-24f5 (falls through to the next repository after a TLS failure; the build lists an unfiltered `jitpack.io` beside Google and Maven Central).
-  - GHSA-3cfg-jpcr-gfp3.
-  Evidence: gradle.org/releases; the three gradle/gradle advisory pages; `gradle/wrapper/gradle-wrapper.properties` (no `distributionSha256Sum`); repositories in `build.gradle` and `buildSrc/build.gradle.kts`; Gradle's "Filtering Repository Content" page (`content { includeGroup(...) }`).
-  Touches:
-  - `gradle/wrapper/gradle-wrapper.properties`: `distributionUrl` 8.14.9 and `distributionSha256Sum=a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`.
-  - `gradle/wrapper/gradle-wrapper.jar`: expected SHA-256 `ad16bca46cb71bb5887c546860d93992aeee35c1fdaf4a242b0a612375d937e0`.
-  - `gradlew`, `gradlew.bat`.
-  - A JitPack `content { includeGroup(...) }` filter in each `repositories` block that declares `jitpack.io` (`build.gradle`, `buildSrc/build.gradle.kts`). List the six groups in `FDROID_JITPACK_EXCEPTIONS` (`scripts/icontool.py`): `com.github.LeonardoSM04`, `com.github.MikeOrtiz`, `com.github.jahirfiquitiva`, `com.github.javiersantos`, `com.github.sarsamurmu` and `com.jahirfiquitiva`. `com.github.fondesa:kpermissions` resolves from Maven Central, so it needs no entry.
-  Acceptance:
-  - `./gradlew --version` reports 8.14.9.
-  - A wrong checksum fails the wrapper download.
-  - `icontool.py maven-provenance-check` and `preflight` pass.
+- [ ] P1 — Device pass for the v1.2.7 release APK
+  Why: the gate (tests, `lintRelease`, signed `assembleRelease`, `publish-check`) passed and lnT smoked 448457e on an API 36 emulator, but the published APK itself hasn't been on a device: the S22 was in another session's device pass and RAM had no room for an emulator at release time.
+  Touches: no code unless something fails.
+  Acceptance, on the published `iOSIconPack-v1.2.7-release.apk` (SHA-256 `b43fce2e...db782c7`):
+  - Cold launch, open the overflow menu (no Donate), Icons with a category picked twice, Apply, Request, Wallpapers, rotate or Back-exit and relaunch, and `adb logcat -b crash` shows no NoClassDefFoundError for `com.android.billingclient` or `piracychecker`.
+  - Tap Preview Icon Shapes and Compare With Your Apps in light and dark theme, with TalkBack reading a chip as a button with its selected state.
+  - On an emulator with Lawnchair 16: the Lawnchair card opens its apply dialog, iOS Icon Pack is offered under Settings, Themed icons, the Clock ticks, and the Calendar shows today's date.
+  - Previews has no Games category, and the in-app changelog shows 1.2.7.
+  - Send one in-app icon request by email, save the ZIP, and run `icontool.py request-zip-import --input <zip>` on it to confirm the fixture matches a real capture.
   Complexity: S
 
 - [ ] P1 — Add an instrumented test that taps every home card
@@ -57,34 +38,10 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - An emulator smoke test where an icon category is selected twice does not crash.
   - The APK stays within the 13 MiB budget.
   Complexity: M
+  State: WIP, unbuilt. `.claude/pending/0004-wip-item-2.patch` (Kotlin 2.5.0, Blueprint 2.6.0, HarmonicColorExtractor group and Jetifier removed, rehearsal CRLF fix) sits on the AGP 9 patch below. Kotlin can't go under 2.3 because Blueprint 2.6.0 is built with 2.4.20.
+  Next: apply 0003 then 0004, run the governor build, `release` size, `provenance-check --strict-fdroid`, `dependency-audit`, rewrite the commit message, and the select-a-category-twice emulator smoke.
 
 ### P2
-
-- [ ] P2 — Convert the shipped icon PNGs to lossless WebP to free APK budget
-  Why: the APK is 12.03 MiB against the 13.0 MiB `preflight` budget, and each era costs about 0.9 MiB. Lossless WebP cut the iOS 18 set from 906 KiB to 568 KiB (37.3%) with identical pixels. That frees room for the new eras below.
-  Evidence: a Pillow conversion run (RESEARCH.md, Architecture Assessment); the `preflight` default `--max-apk-mb 13.0`; release asset size 12,617,333 bytes.
-  Touches: `app/src/main/res/drawable-xxxhdpi/*`; `fetch_icons.py` output format; `icon_provenance.json` (re-hash with `--write-provenance`); `scripts/validate_drawables.py`, `scripts/gen_gallery.py` and `scripts/export_widget_catalog.py`, which reference `.png` paths. `scripts/preview_regression_baseline.json` is keyed by drawable name and should not change.
-  Acceptance:
-  - Drawable names are unchanged.
-  - `preview-regression` passes without `--update-baseline`, because the pixels are identical.
-  - `fetch_icons.py --provenance-check` passes.
-  - `preflight` reports an APK at least 1.5 MiB smaller.
-  - Icons render in Lawnchair and Nova on the emulator.
-  Complexity: M
-
-- [ ] P2 — Ship a dynamic Calendar icon showing today's date for the default era
-  Why: the iOS Calendar icon shows the current date. Both Lawnchair and Kvaesitso honor `<calendar component="…" prefix="…"/>`, and the pack has no `<calendar>` entries.
-  Evidence: Lawnchair `CustomIconPack.kt` (`"item", "calendar"`, which reads `prefix`); Kvaesitso `AppFilterIconPackInstaller.kt`; `appfilter.xml` (0 calendar tags); Notion Glass README (282 calendar components, with a dateless fallback icon for static theme engines such as Theme Park).
-  Touches:
-  - `fetch_icons.py` (render `ios18_calendar_1` through `ios18_calendar_31` from the Calendar art; launchers key on day of month only, so no weekday);
-  - both `appfilter.xml` copies, with `<calendar>` for each calendar component currently mapped to `ios18_calendar` or `ios18_google_calendar`;
-  - `icontool.py rebuild` (keep the day variants out of `drawable.xml`);
-  - the keep rules and provenance.
-  Acceptance:
-  - On Lawnchair and Kvaesitso, a mapped calendar app shows today's day number and changes after midnight.
-  - The validators pass.
-  - The APK stays within budget.
-  Complexity: M
 
 - [ ] P2 — Add a fallback squircle back and mask for unmapped apps
   Why: unmapped apps break the iOS grid. Lawnicons #4452 ("Mask missing icons") shows the demand. Kvaesitso honors `iconback`, `iconmask`, `iconupon` and `scale`, while Lawnchair ignores them. Smart Launcher asks packs not to ship masks if they want its color features (RESEARCH.md, Open Question 4).
@@ -105,6 +62,8 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - The mean delta against `ios26_lg` is reported by the era-delta check.
   - `preflight` passes within budget.
   Complexity: M
+  State: committed, never compiled. `.claude/pending/0002-feat-add-an-iOS-27-era.patch` (plus `0001`, the LF fix for generated mono XML) adds 57 `ios27_*` icons, an iOS 27 category and filter, a gallery tab and a preview chip. Mean delta 7.99% from Liquid Glass, 20.11% to 21.99% from iOS 14 to 18. `check` and 13 pytest tests passed.
+  Next: `git am` both onto master (written on 379c827, before the billing commit), run `:app:testDebugUnitTest --tests com.sysadmindoc.iosicons.IconShapesTest assembleRelease` through the governor, check the APK stays under 13 MiB (estimate about 11.1 MiB), then look at the iOS 27 category on a device.
 
 - [ ] P2 — Add iOS 18 Dark and iOS 18 Tinted appearance sets
   Why: Apple documents dark and tinted as the iOS 18 home-screen appearances, and they would make the eras visibly distinct (the current grades differ by 1–3%). Arcticons users ask for separate day and night variants (#3770).
@@ -118,6 +77,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - Each set's mean delta against iOS 18 default is at least 10%.
   - `preview-regression` and `preflight` pass.
   Complexity: L
+  State: prototype only. `.claude/pending/appearance-sets-gen_appearances.py` renders Dark (43.56% from iOS 18) and Tinted (53.76%). The Dark key needs one more tweak. Each set adds about 2.1 MB of WebP, so measure the APK after each one.
 
 - [ ] P2 — Migrate to AGP 9 and Gradle 9
   Why: Gradle 8.14 gets only critical bug and security fixes until Gradle 10 ships. AGP 9.5 (the latest is 9.5.3) is the line that supports API 37. AGP 9 removes the `kotlin-android` plugin requirement and the legacy variant API.
@@ -128,15 +88,10 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - `verifyPublishReleaseSigning` still runs.
   - The APK's dex and resources are functionally identical, as shown by a `preview-regression` pass.
   Complexity: L
+  State: built green, not pushed. `.claude/pending/0003-chore-move-to-AGP-9.5.3-and-Gradle-9.9.4.patch`: AGP 9.5.3, Gradle 9.9.4 (wrapper jar checksum matches gradle.org, fixes GHSA-586q-8676-p43g), compileSdk 37, targetSdk 36, no KSP or separate Kotlin Android plugin. 13 tests, `lintRelease` and `verifyNoStoreLibraries` passed, release APK 9,832,277 bytes.
+  Next: `git am` it, rerun the governor build once on master, then smoke the release APK (AGP 9 turns on R8's strict keep rules): dashboard, a category twice, apply, request, wallpapers, rotate, `adb logcat -b crash` clean.
 
 ### P3
-
-- [ ] P3 — Ship a live Clock icon through `dynamic-clock`
-  Why: the iOS Clock icon shows the live time. Lawnchair and Kvaesitso parse `dynamic-clock`, and Delta ships a dynamic-clock flavor.
-  Evidence: Lawnchair `CustomIconPack.kt` (`"dynamic-clock"`); Kvaesitso `AppFilterIconPackInstaller.kt`; Delta README (`fossdc`).
-  Touches: new layer-list clock drawables for the default era; both `appfilter.xml` copies; the validators.
-  Acceptance: in Lawnchair, the mapped clock app's icon hands move with the system time.
-  Complexity: M
 
 - [ ] P3 — Add Gradle dependency verification metadata
   Why: the build resolves from JitPack, where anyone can publish under `com.github.*`. Gradle fixed silent repository fall-through (GHSA-j5m7-59rp-24f5), but nothing pins artifact checksums.
@@ -146,6 +101,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - `./gradlew assembleRelease` fails when any artifact hash is altered.
   - `preflight` passes on a clean checkout.
   Complexity: M
+  State: not started. The CONTRIBUTING text is drafted in `.claude/pending/dependency-verification-CONTRIBUTING-draft.md`. Once metadata exists, the rehearsal's Gradle step needs `--write-verification-metadata sha256`.
 
 - [ ] P3 — Split `scripts/icontool.py` into a package
   Why: one 6,437-line file holds 28 subcommands, so validators, network audits and generators share module state and are hard to test in isolation.
@@ -164,3 +120,4 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - "iOS 26 Clear" and "iOS 26 Tinted" categories with 57 icons each appear in the dashboard and gallery.
   - `preflight` passes within budget.
   Complexity: L
+  State: prototype renders exist in the same generator as the iOS 18 sets above. Budget is the limit: iOS 27 plus all four sets come close to the 13 MiB cap.
