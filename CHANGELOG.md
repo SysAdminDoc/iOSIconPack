@@ -7,6 +7,7 @@ All notable changes to iOSIconPack will be documented in this file.
 ### Fixed
 - The Lawnchair card now tells you to force-stop Lawnchair after you update the pack. Lawnchair keeps the icon list it read before the update until it restarts, even if you pick the pack again, so new icons and the live Clock didn't show.
 - The Apply Icons button and the Apply tab's Lawnchair entry now open Lawnchair's apply screen. They used to show "Lawnchair does not support applying icons directly", because they sent the apply request that only Lawnchair 11 and older answer.
+- The home screen no longer shows Share and Rate. Both pointed at a Google Play page the pack doesn't have, since it ships only through GitHub Releases.
 
 ### Changed
 - The dashboard is on Blueprint 2.6.0 (with Frames 3.8.0 and Kuper 2.7.0), built with Kotlin 2.5.0. That clears GHSA-r937-wjx7-w2jp in the Kotlin Gradle plugin and drops the JitPack HarmonicColorExtractor dependency and Jetifier.

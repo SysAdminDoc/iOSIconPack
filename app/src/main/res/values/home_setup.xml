@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingDefaultResource">
-    <integer name="home_actions_style">1</integer>
+    <!-- 0 hides Blueprint's Share / Rate / Donate row. Rate opens the pack's Google Play page
+         and Share sends "Get ... on Google Play" with that link, but the pack ships only
+         through GitHub Releases. Donate is off anyway. -->
+    <integer name="home_actions_style">0</integer>
     <bool name="show_overview">true</bool>
     <bool name="show_menu_in_home_page">false</bool>
     <bool name="show_quick_apply_text">true</bool>
