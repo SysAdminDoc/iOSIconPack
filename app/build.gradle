@@ -226,9 +226,47 @@ tasks.matching { it.name == 'assembleRelease' }.configureEach {
     }
 }
 
+// Groups that only reach this app through Play Billing and PiracyChecker.
+def storeLibraryGroups = [
+        'com.android.billingclient',
+        'com.github.javiersantos',
+        'com.google.android.datatransport',
+        'com.google.android.gms',
+        'com.google.firebase',
+]
+
+tasks.register('verifyNoStoreLibraries') {
+    group = 'verification'
+    description = 'Fails when Play Billing, Play services, datatransport or PiracyChecker reach the release APK.'
+    def runtimeClasspath = configurations.named('releaseRuntimeClasspath')
+
+    doLast {
+        def found = runtimeClasspath.get().incoming.resolutionResult.allComponents
+                .collect { it.moduleVersion }
+                .findAll { it != null && it.group in storeLibraryGroups }
+                .collect { "${it.group}:${it.name}:${it.version}" }
+                .unique()
+                .sort()
+        if (!found.isEmpty()) {
+            throw new GradleException("Store libraries are back on the release runtime classpath: ${found.join(', ')}")
+        }
+    }
+}
+
+tasks.named('preBuild').configure {
+    dependsOn 'verifyNoStoreLibraries'
+}
+
 dependencies {
     implementation(Libs.blueprint) {
         transitive = true
+        // Frames declares Play Billing and PiracyChecker for dashboards that sell or
+        // license their content. This pack does neither, so both stay out of the APK,
+        // along with the Play services, datatransport and licensing code they pull in.
+        // The three types Frames still needs to load are stubbed under
+        // src/main/kotlin/com/android and src/main/kotlin/com/github.
+        exclude group: 'com.android.billingclient'
+        exclude group: 'com.github.javiersantos', module: 'PiracyChecker'
     }
     testImplementation(Libs.junit)
 }

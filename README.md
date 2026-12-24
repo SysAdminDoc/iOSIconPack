@@ -56,7 +56,7 @@
 - **Shape preview.** The Preview Icon Shapes card shows every era cropped the way launchers crop icons, from squircle and circle to teardrop.
 - **Side by side with your apps.** Compare With Your Apps puts your current icons next to the pack's, in any era, and counts how many of your apps are covered. It all happens on your phone.
 - **Six original wallpapers.** Each included background was designed for this pack and works offline.
-- **No ads or tracking.** There are no analytics and nothing to buy. The dashboard library ships Google's billing and license-check code, but this app keeps it switched off.
+- **No ads or tracking.** There are no analytics and nothing to buy. Google Play billing, Google Play services and Google's license check aren't in the app at all.
 
 The default app mapping uses the iOS 18 set. You can still browse every era in the dashboard and choose individual alternatives through launchers that provide an icon picker.
 
@@ -99,7 +99,7 @@ The [live gallery](https://sysadmindoc.github.io/iOSIconPack/) lists every shipp
 
 iOS Icon Pack does not collect analytics, show ads, or sell data. The optional icon-request flow can include package names and basic device details so missing apps can be mapped correctly. Nothing is uploaded unless you submit the GitHub request.
 
-The dashboard library, Blueprint, bundles code for Google Play billing, Google's license check, PiracyChecker and parts of Google Play services. This app turns billing and license checks off and removes their permissions.
+The dashboard library, Blueprint, asks for Google Play billing, Google's license check, PiracyChecker and parts of Google Play services. This app leaves all of them out of the APK, and the build stops if any of them comes back.
 
 ## Build locally
 

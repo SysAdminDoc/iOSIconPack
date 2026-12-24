@@ -11,6 +11,6 @@ Highlights:
 • Send a structured request when an app is missing
 • Use an AMOLED dark dashboard with no ads
 
-The app has no ads, analytics or purchases. Its dashboard library ships Google Play billing and license-check code, and this app keeps both switched off.
+The app has no ads, analytics or purchases. Google Play billing and license-check code is left out of the app entirely.
 
 The code is open source under the MIT License. Icons made from App Store artwork belong to their owners and aren't MIT-licensed. App names and logos are their owners' trademarks, and this project isn't affiliated with Apple.

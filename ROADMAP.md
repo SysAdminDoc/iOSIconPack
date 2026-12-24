@@ -147,15 +147,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - `preflight` passes on a clean checkout.
   Complexity: M
 
-- [ ] P3 — Spike: build without billing, the licensing library, PiracyChecker and GMS
-  Why: removing those libraries would make the privacy copy literally true and shrink the APK. Frames 3.8.0 still declares `billing-ktx` and PiracyChecker, so a dashboard upgrade won't remove them.
-  Evidence: apkanalyzer package list; the Frames 3.8.0 POM; the billing 8.3.0 POM (brings datatransport and play-services).
-  Touches: `app/build.gradle` (`exclude group: 'com.android.billingclient'` and `'com.github.javiersantos'`); `app/proguard-rules.pro`; possibly no-op shim classes under `app/src/main/kotlin`; the manifest `tools:node="remove"` for the billing `<queries>` and any inherited permissions found unused.
-  Acceptance: a written result in RESEARCH.md, one of two outcomes:
-  - The spike APK contains no `com.android.billingclient`, `com.google.android.gms` or `piracychecker` classes, and the dashboard, icons, apply, request and wallpaper flows all run on the emulator.
-  - Or the exact class-loading blocker is recorded.
-  Complexity: L
-
 - [ ] P3 — Split `scripts/icontool.py` into a package
   Why: one 6,437-line file holds 28 subcommands, so validators, network audits and generators share module state and are hard to test in isolation.
   Evidence: `scripts/icontool.py` line count; `tests/` imports.

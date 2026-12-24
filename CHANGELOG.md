@@ -16,6 +16,9 @@ All notable changes to iOSIconPack will be documented in this file.
 - The README, gallery and store listing now say plainly how the eras differ: iOS 14 to 17 are color variations of the current App Store art, and Liquid Glass adds a frosted finish.
 - The icon tooling needs Pillow 13 and Python 3.11 or newer.
 
+### Removed
+- Google Play billing, Google Play services, Google's license check and PiracyChecker are no longer in the app. The dashboard library asks for them, but this pack never used them, and leaving them out makes the APK about 0.5 MB smaller.
+
 ### Fixed
 - Tapping a launcher card on the home screen (Nova, Lawnchair, Samsung One UI and the rest) opened a browser picker instead of applying the pack. The cards go straight to the launcher now.
 - Settings, Phone, Clock, Calendar, Weather, Files and other built-in apps stayed unthemed on Xiaomi, Huawei, Honor, OPPO, OnePlus and vivo phones, because those makers rename the apps' launch screens. 70 of them are mapped now.

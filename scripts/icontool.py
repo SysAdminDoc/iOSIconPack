@@ -313,7 +313,6 @@ FDROID_JITPACK_EXCEPTIONS: dict[str, str] = {
     "com.github.LeonardoSM04:HarmonicColorExtractor:1.0.0": "Blueprint 2.5.1 transitive runtime dependency; POM includes license and source.",
     "com.github.MikeOrtiz:TouchImageView:3.7.1": "Blueprint/Frames image-view transitive; POM includes MIT license and source.",
     "com.github.jahirfiquitiva:RecyclerView-FastScroll:9463d46": "Blueprint dashboard transitive pinned to upstream commit.",
-    "com.github.javiersantos:PiracyChecker:1.2.8": "Blueprint transitive; app disables piracy checks but dependency remains in runtime graph.",
     "com.github.sarsamurmu:AdaptiveIconBitmap:1.0.2": "Blueprint adaptive-icon helper transitive pinned by the dashboard stack.",
     "com.jahirfiquitiva:sectioned-recyclerview:ea9a5cb": "Blueprint sectioned-list transitive pinned to upstream commit.",
 }
