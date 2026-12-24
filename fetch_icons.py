@@ -39,13 +39,12 @@ import json
 import math
 import os
 import re
-import shutil
 import sys
 import tempfile
 import time
 from pathlib import Path
-from urllib.parse import quote_plus
-from urllib.error import URLError
+from http.client import HTTPException
+from urllib.parse import quote_plus, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
@@ -229,14 +228,77 @@ def _source_query(name: str) -> str:
 
 # --- HTTP helpers -------------------------------------------------------
 
+HTTP_HEADERS = {"User-Agent": "Mozilla/5.0 (iOSIconPack fetch_icons)"}
+# Lookup JSON comes from the iTunes Lookup API only, and the artwork it names
+# from Apple's mzstatic CDN shards (is1-ssl through is5-ssl serve the same art).
+LOOKUP_HOSTS = frozenset({"itunes.apple.com"})
+ARTWORK_HOST_RE = re.compile(r"is[1-5]-ssl\.mzstatic\.com")
+MAX_LOOKUP_BYTES = 2 * 1024 * 1024
+MAX_ARTWORK_BYTES = 8 * 1024 * 1024
+IMAGE_SIGNATURES = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")
+
+
+class DownloadRefused(Exception):
+    """A response that must not be written to the raw icon cache."""
+
+
+def _is_lookup_url(url: str) -> bool:
+    parts = urlsplit(url)
+    return parts.scheme == "https" and (parts.hostname or "") in LOOKUP_HOSTS
+
+
+def _is_artwork_url(url: str) -> bool:
+    parts = urlsplit(url)
+    return parts.scheme == "https" and bool(ARTWORK_HOST_RE.fullmatch(parts.hostname or ""))
+
+
+def _read_capped(resp, limit: int, sink=None) -> tuple[int, bytes]:
+    """Read *resp* in chunks, refusing anything past *limit* bytes.
+
+    Returns the byte count and the first 8 bytes (for signature checks); the
+    body goes to *sink* when given, otherwise it is returned whole.
+    """
+    declared = resp.headers.get("Content-Length") if resp.headers else None
+    if declared and declared.strip().isdigit() and int(declared) > limit:
+        raise DownloadRefused(f"declares {int(declared)} bytes, over the {limit}-byte cap")
+    total = 0
+    head = b""
+    body = bytearray()
+    while True:
+        chunk = resp.read(65536)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > limit:
+            raise DownloadRefused(f"exceeds the {limit}-byte cap")
+        if len(head) < 8:
+            head += chunk[:8 - len(head)]
+        if sink is None:
+            body += chunk
+        else:
+            sink.write(chunk)
+    return total, bytes(body) if sink is None else head
+
+
 def _fetch_json(url: str) -> dict | None:
-    headers = {"User-Agent": "Mozilla/5.0 (iOSIconPack fetch_icons)"}
+    if not _is_lookup_url(url):
+        print(f"    FAILED: refusing lookup outside the iTunes API: {url}", file=sys.stderr)
+        return None
     for attempt in range(3):
         try:
-            req = Request(url, headers=headers)
+            req = Request(url, headers=HTTP_HEADERS)
             with urlopen(req, timeout=15) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except (URLError, json.JSONDecodeError) as exc:
+                if not _is_lookup_url(resp.geturl()):
+                    raise DownloadRefused(f"redirected outside the iTunes API to {resp.geturl()}")
+                _, body = _read_capped(resp, MAX_LOOKUP_BYTES)
+            data = json.loads(body.decode("utf-8"))
+            if not isinstance(data, dict):
+                raise DownloadRefused("lookup response is not a JSON object")
+            return data
+        except DownloadRefused as exc:
+            print(f"    FAILED: {exc}", file=sys.stderr)
+            return None
+        except (OSError, HTTPException, UnicodeDecodeError, json.JSONDecodeError) as exc:
             if attempt < 2:
                 time.sleep(1)
             else:
@@ -246,15 +308,26 @@ def _fetch_json(url: str) -> dict | None:
 
 
 def _download(url: str, dst: Path, cache: dict[str, str] | None = None) -> bool:
-    """Download *url* to *dst*. Skips if cached SHA-256 matches remote file."""
-    headers = {"User-Agent": "Mozilla/5.0 (iOSIconPack fetch_icons)"}
+    """Download *url* to *dst*. Skips if cached SHA-256 matches remote file.
+
+    Only PNG or JPEG artwork from Apple's CDN, under MAX_ARTWORK_BYTES, is
+    accepted; any refusal or network/disk error removes the temp file.
+    """
+    if not _is_artwork_url(url):
+        print(f"    download refused: {url} is not on Apple's artwork CDN", file=sys.stderr)
+        return False
+    tmp_path: Path | None = None
     try:
-        req = Request(url, headers=headers)
+        req = Request(url, headers=HTTP_HEADERS)
         # Stream into a temp file first so we can compare hashes before committing.
         with tempfile.NamedTemporaryFile(dir=dst.parent, delete=False, suffix=".tmp") as tmp:
             tmp_path = Path(tmp.name)
             with urlopen(req, timeout=30) as resp:
-                shutil.copyfileobj(resp, tmp)
+                if not _is_artwork_url(resp.geturl()):
+                    raise DownloadRefused(f"redirected off Apple's artwork CDN to {resp.geturl()}")
+                _, head = _read_capped(resp, MAX_ARTWORK_BYTES, tmp)
+        if not head.startswith(IMAGE_SIGNATURES):
+            raise DownloadRefused("response is not a PNG or JPEG image")
         new_hash = _sha256_file(tmp_path)
         if cache is not None and cache.get(str(dst)) == new_hash and dst.exists():
             tmp_path.unlink(missing_ok=True)
@@ -264,11 +337,14 @@ def _download(url: str, dst: Path, cache: dict[str, str] | None = None) -> bool:
         if cache is not None:
             cache[str(dst)] = new_hash
         return True
-    except URLError as exc:
+    except DownloadRefused as exc:
+        print(f"    download refused: {exc}", file=sys.stderr)
+    except (OSError, HTTPException) as exc:
+        # URLError, TimeoutError, connection resets and disk errors are all OSError.
         print(f"    download failed: {exc}", file=sys.stderr)
-        if "tmp_path" in dir() and tmp_path.exists():
-            tmp_path.unlink(missing_ok=True)
-        return False
+    if tmp_path is not None:
+        tmp_path.unlink(missing_ok=True)
+    return False
 
 
 def _upgrade_artwork_url(url: str) -> str:

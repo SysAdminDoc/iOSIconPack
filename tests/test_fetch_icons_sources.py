@@ -86,6 +86,73 @@ class SourceLookupTest(unittest.TestCase):
             self.assertFalse(self.fetch._raw_is_current(raw, "https://a/gmail.png", cache))
 
 
+class FakeResponse:
+    def __init__(self, body: bytes, url: str, fail_after: int | None = None) -> None:
+        self.body = body
+        self.url = url
+        self.offset = 0
+        self.fail_after = fail_after
+        self.headers: dict[str, str] = {}
+
+    def geturl(self) -> str:
+        return self.url
+
+    def read(self, size: int = -1) -> bytes:
+        if self.fail_after is not None and self.offset >= self.fail_after:
+            raise TimeoutError("read timed out")
+        chunk = self.body[self.offset:self.offset + size]
+        self.offset += len(chunk)
+        return chunk
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc) -> None:
+        return None
+
+
+class DownloadHardeningTest(unittest.TestCase):
+    CDN = "https://is3-ssl.mzstatic.com/image/thumb/x/1024x1024bb.jpg"
+    JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 64
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.fetch = load_fetch_icons()
+
+    def download(self, url: str, response: FakeResponse | Exception) -> tuple[bool, Path, list[Path]]:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        dst = Path(tmp.name) / "app_1024.png"
+        effect = response if isinstance(response, Exception) else None
+        with mock.patch.object(self.fetch, "urlopen", return_value=response, side_effect=effect), \
+                mock.patch("sys.stderr"):
+            ok = self.fetch._download(url, dst)
+        return ok, dst, sorted(Path(tmp.name).iterdir())
+
+    def test_cdn_jpeg_is_saved(self) -> None:
+        ok, dst, files = self.download(self.CDN, FakeResponse(self.JPEG, self.CDN))
+        self.assertTrue(ok)
+        self.assertEqual(files, [dst])
+        self.assertEqual(dst.read_bytes(), self.JPEG)
+
+    def test_refusals_and_errors_leave_no_file_behind(self) -> None:
+        big = self.JPEG + b"\x00" * self.fetch.MAX_ARTWORK_BYTES
+        cases = {
+            "other host": ("https://example.com/icon.jpg", FakeResponse(self.JPEG, "https://example.com/icon.jpg")),
+            "plain http": (self.CDN.replace("https", "http"), FakeResponse(self.JPEG, self.CDN)),
+            "redirected off the CDN": (self.CDN, FakeResponse(self.JPEG, "https://evil.example/icon.jpg")),
+            "over the byte cap": (self.CDN, FakeResponse(big, self.CDN)),
+            "not an image": (self.CDN, FakeResponse(b"<html>nope</html>", self.CDN)),
+            "read timeout": (self.CDN, FakeResponse(self.JPEG, self.CDN, fail_after=4)),
+            "connection error": (self.CDN, OSError("connection reset")),
+        }
+        for label, (url, response) in cases.items():
+            with self.subTest(label):
+                ok, _, files = self.download(url, response)
+                self.assertFalse(ok)
+                self.assertEqual(files, [])
+
+
 class SettingsArtTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
