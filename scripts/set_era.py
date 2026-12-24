@@ -33,13 +33,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from icontool import (  # noqa: E402
-    APPFILTER_ASSET,
     APPFILTER_RES,
     DRAWABLE_HDPI,
     DRAWABLE_VEC,
     _read,
-    _sync_grayscale_icon_map,
-    _write_pair,
+    _write_appfilter,
 )
 
 # ---------------------------------------------------------------------------
@@ -246,8 +244,7 @@ def cmd_set(args: argparse.Namespace) -> int:
         print("Nothing changed - no files written.")
         return 0
 
-    _write_pair(APPFILTER_RES, APPFILTER_ASSET, new_content)
-    _sync_grayscale_icon_map(new_content)
+    _write_appfilter(new_content)
     print(f"\nDone. Run `python3 scripts/icontool.py check` to validate.")
     return 0
 

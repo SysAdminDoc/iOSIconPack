@@ -13,6 +13,8 @@ Checks:
   8. Every icon_pack.xml Previews filter has a non-empty array of shipped drawables.
   9. Lawnchair's grayscale_icon_map.xml points every package at an existing
      @drawable/*_mono vector, and every package is one appfilter.xml maps.
+ 10. Every appfilter <calendar> prefix has all 31 day drawables, keeps its
+     static <item> fallback, and its day art stays out of drawable.xml.
 
 Exit 0 on success, 1 on any failure.
 """
@@ -435,6 +437,66 @@ def check_grayscale_icon_map(
     return errors, count
 
 
+CALENDAR_DAYS = range(1, 32)
+
+
+def _drawable_on_disk(name: str, hdpi_dir: Path, vec_dir: Path) -> bool:
+    return (vec_dir / f"{name}.xml").exists() or any(
+        (hdpi_dir / f"{name}{suffix}").exists() for suffix in RASTER_SUFFIXES
+    )
+
+
+def check_dynamic_icons(
+    appfilter_path: Path = APPFILTER_XML,
+    drawable_xml_path: Path = DRAWABLE_XML,
+    hdpi_dir: Path = HDPI_DIR,
+    vec_dir: Path = VEC_DIR,
+) -> tuple[list[str], int]:
+    """appfilter's <calendar> tags: Lawnchair, Nova and Kvaesitso load
+    `<prefix>1` .. `<prefix>31`, so every day must exist; the component keeps
+    its static <item> for launchers that ignore <calendar>; day art stays out
+    of drawable.xml so the picker shows one Calendar icon."""
+    try:
+        root = ET.parse(appfilter_path).getroot()
+        listed = {
+            item.get("drawable") or ""
+            for item in ET.parse(drawable_xml_path).getroot().iter("item")
+        }
+    except ET.ParseError as exc:
+        return [f"  MALFORMED XML  {exc}"], 0
+
+    items = {item.get("component") or "": item.get("drawable") or "" for item in root.iter("item")}
+    errors: list[str] = []
+    prefixes: set[str] = set()
+    count = 0
+    for calendar in root.iter("calendar"):
+        count += 1
+        component = calendar.get("component") or ""
+        prefix = calendar.get("prefix") or ""
+        if not component or not prefix:
+            errors.append(f"  CALENDAR  <calendar> needs component and prefix: {calendar.attrib}")
+            continue
+        if component not in items:
+            errors.append(f"  CALENDAR  {component} has no static <item> fallback")
+        elif items[component] != prefix.removesuffix("_"):
+            errors.append(
+                f"  CALENDAR  {component}: prefix {prefix!r} does not match its <item> "
+                f"drawable {items[component]!r}"
+            )
+        prefixes.add(prefix)
+    for prefix in sorted(prefixes):
+        missing = [
+            day for day in CALENDAR_DAYS
+            if not _drawable_on_disk(f"{prefix}{day}", hdpi_dir, vec_dir)
+        ]
+        if missing:
+            errors.append(f"  CALENDAR  {prefix}N missing day(s) {missing}")
+        in_picker = sorted(f"{prefix}{day}" for day in CALENDAR_DAYS if f"{prefix}{day}" in listed)
+        if in_picker:
+            errors.append(f"  CALENDAR  day art listed in drawable.xml: {', '.join(in_picker)}")
+    return errors, count
+
+
 def _resource_name(value: str) -> str:
     return value.strip().removeprefix("@").split("/")[-1]
 
@@ -691,6 +753,7 @@ def main() -> int:
     themed_errors, themed_background_count = check_themed_backgrounds()
     glyph_errors, glyph_count = check_glyph_variants()
     themed_map_errors, themed_map_count = check_grayscale_icon_map()
+    dynamic_errors, calendar_count = check_dynamic_icons()
     wallpaper_errors = check_wallpaper_assets()
     launcher_errors = check_launcher_resources()
     liquid_glass_errors = check_liquid_glass_masks()
@@ -714,6 +777,7 @@ def main() -> int:
     all_errors.extend(themed_errors)
     all_errors.extend(glyph_errors)
     all_errors.extend(themed_map_errors)
+    all_errors.extend(dynamic_errors)
     all_errors.extend(wallpaper_errors)
     all_errors.extend(launcher_errors)
     all_errors.extend(liquid_glass_errors)
@@ -735,6 +799,7 @@ def main() -> int:
         f"{themed_count} themed wrapper(s), "
         f"{themed_background_count} era background(s), "
         f"{themed_map_count} Lawnchair themed-map package(s), "
+        f"{calendar_count} dynamic calendar component(s), "
         f"{provenance_count} provenance record(s))"
     )
     if squircle_warnings:

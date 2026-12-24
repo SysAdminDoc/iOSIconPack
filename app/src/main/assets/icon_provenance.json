@@ -5104,6 +5104,750 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18_calendar_1": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_1.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_1_1024.png",
+      "sha256": "3909cd0652deea5cfae2afae7eb226f97ef2f745f007d6ce8a95a3f8b2ef7f49",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 1,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_10": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_10.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_10_1024.png",
+      "sha256": "a25ac3dda1e325c0971aefa8f77bcef178d779d1a23a29b98fa46fd8b8594f9c",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 10,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_11": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_11.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_11_1024.png",
+      "sha256": "b9efa39d18ef5865524b4044429f21a29a5a3f32f532502e45c99b9bac213b3a",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 11,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_12": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_12.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_12_1024.png",
+      "sha256": "6f1348f3be1db471f82e9b92a3f209660eec986944482bbd709377bd48d72c36",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 12,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_13": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_13.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_13_1024.png",
+      "sha256": "500a13cb0458a03e2c7a246f9563e57007544faa3c25b58b399393f46af6d404",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 13,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_14": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_14.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_14_1024.png",
+      "sha256": "b1ad9bc07ff57a3f2efdf05de54e8b16695a06d8b115ce69371ce71857ee72d6",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 14,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_15": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_15.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_15_1024.png",
+      "sha256": "650eb16495bb069f8af8bfe1b73a46bafac71fe3ead8b501d7ef7e19fb3ab209",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 15,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_16": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_16.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_16_1024.png",
+      "sha256": "24d0bef64dad58d2bab9e37e2ff36744d277a944c5d9b55342291042f5593f44",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 16,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_17": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_17.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_17_1024.png",
+      "sha256": "37c521e6526b2164bbe4dc59b8278a0a770dabe8fdd0f3c58539f3db76ce6931",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 17,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_18": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_18.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_18_1024.png",
+      "sha256": "8aeb20e9b8ccebe5a4c4b2f27fec6d54a7392d3d0d0eecf250d22b3a6200709e",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 18,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_19": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_19.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_19_1024.png",
+      "sha256": "84b3f3d615fbcc19e3699079eb2426484a27fb38b0990b0d4641a3f1cb9e5725",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 19,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_2": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_2.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_2_1024.png",
+      "sha256": "1397d83fc8bc17b5ee03618d73a22868e8356c0717eb63a2676a058ceb1ab53d",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 2,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_20": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_20.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_20_1024.png",
+      "sha256": "23d584d30aab99a681a3a895539f704a9261720b1c9a879fd40166bc93ed798c",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 20,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_21": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_21.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_21_1024.png",
+      "sha256": "c5f1831a7d646880c37343c5f74fa86031d7a838f1b17bd386b40c77a2a26711",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 21,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_22": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_22.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_22_1024.png",
+      "sha256": "bf69586bc18d0b9412585c335f0824eecfe9dec57e86542f3974c9dc0ffc799e",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 22,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_23": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_23.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_23_1024.png",
+      "sha256": "4c787a30970845dc184097ab20d0a93315ce0a09e2216b8e320f0779bcd1ee41",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 23,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_24": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_24.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_24_1024.png",
+      "sha256": "011f4e234f2f2abda2eb903de8b73584fe3d2e56b661182183a4ed375e9ed10d",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 24,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_25": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_25.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_25_1024.png",
+      "sha256": "5f9f7a812a762c0f565e199351f0f5030cdb129f30783ff92a168b6daad8d877",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 25,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_26": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_26.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_26_1024.png",
+      "sha256": "bba13c12be7fc0a615e751fe883756dc596b15ade8af88142a69aa92388dab2a",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 26,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_27": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_27.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_27_1024.png",
+      "sha256": "9c77e307317ce3b2c61b769f51f800531dde1026d1d88a0a92902bea9a5c89d0",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 27,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_28": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_28.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_28_1024.png",
+      "sha256": "83c890b0399b88976fa45f2bb291ef12c472d4f0800b8daef3b70c641fcc2a70",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 28,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_29": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_29.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_29_1024.png",
+      "sha256": "680e445a9994653a15837600625481dbc12d02467fb2a0211ab107961dd7a094",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 29,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_3": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_3.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_3_1024.png",
+      "sha256": "7399b7a31ed32f3652248d7abd7149d13512c51f51b9c227ab80d2ea3fa02abb",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 3,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_30": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_30.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_30_1024.png",
+      "sha256": "ed14b83fbb83dae8635f52a9ced488362890ea96a9f093d4fb9effd6f5edcbea",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 30,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_31": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_31.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_31_1024.png",
+      "sha256": "4e139432f10431f8d410d24127091847c2842af24c5c9787f575a7c7c465b4a1",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 31,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_4": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_4.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_4_1024.png",
+      "sha256": "f2f5a811313d83fa6d1f4e3773ab4eec022da64db52eff159c1433e48d192133",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 4,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_5": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_5.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_5_1024.png",
+      "sha256": "f53976c394c3dd749e4f7ff0f26da5c5c452babe24999f496f4b2f7911063343",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 5,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_6": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_6.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_6_1024.png",
+      "sha256": "59e9e196706e821799ae35f7c2c7fe12abba64627d9ad7d123ec3a6e808f031d",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 6,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_7": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_7.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_7_1024.png",
+      "sha256": "7e5a8ae1ea132602a259ea68fc9db700cfc955580b73662135f633991ef77a98",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 7,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_8": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_8.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_8_1024.png",
+      "sha256": "a1ea21f7f489bc8cd17f9db150481fb57a348bd8d206d6ec24df2423e6da4ad1",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 8,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_calendar_9": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_calendar_9.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_day_9_1024.png",
+      "sha256": "9c548f757c4fbb1be27d74a838665036b7a10a4f8bdc695d5f6d5118233228c9",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "calendar_day_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "calendar_day": 9,
+        "calendar_render": "weekday erased, day drawn in Pillow's bundled Aileron",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18_camera": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18_camera.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -8075,7 +8819,7 @@
       }
     }
   },
-  "entry_count": 367,
+  "entry_count": 398,
   "project": "iOSIconPack",
   "schema_version": 1
 }

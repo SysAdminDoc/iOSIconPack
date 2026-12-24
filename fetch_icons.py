@@ -28,6 +28,7 @@ Usage:
     python3 fetch_icons.py --list                 # list all known icon names
     python3 fetch_icons.py --write-provenance     # refresh icon provenance JSON
     python3 fetch_icons.py --provenance-check     # verify provenance JSON
+    python3 fetch_icons.py --calendar-days        # redraw ios18_calendar_1..31
     python3 fetch_icons.py --convert-png          # turn PNGs dropped into
                                                   # drawable-xxxhdpi into
                                                   # pixel-identical lossless WebP
@@ -53,7 +54,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 try:
-    from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
+    from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 except ImportError:
     sys.stderr.write(
         "fetch_icons.py: Pillow is required. Install with:\n"
@@ -727,6 +728,90 @@ def _convert_pngs(directory: Path = PACK_DIR) -> int:
     return 0
 
 
+# --- Dynamic calendar ---------------------------------------------------
+#
+# Lawnchair and Kvaesitso read `<calendar component=... prefix="ios18_calendar_"/>`
+# and load `<prefix><day of month>` (1-31). Launchers key on the day only, so
+# the App Store art's weekday is erased rather than shown wrong six days a week.
+
+CALENDAR_DAY_ERA = "ios18"
+CALENDAR_DAY_PREFIX = f"{CALENDAR_DAY_ERA}_calendar_"
+CALENDAR_DAYS = range(1, 32)
+CALENDAR_DAY_RE = re.compile(r"calendar_([1-9]|[12][0-9]|3[01])")
+# Weekday and day number on the 1024px Apple Calendar art, with their glow and
+# shadow. Each row inside it is refilled from the face just outside it.
+CALENDAR_TEXT_BOX = (300, 110, 724, 900)
+CALENDAR_DIGIT_HEIGHT = 440
+CALENDAR_DIGIT_MAX_WIDTH = 620
+
+
+def _calendar_day(name: str) -> int | None:
+    match = CALENDAR_DAY_RE.fullmatch(name)
+    return int(match.group(1)) if match else None
+
+
+def _refill_rows(img: Image.Image, box: tuple[int, int, int, int]) -> None:
+    """Replace *box* with a per-row blend of the pixels just left and right of it."""
+    left, top, right, bottom = box
+    px = img.load()
+    width = right - left
+    for y in range(top, bottom):
+        a = px[left - 1, y]
+        b = px[right, y]
+        for x in range(left, right):
+            t = (x - left + 0.5) / width
+            px[x, y] = tuple(round(a[c] * (1 - t) + b[c] * t) for c in range(4))
+
+
+def _render_calendar_day(base: Image.Image, day: int) -> Image.Image:
+    """Draw *day* onto the Calendar art in the style of its glossy black numeral."""
+    canvas = base.convert("RGBA").resize((1024, 1024), Image.Resampling.LANCZOS)
+    _refill_rows(canvas, CALENDAR_TEXT_BOX)
+
+    text = str(day)
+    font = ImageFont.load_default(size=600)  # Pillow's bundled Aileron Regular
+    left, top, right, bottom = font.getbbox(text, stroke_width=3)
+    scale = min(CALENDAR_DIGIT_HEIGHT / (bottom - top), CALENDAR_DIGIT_MAX_WIDTH / (right - left))
+    font = ImageFont.load_default(size=round(600 * scale))
+    stroke = round(3 * scale)
+    left, top, right, bottom = font.getbbox(text, stroke_width=stroke)
+    origin = (512 - (left + right) / 2, 530 - (top + bottom) / 2)
+
+    glyph = Image.new("L", canvas.size, 0)
+    ImageDraw.Draw(glyph).text(origin, text, font=font, fill=255, stroke_width=stroke, stroke_fill=255)
+
+    shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    shadow.putalpha(glyph.point(lambda v: v * 70 // 255))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(12))
+    canvas.alpha_composite(shadow, (0, 10))
+
+    rim = _column_gradient(1024, (98, 98, 104), (52, 52, 56))
+    rim.putalpha(glyph)
+    canvas.alpha_composite(rim)
+    body_mask = glyph.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(1.5))
+    body = _column_gradient(1024, (40, 40, 44), (12, 12, 14))
+    body.putalpha(body_mask)
+    canvas.alpha_composite(body)
+    return canvas
+
+
+def _render_calendar_days(raw: Path, dry_run: bool = False) -> int:
+    """Write `ios18_calendar_1` ... `ios18_calendar_31` from the Calendar raw art."""
+    if dry_run:
+        print(f"    [dry-run] would write {CALENDAR_DAY_PREFIX}1..31")
+        return len(CALENDAR_DAYS)
+    with Image.open(raw) as src:
+        base = src.convert("RGBA")
+    written = 0
+    for day in CALENDAR_DAYS:
+        day_raw = RAW_DIR / _raw_name(f"calendar_{day}", CALENDAR_DAY_ERA)
+        _render_calendar_day(base, day).save(day_raw, "PNG")
+        if _resize(day_raw, PACK_DIR / f"{CALENDAR_DAY_PREFIX}{day}{ICON_SUFFIX}", era=CALENDAR_DAY_ERA):
+            written += 1
+    print(f"    calendar days: wrote {written} {CALENDAR_DAY_PREFIX}N icons")
+    return written
+
+
 def _resize(src: Path, dst: Path, size: int = 192, era: str = "tp") -> bool:
     try:
         img = Image.open(src).convert("RGBA")
@@ -757,6 +842,8 @@ def _split_drawable_name(drawable: str) -> tuple[str, str]:
 def _source_role(name: str, era: str) -> str:
     if era == "tp":
         return "third_party_exact"
+    if _calendar_day(name):
+        return "calendar_day_variant"
     if name in GENERATED_ICONS:
         return "generated_era_variant"
     if name in APPLE_APP_IDS:
@@ -766,9 +853,9 @@ def _source_role(name: str, era: str) -> str:
     return "unknown"
 
 
-def _transform_record(era: str) -> dict[str, object]:
+def _transform_record(era: str, name: str = "") -> dict[str, object]:
     grade = ERA_GRADES.get(era, ERA_GRADES["tp"])
-    return {
+    record: dict[str, object] = {
         "era": era,
         "resize": "192x192 Lanczos",
         "color_grade": {
@@ -779,9 +866,17 @@ def _transform_record(era: str) -> dict[str, object]:
         "liquid_glass_material": era == "ios26_lg",
         "output_format": "WEBP lossless",
     }
+    day = _calendar_day(name)
+    if day:
+        record["calendar_day"] = day
+        record["calendar_render"] = "weekday erased, day drawn in Pillow's bundled Aileron"
+    return record
 
 
 def _raw_name(name: str, era: str) -> str:
+    day = _calendar_day(name)
+    if day:
+        return f"calendar_day_{day}_1024.png"
     if era == "tp":
         return f"tp_{name}_1024.png"
     if era == "ios26_lg" and name in GENERATED_ICONS:
@@ -794,17 +889,19 @@ def _provenance_entry(path: Path) -> dict[str, object]:
     era, name = _split_drawable_name(drawable)
     rel_path = path.relative_to(SCRIPT_DIR).as_posix()
     raw_path = (RAW_DIR / _raw_name(name, era)).relative_to(SCRIPT_DIR).as_posix()
+    # Calendar day variants are drawn from the Calendar art, so they cite it.
+    source = "calendar" if _calendar_day(name) else name
     return {
         "file": rel_path,
         "sha256": _sha256_file(path),
-        "provider": _source_provider(name),
-        "source_url": _source_api_url(name),
-        "source_query": _source_query(name),
-        "source_name": name,
+        "provider": _source_provider(source),
+        "source_url": _source_api_url(source),
+        "source_query": _source_query(source),
+        "source_name": source,
         "source_role": _source_role(name, era),
         "raw_artifact": raw_path,
-        "license_note": GENERATED_LICENSE_NOTE if name in GENERATED_ICONS else LICENSE_NOTE,
-        "transform": _transform_record(era),
+        "license_note": GENERATED_LICENSE_NOTE if source in GENERATED_ICONS else LICENSE_NOTE,
+        "transform": _transform_record(era, name),
     }
 
 
@@ -937,6 +1034,9 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="Refresh app/src/main/assets/icon_provenance.json and exit")
     parser.add_argument("--provenance-check", action="store_true",
                         help="Verify icon provenance JSON matches shipped icons and exit")
+    parser.add_argument("--calendar-days", action="store_true",
+                        help="Redraw ios18_calendar_1..31 from icons_raw/calendar_1024.png, "
+                             "refresh provenance and exit")
     parser.add_argument("--convert-png", action="store_true",
                         help="Convert PNGs in drawable-xxxhdpi to pixel-identical lossless WebP, "
                              "refresh provenance and exit")
@@ -959,6 +1059,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.provenance_check:
         return _provenance_check()
+
+    if args.calendar_days:
+        written = _render_calendar_days(RAW_DIR / "calendar_1024.png")
+        _write_provenance_manifest()
+        return 0 if written == len(CALENDAR_DAYS) else 1
 
     if args.convert_png:
         status = _convert_pngs()
@@ -1001,6 +1106,8 @@ def main(argv: list[str] | None = None) -> int:
             success += _process_era_variants(
                 name, icon_url, eras, include_lg, args.dry_run, cache
             )
+            if name == "calendar" and CALENDAR_DAY_ERA in eras:
+                success += _render_calendar_days(RAW_DIR / "calendar_1024.png", args.dry_run)
             time.sleep(0.3)
 
         for name in GENERATED_ICONS:

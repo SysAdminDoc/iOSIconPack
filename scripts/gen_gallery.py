@@ -30,6 +30,9 @@ DRAWABLE_XML = REPO_ROOT / "app/src/main/res/xml/drawable.xml"
 APPFILTER_XML = REPO_ROOT / "app/src/main/res/xml/appfilter.xml"
 PACK_DIR = REPO_ROOT / "app/src/main/res/drawable-xxxhdpi"
 ICON_SUFFIX = ".webp"  # shipped icons are lossless WebP
+# Calendar day art and dynamic clocks reach launchers through appfilter's
+# <calendar>/<dynamic-clock> tags; the gallery shows the static icon instead.
+DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic$")
 OUT_FILE = REPO_ROOT / "docs/index.html"
 RELEASE_CHANNEL_STATUS = REPO_ROOT / "docs/release-channel.json"
 GALLERY_EXCLUDED_CATEGORIES = {"Glyph"}
@@ -822,6 +825,8 @@ def _base_app_names() -> list[str]:
     """Return sorted base names (e.g. 'mail') that have an ios18_* drawable on disk."""
     names: list[str] = []
     for p in sorted(PACK_DIR.glob(f"ios18_*{ICON_SUFFIX}")):
+        if DYNAMIC_VARIANT_RE.search(p.stem):
+            continue
         names.append(p.stem.removeprefix("ios18_"))
     return names
 

@@ -21,12 +21,15 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DRAWABLE_DIR = REPO_ROOT / "app" / "src" / "main" / "res" / "drawable"
 PACK_DIR = REPO_ROOT / "app" / "src" / "main" / "res" / "drawable-xxxhdpi"
+# Calendar day art and dynamic clocks (see icontool.DYNAMIC_VARIANT_RE).
+DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic$")
 
 MONO_TEMPLATE = """\
 <?xml version="1.0" encoding="utf-8"?>
@@ -354,6 +357,8 @@ def _target_icons() -> list[str]:
     names: set[str] = set()
     for p in sorted(PACK_DIR.glob("*.webp")):
         stem = p.stem
+        if DYNAMIC_VARIANT_RE.search(stem):
+            continue  # calendar days and dynamic clocks theme through the base icon's layer
         if any(stem.startswith(prefix) for prefix in (*ERA_PREFIXES, "tp_")):
             names.add(stem)
     return sorted(names)

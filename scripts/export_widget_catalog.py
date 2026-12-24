@@ -24,6 +24,8 @@ PNG_DIR = REPO_ROOT / "app/src/main/res/drawable-xxxhdpi"
 # The app ships lossless WebP; the widget catalog stays PNG because KWGT and
 # Rainmeter skins expect it, so sources are decoded and re-saved on export.
 SOURCE_SUFFIX = ".webp"
+# Calendar day art and dynamic clocks stay out of the catalog (see icontool).
+DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic$")
 VERSION_FILE = REPO_ROOT / "buildSrc/src/main/java/MyApp.kt"
 DEFAULT_OUTPUT = REPO_ROOT / "build/widget-catalog/iOSIconPack-widget-catalog.zip"
 
@@ -128,7 +130,10 @@ def _component_package(component: str) -> str | None:
 def collect_icons(include_placeholders: bool = False) -> list[IconRecord]:
     categories = _drawable_categories()
     components = _appfilter_components()
-    names = {path.stem for path in PNG_DIR.glob(f"*{SOURCE_SUFFIX}")}
+    names = {
+        path.stem for path in PNG_DIR.glob(f"*{SOURCE_SUFFIX}")
+        if not DYNAMIC_VARIANT_RE.search(path.stem)
+    }
     names.update(name for name in components if (PNG_DIR / f"{name}{SOURCE_SUFFIX}").exists())
 
     records: list[IconRecord] = []

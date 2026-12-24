@@ -14,6 +14,10 @@ changes, open a Feature request issue first so we can agree on scope.
   fails on any PNG or lossy WebP left there.
 - **Liquid Glass variants**: `ios26_lg_{app}.webp`.
 - **Third-party apps without an era assignment**: `tp_{app}.webp`.
+- **Calendar day art**: `ios18_calendar_1.webp` to `ios18_calendar_31.webp` are
+  drawn from the Calendar icon by `python3 fetch_icons.py --calendar-days`.
+  `scripts/icontool.py rebuild` writes the matching `<calendar>` tags into
+  appfilter.xml and keeps the days out of drawable.xml.
 - Every icon foreground must fit inside the inner **66x66dp safe-area** of the
   108x108dp canvas. Edge-to-edge art gets clipped on OEM masks (teardrop,
   circle).
