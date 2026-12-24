@@ -4641,9 +4641,9 @@ def _era_delta_report(drawable_dir: Path = DRAWABLE_HDPI) -> list[dict[str, obje
     from PIL import ImageStat  # type: ignore
 
     images: dict[str, dict[str, object]] = {prefix: {} for prefix in ERA_DELTA_ORDER}
-    for path in sorted(drawable_dir.glob("*.png")):
+    for path in _preview_png_paths(drawable_dir):
         prefix = next((p for p in ERA_DELTA_ORDER if path.stem.startswith(p)), "")
-        if not prefix:
+        if not prefix or _is_dynamic_variant(path.stem):
             continue
         with Image.open(path) as raw:
             icon = raw.convert("RGBA")
