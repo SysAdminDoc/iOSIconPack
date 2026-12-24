@@ -4,6 +4,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -85,6 +86,64 @@ class IconRequestIntakeTest(unittest.TestCase):
         self.assertIn("#1 App 1 (Anaf)", malformed)
         self.assertIn("#3 App 3 (Settings)", malformed)
         self.assertNotIn("com.example.notes", malformed)
+
+    def test_audit_reads_the_current_form(self) -> None:
+        # Field labels come straight from the form, so a renamed field breaks this.
+        form = (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "icon-request.yml").read_text(encoding="utf-8")
+        labels = re.findall(r"^      label: (.+)$", form, re.MULTILINE)
+        source_options = re.findall(r"^        - (It came with my phone.*|Google Play Store)$", form, re.MULTILINE)
+        play_option = next(option for option in source_options if option.startswith("Google Play"))
+        system_option = next(option for option in source_options if option.startswith("It came"))
+
+        def submission(number: int, answers: dict[str, str]) -> dict[str, object]:
+            body = "\n\n".join(
+                f"### {label}\n\n{answers.get(label, '_No response_')}" for label in labels
+            )
+            return {"number": number, "title": "[Icon] ", "labels": [{"name": "icon-request"}], "body": body}
+
+        issues = [
+            submission(11, {
+                "App name": "Samsung Notes",
+                "Where did the app come from?": system_option,
+                "Phone brand and model": "Samsung Galaxy S24",
+            }),
+            submission(12, {
+                "App name": "Journal",
+                "Where did the app come from?": play_option,
+                "Play Store link": "https://play.google.com/store/apps/details?id=net.example.journal&hl=en_US",
+                "Phone brand and model": "Pixel 9",
+            }),
+            submission(13, {
+                "App name": "Notes",
+                "Where did the app come from?": play_option,
+                "Phone brand and model": "Pixel 9",
+            }),
+            submission(14, {
+                "App name": "Thing",
+                "Where did the app come from?": system_option,
+                "Phone brand and model": "Moto G",
+                "Package name or ComponentInfo (optional)": "com.example.thing/.Main",
+            }),
+        ]
+        self.assertTrue(all(self.icontool._is_icon_request({**issue, "labels": []}) for issue in issues))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "issues.json"
+            path.write_text(json.dumps(issues), encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = self.icontool.main(["request-audit", "--input", str(path)])
+
+        self.assertEqual(code, 0)
+        report = out.getvalue()
+        self.assertIn("system apps by phone model: 1", report)
+        self.assertIn("#11 Samsung Notes (no package): Samsung Galaxy S24", report.split("\nSystem apps", 1)[1])
+        self.assertIn("#12 Journal (net.example.journal)", report.split("\nNeeds ComponentInfo", 1)[1])
+        self.assertIn(
+            "#14 Thing (com.example.thing): ComponentInfo{com.example.thing/com.example.thing.Main}",
+            report.split("\nReady to map", 1)[1],
+        )
+        self.assertIn("malformed: 1", report)
+        self.assertIn("#13 Notes", report.split("\nMalformed", 1)[1])
 
 
 if __name__ == "__main__":

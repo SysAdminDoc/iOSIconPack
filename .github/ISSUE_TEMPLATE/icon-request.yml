@@ -1,46 +1,56 @@
 name: Icon request
-description: Request an icon for an app that is not yet covered
+description: Ask for an icon for an app the pack doesn't cover yet
 title: "[Icon] "
 labels: ["icon-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping expand iOS Icon Pack. Fill in as much as you can so
-        the icon can be drawn and wired into `appfilter.xml` in one pass.
+        **The quickest way to ask is from your phone.** Open iOS Icon Pack, go to the **Request** tab, tick the apps that are missing icons and tap send. The app gathers the details needed to match each icon to your launcher and sends them by email, so there's nothing to look up.
+
+        Use this form if the Request tab doesn't work for you, or you'd rather ask here.
 
   - type: input
     id: app-name
     attributes:
       label: App name
-      description: User-facing name in the Play Store.
+      description: The name under the app's icon on your home screen.
       placeholder: e.g. Obsidian
     validations:
       required: true
 
-  - type: input
-    id: package-name
+  - type: dropdown
+    id: app-source
     attributes:
-      label: Package name
-      description: Shown on the Play Store URL (after `id=`). Exact match required for `appfilter.xml`.
-      placeholder: e.g. md.obsidian
+      label: Where did the app come from?
+      options:
+        - Google Play Store
+        - It came with my phone (system app)
+        - Somewhere else (F-Droid, a website, another store)
     validations:
       required: true
 
   - type: input
-    id: component-name
+    id: play-store-url
     attributes:
-      label: ComponentInfo (optional)
-      description: |
-        Output of `adb shell pm dump <pkg> | grep -A 1 "MAIN"` — the `ComponentInfo{…}` value.
-        Helps us map launch activities that differ from the package name.
-        Maintainers can import saved package dumps with `python3 scripts/icontool.py package-inventory-import --input inventory.txt`.
-      placeholder: "ComponentInfo{md.obsidian/md.obsidian.MainActivity}"
+      label: Play Store link
+      description: For Play Store apps, open the app's page in the Play Store, tap the three dots or Share, then copy the link and paste it here. Skip this for apps that came with your phone.
+      placeholder: https://play.google.com/store/apps/details?id=md.obsidian
+
+  - type: input
+    id: device
+    attributes:
+      label: Phone brand and model
+      description: You'll find it in Settings under About phone. Apps that come with the phone are different on every brand, so this says which one to match.
+      placeholder: e.g. Samsung Galaxy S24, Google Pixel 9, Xiaomi 14T
+    validations:
+      required: true
 
   - type: dropdown
     id: eras
     attributes:
-      label: Which iOS eras should ship this icon?
+      label: Which iOS looks would you like? (optional)
+      description: Leave this empty if you don't mind.
       multiple: true
       options:
         - iOS 14
@@ -49,19 +59,17 @@ body:
         - iOS 17
         - iOS 18
         - iOS 26 (Liquid Glass)
-    validations:
-      required: true
 
   - type: input
-    id: play-store-url
+    id: component
     attributes:
-      label: Play Store URL
-      placeholder: https://play.google.com/store/apps/details?id=…
+      label: Package name or ComponentInfo (optional)
+      description: |
+        Only if you already know it. If you use adb, `adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER <package>` prints the launch activity.
+      placeholder: "md.obsidian/md.obsidian.MainActivity"
 
   - type: textarea
     id: notes
     attributes:
-      label: Notes / reference imagery
-      description: |
-        Drop screenshots or links that show the desired iOS-style treatment.
-        Attach by dragging images into this box.
+      label: Anything else
+      description: A screenshot of the app's current icon helps a lot, especially for apps that came with your phone. Drag images into this box to attach them.

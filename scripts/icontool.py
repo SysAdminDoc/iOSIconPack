@@ -743,13 +743,20 @@ _COMPONENT_INFO_RE = re.compile(r"ComponentInfo\{([^/]+)/([^}]+)\}")
 
 
 def _parse_component(raw: str) -> tuple[str, str]:
-    """Return (package, activity) from any supported input form."""
+    """Return (package, activity) from any supported input form.
+
+    A short activity like `pkg/.Main` (what `adb ... resolve-activity --brief`
+    prints) expands to `pkg/pkg.Main`, as Android's ComponentName does.
+    """
     m = _COMPONENT_INFO_RE.search(raw)
     if m:
-        return m.group(1).strip(), m.group(2).strip()
-    if "/" in raw:
-        pkg, act = raw.split("/", 1)
-        return pkg.strip(), act.strip()
+        pkg, act = m.group(1).strip(), m.group(2).strip()
+    elif "/" in raw:
+        pkg, act = (part.strip() for part in raw.split("/", 1))
+    else:
+        pkg = act = ""
+    if pkg and act:
+        return pkg, f"{pkg}{act}" if act.startswith(".") else act
     raise ValueError(
         f"Cannot parse component {raw!r}. "
         "Expected 'pkg/activity' or 'ComponentInfo{pkg/activity}'."
@@ -2425,22 +2432,49 @@ def _is_icon_request(issue: dict[str, object]) -> bool:
     if str(issue.get("title") or "").strip().lower().startswith("[icon]"):
         return True
     headings = {line.strip().lower() for line in str(issue.get("body") or "").splitlines()}
-    return {"### app name", "### package name"} <= headings
+    return (
+        {"### app name", "### package name"} <= headings
+        or {"### app name", "### phone brand and model"} <= headings
+    )
+
+
+# Answers to the request form's "Where did the app come from?" dropdown.
+REQUEST_SOURCE_LABEL = "Where did the app come from?"
+REQUEST_SYSTEM_APP_PREFIX = "it came with my phone"
+REQUEST_PLAY_PREFIX = "google play"
+
+
+def _request_source(value: str) -> str:
+    lowered = value.strip().lower()
+    if lowered.startswith(REQUEST_SYSTEM_APP_PREFIX):
+        return "system"
+    if lowered.startswith(REQUEST_PLAY_PREFIX):
+        return "play"
+    return "other" if lowered else ""
 
 
 def _normalize_issue(issue: dict[str, object]) -> dict[str, object]:
     body = str(issue.get("body") or "")
     package_name = _issue_field(body, "Package name")
     if not package_name:
-        package_name = _package_from_play_url(_issue_field(body, "Play Store URL"))
+        package_name = _package_from_play_url(
+            _issue_field(body, "Play Store link") or _issue_field(body, "Play Store URL")
+        )
 
-    component_raw = _issue_field(body, "ComponentInfo (optional)")
+    # The current form has one optional field for either value; older issues
+    # used a separate "ComponentInfo (optional)" field.
+    advanced = _issue_field(body, "Package name or ComponentInfo (optional)")
+    component_raw = _issue_field(body, "ComponentInfo (optional)") or advanced
     component = ""
     if component_raw:
         try:
             component = _norm_component(component_raw)
         except ValueError:
             component = ""
+    if not package_name and component:
+        package_name = _parse_component(component)[0]
+    if not package_name and advanced and ANDROID_PACKAGE_RE.match(advanced.strip()):
+        package_name = advanced.strip()
 
     return {
         "number": int(issue.get("number") or 0),
@@ -2449,6 +2483,8 @@ def _normalize_issue(issue: dict[str, object]) -> dict[str, object]:
         "app_name": _issue_field(body, "App name"),
         "package": package_name.strip(),
         "component": component,
+        "source": _request_source(_issue_field(body, REQUEST_SOURCE_LABEL)),
+        "device": _issue_field(body, "Phone brand and model"),
         "labels": _issue_labels(issue),
     }
 
@@ -4851,6 +4887,7 @@ def cmd_request_audit(args: argparse.Namespace) -> int:
     already_covered: list[tuple[dict[str, object], str]] = []
     needs_component: list[dict[str, object]] = []
     ready: list[dict[str, object]] = []
+    system_apps: list[dict[str, object]] = []
     malformed: list[dict[str, object]] = []
 
     for request in requests:
@@ -4865,6 +4902,9 @@ def cmd_request_audit(args: argparse.Namespace) -> int:
             ready.append(request)
         elif ANDROID_PACKAGE_RE.match(package_name):
             needs_component.append(request)
+        elif request.get("source") == "system" and str(request.get("device") or "").strip():
+            # No package yet, but brand and model say which stock app to look up.
+            system_apps.append(request)
         else:
             malformed.append(request)
 
@@ -4887,6 +4927,7 @@ def cmd_request_audit(args: argparse.Namespace) -> int:
     print(f"  duplicate groups: {len(duplicates)}")
     print(f"  needs ComponentInfo: {len(needs_component)}")
     print(f"  ready to map: {len(ready)}")
+    print(f"  system apps by phone model: {len(system_apps)}")
     print(f"  malformed: {len(malformed)}")
 
     if already_covered:
@@ -4909,6 +4950,11 @@ def cmd_request_audit(args: argparse.Namespace) -> int:
         print("\nReady to map")
         for request in ready:
             print(f"  - {issue_label(request)}: {request['component']}")
+
+    if system_apps:
+        print("\nSystem apps by phone model")
+        for request in system_apps:
+            print(f"  - {issue_label(request)}: {request['device']}")
 
     if malformed:
         print("\nMalformed request forms")
