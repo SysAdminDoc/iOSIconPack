@@ -20,6 +20,7 @@ internal object LauncherIntents {
     /** Current Lawnchair builds: release, Play and nightly. All register app.lawnchair.APPLY_ICONS. */
     val LAWNCHAIR_PACKAGES = listOf("app.lawnchair", "app.lawnchair.play", "app.lawnchair.nightly")
     const val LAWNCHAIR_LEGACY = "ch.deletescape.lawnchair"
+    const val LAWNCHAIR_LEGACY_ACTION = "ch.deletescape.lawnchair.APPLY_ICONS"
 
     /**
      * Lawnchair 12+ takes app.lawnchair.APPLY_ICONS. Only the old ch.deletescape.lawnchair
@@ -29,8 +30,16 @@ internal object LauncherIntents {
         val extras = mapOf("packageName" to packName)
         val current = LAWNCHAIR_PACKAGES.firstOrNull(isInstalled)
         if (current == null && isInstalled(LAWNCHAIR_LEGACY)) {
-            return IntentSpec("ch.deletescape.lawnchair.APPLY_ICONS", LAWNCHAIR_LEGACY, extras)
+            return IntentSpec(LAWNCHAIR_LEGACY_ACTION, LAWNCHAIR_LEGACY, extras)
         }
         return IntentSpec("app.lawnchair.APPLY_ICONS", current ?: LAWNCHAIR_PACKAGES.first(), extras)
     }
+
+    /**
+     * Blueprint 2.5.1's Apply button and Apply tab send [LAWNCHAIR_LEGACY_ACTION] with no package.
+     * Lawnchair 12+ doesn't answer it, so Blueprint shows "does not support applying icons
+     * directly". Returns the intent [lawnchair] picks instead, or null for any other action.
+     */
+    fun fromBlueprint(action: String?, packName: String, isInstalled: (String) -> Boolean): IntentSpec? =
+        if (action == LAWNCHAIR_LEGACY_ACTION) lawnchair(packName, isInstalled) else null
 }

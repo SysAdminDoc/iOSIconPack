@@ -1,6 +1,7 @@
 package com.sysadmindoc.iosicons
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class LauncherIntentsTest {
@@ -29,5 +30,22 @@ class LauncherIntentsTest {
         )
         val both = setOf("ch.deletescape.lawnchair", "app.lawnchair")
         assertEquals("app.lawnchair.APPLY_ICONS", LauncherIntents.lawnchair(pack) { it in both }.action)
+    }
+
+    @Test
+    fun blueprintsLegacyLawnchairApplyIsUpgraded() {
+        assertEquals(
+            IntentSpec("app.lawnchair.APPLY_ICONS", "app.lawnchair", mapOf("packageName" to pack)),
+            LauncherIntents.fromBlueprint("ch.deletescape.lawnchair.APPLY_ICONS", pack) { it == "app.lawnchair" },
+        )
+        // The old Lawnchair still gets the action it answers.
+        assertEquals(
+            "ch.deletescape.lawnchair",
+            LauncherIntents.fromBlueprint("ch.deletescape.lawnchair.APPLY_ICONS", pack) { it == "ch.deletescape.lawnchair" }
+                ?.packageName,
+        )
+        // Every other launcher's intent passes through untouched.
+        assertNull(LauncherIntents.fromBlueprint("com.teslacoilsw.launcher.APPLY_ICON_THEME", pack) { true })
+        assertNull(LauncherIntents.fromBlueprint(null, pack) { true })
     }
 }

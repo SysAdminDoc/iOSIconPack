@@ -28,17 +28,24 @@ class MainActivity : BottomNavigationBlueprintActivity() {
     override fun defaultMaterialYouTheme(): Int = R.style.MyApp_Default_MaterialYou
     override fun amoledMaterialYouTheme(): Int = R.style.MyApp_Default_Amoled_MaterialYou
 
-    // Home cards open links through Frames' openLink, which sends
-    // iosiconpack:// links to a browser as http://iosiconpack://...
     override fun startActivity(intent: Intent, options: Bundle?) {
-        val link = if (intent.action == Intent.ACTION_VIEW) PackLinks.unwrap(intent.dataString) else null
-        if (link == null) {
-            super.startActivity(intent, options)
-            return
-        }
-        val packIntent = Intent(Intent.ACTION_VIEW, Uri.parse(link))
+        super.startActivity(rewrite(intent), options)
+    }
+
+    private fun rewrite(intent: Intent): Intent {
+        // Blueprint's Apply button and Apply tab still send Lawnchair's pre-12 apply action.
+        val lawnchair = LauncherIntents.fromBlueprint(
+            intent.action,
+            intent.getStringExtra("packageName") ?: packageName,
+        ) { pkg -> packageManager.getLaunchIntentForPackage(pkg) != null }
+        if (lawnchair != null) return lawnchair.toIntent().addFlags(intent.flags)
+
+        // Home cards open links through Frames' openLink, which sends
+        // iosiconpack:// links to a browser as http://iosiconpack://...
+        if (intent.action != Intent.ACTION_VIEW) return intent
+        val link = PackLinks.unwrap(intent.dataString) ?: return intent
+        return Intent(Intent.ACTION_VIEW, Uri.parse(link))
             .setPackage(packageName)
             .addFlags(intent.flags)
-        super.startActivity(packIntent, options)
     }
 }
