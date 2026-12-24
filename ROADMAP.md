@@ -6,25 +6,6 @@ Actionable work only. Completed work is recorded in CHANGELOG.md. Operator-gated
 
 Evidence for every item is in RESEARCH.md (2026-12-24).
 
-### P0
-
-- [ ] P0 — Release v1.2.7 with the `## Unreleased` fixes
-  Why: v1.2.6 has 14,554 downloads (2026-12-24) and three problems:
-  - Its home cards open a browser picker. This has been the case in every tag v1.2.1–v1.2.6 since `4da75c9`.
-  - It ships Apple art for Gmail, Maps, Search, Photos, Calendar, Translate and Spotify, and Shortcuts art as Settings.
-  - The README already advertises Shape Preview and Compare With Your Apps, which v1.2.6 lacks.
-  Evidence: `CHANGELOG.md` `## Unreleased`; `git tag --contains 4da75c9`; issues #3 and #4; GitHub releases API (asset download_count).
-  Touches:
-  - `buildSrc/src/main/java/MyApp.kt` (versionCode 19, versionName 1.2.7), `CHANGELOG.md`, `app/src/main/res/xml/changelog.xml`.
-  - `README.md` badge and APK name, `fastlane/metadata/android/en-US/`, `fdroid/metadata/com.sysadmindoc.iosicons.yml`.
-  - `docs/release-channel.json` (via `release-channel-check --write-status`).
-  - The `## Current State` heading in the local working notes and the `Roadmap_Blocked.md` heading (both checked by `release-check`).
-  Acceptance:
-  - `python scripts/icontool.py preflight` passes.
-  - `release-channel-check` reports `ok: true` for v1.2.7.
-  - Issues #3 and #4 get a reply that links the release.
-  Complexity: S
-
 ### P1
 
 - [ ] P1 — Expose the 367 monochrome layers to Lawnchair as a themed-icon source
