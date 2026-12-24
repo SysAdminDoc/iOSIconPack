@@ -141,8 +141,18 @@ JAVA_HOME="C:/Program Files/Android/Android Studio/jbr" ./gradlew assembleDebug
 ./gradlew assembleDebug
 ```
 
-Contributor release builds use the committed development keystore as a local
-sanity check. Do not publish those APKs.
+Release builds sign with a development keystore at `iosicons.jks` in the repo
+root when one exists. It's gitignored, so a fresh clone builds an unsigned
+release APK. To sign local builds, create your own with the passwords the build
+expects:
+
+```bash
+keytool -genkeypair -keystore iosicons.jks -alias iosicons -keyalg RSA \
+  -keysize 2048 -validity 10000 -storepass iconpack123 -keypass iconpack123 \
+  -dname "CN=iOSIconPack dev"
+```
+
+These APKs are a local sanity check. Do not publish them.
 
 Official publish builds fail closed unless all signing inputs come from the
 maintainer environment and the APK signer certificate matches the documented
@@ -160,7 +170,7 @@ IOSICONS_RELEASE_CERT_SHA256=<official release certificate sha256> \
 python3 scripts/icontool.py publish-check
 ```
 
-The publish guard rejects the committed `iosicons.jks` development keystore even
+The publish guard rejects the repo-root `iosicons.jks` development keystore even
 when it is provided through `IOSICONS_KEYSTORE_PATH`.
 
 ## Commit style

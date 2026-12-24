@@ -118,7 +118,7 @@ Maintainers can run the complete local release gate with:
 python scripts/icontool.py preflight
 ```
 
-Official APKs use the maintainer's release key. The committed development keystore is only for local test builds.
+Official APKs use the maintainer's release key. Local test builds sign with a development keystore at `iosicons.jks` when you create one (it's gitignored, and [CONTRIBUTING.md](CONTRIBUTING.md#build) has the command). Without it, release builds come out unsigned.
 
 ## Contribute an icon
 
