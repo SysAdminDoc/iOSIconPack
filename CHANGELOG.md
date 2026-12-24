@@ -19,6 +19,7 @@ All notable changes to iOSIconPack will be documented in this file.
 - The home screen no longer shows Share and Rate. Both pointed at a Google Play page the pack doesn't have, since it ships only through GitHub Releases.
 
 ### Changed
+- `scripts/icontool.py` is now a short entry point, and its commands live in the `scripts/icontool_lib/` package, split into catalog editing, audits, request intake, release checks and the argument parser. Every command, option and help text is unchanged.
 - Gradle checks every dependency it downloads against the SHA-256 sums in `gradle/verification-metadata.xml` and stops on a changed or unlisted artifact, JitPack's included. CONTRIBUTING explains how to refresh the file after an upgrade, and `icontool.py toolchain-upgrade-rehearsal` records the hashes of the versions it tries in its throwaway worktree.
 - The dashboard is on Blueprint 2.6.0 (with Frames 3.8.0 and Kuper 2.7.0), built with Kotlin 2.5.0. That clears GHSA-r937-wjx7-w2jp in the Kotlin Gradle plugin and drops the JitPack HarmonicColorExtractor dependency and Jetifier.
 - Release builds now apply Android's default R8 keep rules instead of a stub that had none. Blueprint 2.6.0 needs them to open an icon category.

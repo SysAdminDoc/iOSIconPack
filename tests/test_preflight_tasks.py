@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -61,9 +62,10 @@ class PreflightReleaseApkTest(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.saved_root = self.icontool.REPO_ROOT
-        self.icontool.REPO_ROOT = Path(self.tmp.name)
-        self.addCleanup(setattr, self.icontool, "REPO_ROOT", self.saved_root)
+        # _preflight_release_apk reads REPO_ROOT from the icontool_lib module it lives in.
+        owner = sys.modules[self.icontool._preflight_release_apk.__module__]
+        self.addCleanup(setattr, owner, "REPO_ROOT", owner.REPO_ROOT)
+        owner.REPO_ROOT = Path(self.tmp.name)
         self.out = Path(self.tmp.name) / "app/build/outputs/apk/release"
         self.out.mkdir(parents=True)
 

@@ -82,6 +82,12 @@ Only send art you made yourself or art whose license lets this project ship it, 
 Every new icon must be wired into four XML files. The `icontool` script does
 this in one command instead of four manual edits.
 
+`scripts/icontool.py` is only the entry point. The commands live in
+`scripts/icontool_lib/`: catalog editing in `appfilter.py`, the icon, preview,
+launcher and docs audits in `audits.py`, request intake in `requests.py`,
+release, preflight and dependency checks in `release.py`, shared paths and
+helpers in `common.py`, and the argument parser in `cli.py`.
+
 ### Using icontool (recommended)
 
 ```bash

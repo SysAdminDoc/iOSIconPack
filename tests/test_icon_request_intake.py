@@ -5,6 +5,7 @@ import importlib.util
 import io
 import json
 import re
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -59,7 +60,9 @@ class IconRequestIntakeTest(unittest.TestCase):
             endpoints.append(endpoint)
             return page
 
-        with mock.patch.object(self.icontool, "_github_json", side_effect=fake_github_json):
+        # Patch the name where _fetch_icon_request_issues looks it up.
+        owner = sys.modules[self.icontool._fetch_icon_request_issues.__module__]
+        with mock.patch.object(owner, "_github_json", side_effect=fake_github_json):
             issues = self.icontool._fetch_icon_request_issues("owner/repo", [])
 
         self.assertEqual([issue["number"] for issue in issues], [1, 2])
