@@ -232,9 +232,9 @@ class LauncherApplyActivity : Activity() {
                 label = "Lawnchair",
                 fallbackPackage = "app.lawnchair",
             ) { context ->
-                Intent("ch.deletescape.lawnchair.APPLY_ICONS")
-                    .putExtra("packageName", context.packageName)
-                    .newTask()
+                LauncherIntents.lawnchair(context.packageName) { pkg ->
+                    context.packageManager.getLaunchIntentForPackage(pkg) != null
+                }.toIntent().newTask()
             },
             "niagara" to ApplyTarget(
                 label = "Niagara Launcher",

@@ -10,6 +10,8 @@
 
     <queries>
         <package android:name="app.lawnchair" />
+        <package android:name="app.lawnchair.nightly" />
+        <package android:name="app.lawnchair.play" />
         <package android:name="bitpit.launcher" />
         <package android:name="ch.deletescape.lawnchair" />
         <package android:name="com.actionlauncher.playstore" />
