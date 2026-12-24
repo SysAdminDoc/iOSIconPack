@@ -371,7 +371,7 @@ def _write(path: Path, content: str, dry_run: bool, force: bool) -> bool:
         action = "overwrite" if path.exists() else "create"
         print(f"  [dry-run] would {action} {path.relative_to(REPO_ROOT)}")
         return True
-    path.write_text(content, encoding="utf-8")
+    path.write_text(content, encoding="utf-8", newline="\n")
     return True
 
 
