@@ -201,6 +201,10 @@ or 36 emulator, then run either of these:
 python3 scripts/icontool.py preflight --device
 ```
 
+Gradle runs the tests on every device `adb devices` lists, phones included. With
+more than one attached, set `ANDROID_SERIAL` to the one you mean, for example
+`ANDROID_SERIAL=emulator-5554 ./gradlew :app:connectedDebugAndroidTest`.
+
 The Lawnchair card test runs only on an emulator with Lawnchair 12 or later
 installed, because the tap starts applying the pack. On a phone it's skipped, so
 your real launcher is left alone. Uninstall any release build of the pack first:
