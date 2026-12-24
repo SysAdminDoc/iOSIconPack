@@ -975,20 +975,17 @@ def _sync_icon_pack_xml(drawable_content: str) -> None:
         "safari", "slack", "zoom",
     }
 
-    arrays: list[tuple[str, list[str]]] = [
-        ("icons_preview", preview),
-        ("icon_filters", [
-            "all", "ios18", "ios17", "ios16", "ios15", "ios14",
-            "ios26_liquid_glass", "glyph", "system", "google", "social",
-            "media", "productivity", "games",
-        ]),
-        ("all", all_items),
+    filter_names = [
+        "all", "ios18", "ios17", "ios16", "ios15", "ios14",
+        "ios26_liquid_glass", "glyph", "system", "google", "social",
+        "media", "productivity",
     ]
+    filter_arrays: list[tuple[str, list[str]]] = [("all", all_items)]
     for title in CATEGORY_ORDER:
         array_name = ERA_ARRAY_NAMES.get(title)
         if array_name:
-            arrays.append((array_name, by_title.get(title, [])))
-    arrays.extend([
+            filter_arrays.append((array_name, by_title.get(title, [])))
+    filter_arrays.extend([
         ("system", _ios18_filter(ios18, {
             "appstore", "calculator", "calendar", "clock", "compass", "files",
             "health", "mail", "phone", "settings", "wallet", "weather",
@@ -997,8 +994,15 @@ def _sync_icon_pack_xml(drawable_content: str) -> None:
         ("social", _ios18_filter(ios18, social_names)),
         ("media", _ios18_filter(ios18, media_names)),
         ("productivity", _ios18_filter(ios18, productivity_names)),
-        ("games", []),
     ])
+    # Blueprint shows one Previews category per filter, so an empty array
+    # would be an empty category; leave those filters out.
+    non_empty = {name for name, values in filter_arrays if values}
+    arrays: list[tuple[str, list[str]]] = [
+        ("icons_preview", preview),
+        ("icon_filters", [name for name in filter_names if name in non_empty]),
+        *[(name, values) for name, values in filter_arrays if values],
+    ]
 
     body = "\n\n".join(_array_xml(name, values) for name, values in arrays)
     content = (

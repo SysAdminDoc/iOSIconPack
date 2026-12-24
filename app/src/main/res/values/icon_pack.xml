@@ -30,7 +30,6 @@
         <item>social</item>
         <item>media</item>
         <item>productivity</item>
-        <item>games</item>
     </string-array>
 
     <string-array name="all">
@@ -1554,9 +1553,6 @@
         <item>ios18_google_translate</item>
         <item>ios18_slack</item>
         <item>ios18_zoom</item>
-    </string-array>
-
-    <string-array name="games">
     </string-array>
 
 </resources>

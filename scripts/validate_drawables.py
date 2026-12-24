@@ -9,6 +9,7 @@ Checks:
   5. Every item in drawable.xml has a corresponding file on disk.
   6. iOS 26 Liquid Glass PNGs use clipped squircle corners and opaque centers.
   7. Glyph-only variants exist for vector monochrome sources and stay vector.
+  8. Every icon_pack.xml Previews filter has a non-empty array of shipped drawables.
 
 Exit 0 on success, 1 on any failure.
 """
@@ -28,6 +29,7 @@ ASSETS_DIR    = REPO_ROOT / "app/src/main/assets"
 HDPI_DIR      = REPO_ROOT / "app/src/main/res/drawable-xxxhdpi"
 VEC_DIR       = REPO_ROOT / "app/src/main/res/drawable"
 DRAWABLE_XML  = REPO_ROOT / "app/src/main/res/xml/drawable.xml"
+ICON_PACK_XML = REPO_ROOT / "app/src/main/res/values/icon_pack.xml"
 THEME_RESOURCES_XML = REPO_ROOT / "app/src/main/res/xml/theme_resources.xml"
 ANDROID_MANIFEST = REPO_ROOT / "app/src/main/AndroidManifest.xml"
 WALLPAPERS_XML = REPO_ROOT / "app/src/main/res/values/wallpapers.xml"
@@ -214,6 +216,40 @@ def check_drawable_files() -> list[str]:
             continue
         if name not in drawables:
             errors.append(f"  MISSING FILE  drawable.xml references '{name}' but no PNG/vector found")
+    return errors
+
+
+def check_icon_filters(path: Path = ICON_PACK_XML, drawables: set[str] | None = None) -> list[str]:
+    """Every Previews filter needs a non-empty array of shipped drawables.
+
+    Blueprint builds one Previews category per `icon_filters` entry from the
+    string-array of the same name, so an empty or missing array shows users an
+    empty category.
+    """
+    try:
+        root = ET.parse(path).getroot()
+    except (ET.ParseError, OSError) as exc:
+        return [f"  MALFORMED icon_pack.xml: {exc}"]
+    arrays = {
+        node.get("name", ""): [(item.text or "").strip() for item in node.findall("item")]
+        for node in root.findall("string-array")
+    }
+    if drawables is None:
+        drawables = _collect_drawables()
+    errors: list[str] = []
+    filters = arrays.get("icon_filters")
+    if not filters:
+        return ["  EMPTY FILTER LIST  icon_pack.xml has no icon_filters entries"]
+    for name in filters:
+        items = arrays.get(name)
+        if items is None:
+            errors.append(f"  MISSING FILTER ARRAY  icon_filters lists '{name}' but no string-array has that name")
+        elif not [item for item in items if item]:
+            errors.append(f"  EMPTY FILTER  icon_filters lists '{name}' but its string-array has no items")
+        else:
+            missing = [item for item in items if item and item not in drawables]
+            for item in missing:
+                errors.append(f"  MISSING FILE  filter '{name}' lists '{item}' but no PNG/vector found")
     return errors
 
 
@@ -569,6 +605,7 @@ def main() -> int:
     provenance_errors, provenance_count = check_png_provenance()
     vec_errors = check_vectors()
     file_errors = check_drawable_files()
+    filter_errors = check_icon_filters()
     themed_errors, themed_background_count = check_themed_backgrounds()
     glyph_errors, glyph_count = check_glyph_variants()
     wallpaper_errors = check_wallpaper_assets()
@@ -590,6 +627,7 @@ def main() -> int:
     all_errors.extend(provenance_errors)
     all_errors.extend(vec_errors)
     all_errors.extend(file_errors)
+    all_errors.extend(filter_errors)
     all_errors.extend(themed_errors)
     all_errors.extend(glyph_errors)
     all_errors.extend(wallpaper_errors)
