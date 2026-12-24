@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""validate_drawables.py — local validator for PNG and vector drawable assets.
+"""validate_drawables.py — local validator for raster icon and vector drawable assets.
 
 Checks:
-  1. Every PNG in drawable-xxxhdpi/ is exactly 192x192 pixels.
-  2. Every PNG is a valid PNG (correct magic bytes + parseable IHDR).
-  3. Every PNG is under the size budget (200 KB).
+  1. Every icon in drawable-xxxhdpi/ is exactly 192x192 pixels.
+  2. Every icon is a lossless WebP (RIFF/WEBP header with a VP8L bitstream).
+     A PNG left there fails with a pointer to `fetch_icons.py --convert-png`.
+  3. Every icon is under the size budget (200 KB).
   4. Every vector drawable in drawable/ parses as valid XML.
   5. Every item in drawable.xml has a corresponding file on disk.
-  6. iOS 26 Liquid Glass PNGs use clipped squircle corners and opaque centers.
+  6. iOS 26 Liquid Glass icons use clipped squircle corners and opaque centers.
   7. Glyph-only variants exist for vector monochrome sources and stay vector.
   8. Every icon_pack.xml Previews filter has a non-empty array of shipped drawables.
 
@@ -45,7 +46,7 @@ SQUIRCLE_CORNER_REGION = 15   # px
 SQUIRCLE_MAX_OPAQUE    = 5    # max opaque pixels allowed in each corner before warning
 SQUIRCLE_CHECK_MAX_FILES = int(os.getenv("IOSICONS_SQUIRCLE_CHECK_MAX", "120"))
 
-PNG_MAGIC     = b"\x89PNG\r\n\x1a\n"
+RASTER_SUFFIXES = (".webp", ".png")
 
 # Launcher/system drawables in drawable/ that aren't icon-pack artwork
 _VEC_SKIP_PREFIXES = ("ic_launcher", "ic_", "background", "foreground", "ic_muzei")
@@ -70,26 +71,51 @@ _THEMED_BACKGROUND_BY_PREFIX = {
 }
 
 
-def _png_dimensions(data: bytes) -> tuple[int, int]:
-    """Return (width, height) from a PNG's IHDR chunk."""
-    if data[:8] != PNG_MAGIC:
-        raise ValueError("Not a PNG (bad magic bytes)")
-    if len(data) < 24:
-        raise ValueError("File too short to contain IHDR")
-    w = struct.unpack(">I", data[16:20])[0]
-    h = struct.unpack(">I", data[20:24])[0]
-    return w, h
+def _icon_paths(directory: Path = HDPI_DIR, pattern: str = "*") -> list[Path]:
+    return sorted(
+        path for path in directory.glob(pattern)
+        if path.is_file() and path.suffix.lower() in RASTER_SUFFIXES
+    )
+
+
+def _webp_lossless_dimensions(data: bytes) -> tuple[int, int]:
+    """Return (width, height) of a lossless WebP, or raise ValueError.
+
+    Lossy WebP (a VP8 bitstream) is refused: it would change icon pixels.
+    """
+    if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise ValueError("not a WebP (bad RIFF/WEBP header)")
+    offset = 12
+    while offset + 8 <= len(data):
+        fourcc = data[offset:offset + 4]
+        size = struct.unpack("<I", data[offset + 4:offset + 8])[0]
+        body = data[offset + 8:offset + 8 + size]
+        if fourcc == b"VP8L":
+            if len(body) < 5 or body[0] != 0x2F:
+                raise ValueError("VP8L chunk has a bad signature")
+            bits = struct.unpack("<I", body[1:5])[0]
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if fourcc == b"VP8 ":
+            raise ValueError("lossy WebP; icons must be lossless (VP8L)")
+        offset += 8 + size + (size & 1)
+    raise ValueError("no VP8L bitstream found")
 
 
 def check_pngs() -> list[str]:
     errors: list[str] = []
-    for path in sorted(HDPI_DIR.glob("*.png")):
+    for path in _icon_paths():
         size_kb = path.stat().st_size / 1024
+        if path.suffix.lower() == ".png":
+            errors.append(
+                f"  PNG ICON     {path.name}: shipped icons are lossless WebP; "
+                "run `python fetch_icons.py --convert-png`"
+            )
+            continue
         try:
             data = path.read_bytes()
-            w, h = _png_dimensions(data)
+            w, h = _webp_lossless_dimensions(data)
         except (ValueError, OSError) as exc:
-            errors.append(f"  INVALID PNG  {path.name}: {exc}")
+            errors.append(f"  INVALID WEBP {path.name}: {exc}")
             continue
 
         if w != EXPECTED_SIZE or h != EXPECTED_SIZE:
@@ -140,7 +166,7 @@ def check_png_provenance() -> tuple[list[str], int]:
 
     pngs = {
         path.stem: path
-        for path in sorted(HDPI_DIR.glob("*.png"))
+        for path in _icon_paths()
         if path.stem.startswith(("ios", "tp_"))
     }
     for name, path in pngs.items():
@@ -152,7 +178,7 @@ def check_png_provenance() -> tuple[list[str], int]:
         if entry.get("file") != expected_file:
             errors.append(f"  PROVENANCE FILE  {name}: {entry.get('file')!r} != {expected_file!r}")
         if entry.get("sha256") != _sha256_file(path):
-            errors.append(f"  PROVENANCE HASH  {name}: sha256 does not match shipped PNG")
+            errors.append(f"  PROVENANCE HASH  {name}: sha256 does not match shipped icon")
         for field in ("provider", "source_url", "source_query", "source_name", "source_role", "raw_artifact", "license_note"):
             if not str(entry.get(field) or "").strip():
                 errors.append(f"  PROVENANCE FIELD  {name}: missing {field}")
@@ -173,7 +199,7 @@ def check_png_provenance() -> tuple[list[str], int]:
 
     stale = sorted(set(entries) - set(pngs))
     for name in stale:
-        errors.append(f"  STALE PROVENANCE  {name} has no shipped PNG")
+        errors.append(f"  STALE PROVENANCE  {name} has no shipped icon")
     if manifest.get("entry_count") != len(entries):
         errors.append("  PROVENANCE COUNT  entry_count does not match entries length")
     return errors, len(entries)
@@ -202,7 +228,7 @@ def _collect_drawables() -> set[str]:
 
 
 def check_drawable_files() -> list[str]:
-    """Ensure every item in drawable.xml has a PNG or vector on disk."""
+    """Ensure every item in drawable.xml has a raster icon or vector on disk."""
     errors: list[str] = []
     try:
         tree = ET.parse(DRAWABLE_XML)
@@ -215,7 +241,7 @@ def check_drawable_files() -> list[str]:
         if not name:
             continue
         if name not in drawables:
-            errors.append(f"  MISSING FILE  drawable.xml references '{name}' but no PNG/vector found")
+            errors.append(f"  MISSING FILE  drawable.xml references '{name}' but no icon/vector found")
     return errors
 
 
@@ -530,7 +556,7 @@ def check_launcher_resources() -> list[str]:
 
 def check_liquid_glass_masks() -> list[str]:
     errors: list[str] = []
-    for path in sorted(HDPI_DIR.glob("ios26_lg_*.png")):
+    for path in _icon_paths(pattern="ios26_lg_*"):
         try:
             from PIL import Image  # type: ignore
 
@@ -558,19 +584,19 @@ def check_liquid_glass_masks() -> list[str]:
 
 
 def check_squircle_corners() -> tuple[list[str], str | None]:
-    """Warn if any PNG has too many opaque pixels in its four corner regions."""
+    """Warn if any icon has too many opaque pixels in its four corner regions."""
     try:
         from PIL import Image  # type: ignore
     except ImportError:
         return [], None
 
-    pngs = sorted(HDPI_DIR.glob("*.png"))
+    pngs = _icon_paths()
     if (
         len(pngs) > SQUIRCLE_CHECK_MAX_FILES
         and os.getenv("IOSICONS_FULL_SQUIRCLE_CHECK") != "1"
     ):
         return [], (
-            f"squircle check skipped for {len(pngs)} PNGs "
+            f"squircle check skipped for {len(pngs)} icons "
             f"(set IOSICONS_FULL_SQUIRCLE_CHECK=1 for full warning scan)"
         )
 
@@ -613,7 +639,7 @@ def main() -> int:
     liquid_glass_errors = check_liquid_glass_masks()
     squircle_warnings, squircle_note = check_squircle_corners()
 
-    png_count = len(list(HDPI_DIR.glob("*.png")))
+    png_count = len(_icon_paths())
     vec_count = sum(
         1 for f in VEC_DIR.glob("*.xml")
         if not any(f.stem.startswith(p) for p in _VEC_SKIP_PREFIXES)
@@ -642,7 +668,7 @@ def main() -> int:
 
     print(
         f"validate_drawables.py: OK "
-        f"({png_count} PNGs at {EXPECTED_SIZE}x{EXPECTED_SIZE}px, "
+        f"({png_count} lossless WebP icons at {EXPECTED_SIZE}x{EXPECTED_SIZE}px, "
         f"{pure_vec_count} catalog vector(s), "
         f"{mono_vector_count} monochrome vector(s), "
         f"{mono_bitmap_count} bitmap mono fallback(s), "
@@ -654,7 +680,7 @@ def main() -> int:
     )
     if squircle_warnings:
         affected = len({w.split()[2] for w in squircle_warnings})
-        total_pngs = len(list(HDPI_DIR.glob("*.png")))
+        total_pngs = len(_icon_paths())
         print(
             f"  squircle check: {affected}/{total_pngs} icons have opaque corners "
             "(expected for Apple-sourced icons; launcher applies squircle mask at runtime)"

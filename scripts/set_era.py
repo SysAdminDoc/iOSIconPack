@@ -98,11 +98,14 @@ def _target_candidate(drawable: str, target_prefix: str) -> str | None:
 
 
 def _drawable_exists(drawable: str) -> bool:
-    """Return True if *drawable* has a PNG or vector resource on disk."""
-    png = DRAWABLE_HDPI / f"{drawable}.png"
+    """Return True if *drawable* has a raster icon or vector resource on disk."""
     vd = DRAWABLE_VEC / f"{drawable}.xml"
-    other = list((DRAWABLE_HDPI.parent).glob(f"drawable-*/{drawable}.png"))
-    return png.exists() or vd.exists() or bool(other)
+    rasters = [
+        path
+        for suffix in (".webp", ".png")
+        for path in DRAWABLE_HDPI.parent.glob(f"drawable-*/{drawable}{suffix}")
+    ]
+    return vd.exists() or bool(rasters)
 
 
 def _collect_drawables() -> set[str]:

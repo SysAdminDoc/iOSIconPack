@@ -141,7 +141,11 @@ def _write_png(image: Image.Image, path: Path, force: bool) -> None:
     if path.exists() and not force:
         raise FileExistsError(f"{path} already exists; pass --force to overwrite")
     path.parent.mkdir(parents=True, exist_ok=True)
-    image.save(path, format="PNG", optimize=True)
+    if path.suffix.lower() == ".webp":
+        # Catalog icons ship as lossless WebP (see fetch_icons.py).
+        image.save(path, format="WEBP", lossless=True, quality=100, method=6, exact=True)
+    else:
+        image.save(path, format="PNG", optimize=True)
 
 
 def _run_icontool_add(drawable: str, components: list[str]) -> int:
@@ -160,7 +164,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--component", action="append", default=[], help="ComponentInfo to map via icontool add.")
     parser.add_argument("--color", default=None, help="Optional #RRGGBB background base color.")
     parser.add_argument("--output", default=None, help="Write a preview PNG to this path instead of the app catalog.")
-    parser.add_argument("--force", action="store_true", help="Overwrite an existing placeholder PNG.")
+    parser.add_argument("--force", action="store_true", help="Overwrite an existing placeholder icon.")
     parser.add_argument("--dry-run", action="store_true", help="Print planned output without writing files.")
     return parser
 
@@ -178,7 +182,7 @@ def main(argv: list[str] | None = None) -> int:
         print("gen_placeholders.py: --component is required when writing into the app catalog", file=sys.stderr)
         return 1
 
-    output = Path(args.output) if args.output else PACK_DIR / f"{drawable}.png"
+    output = Path(args.output) if args.output else PACK_DIR / f"{drawable}.webp"
     if not output.is_absolute():
         output = REPO_ROOT / output
 

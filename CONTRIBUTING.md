@@ -7,10 +7,13 @@ changes, open a Feature request issue first so we can agree on scope.
 ## Icon conventions
 
 - **Source**: 1024x1024 PNG exported from your design tool of choice.
-- **Target**: `app/src/main/res/drawable-xxxhdpi/ios{ver}_{app}.png` (192x192
-  after the Gradle `processResources` pipeline optimizes it).
-- **Liquid Glass variants**: `ios26_lg_{app}.png`.
-- **Third-party apps without an era assignment**: `tp_{app}.png`.
+- **Target**: `app/src/main/res/drawable-xxxhdpi/ios{ver}_{app}.webp`, a
+  192x192 lossless WebP. If you have a PNG, drop it in that folder and run
+  `python3 fetch_icons.py --convert-png`. It swaps each PNG for a WebP with
+  identical pixels at about two thirds of the size. `scripts/validate_drawables.py`
+  fails on any PNG or lossy WebP left there.
+- **Liquid Glass variants**: `ios26_lg_{app}.webp`.
+- **Third-party apps without an era assignment**: `tp_{app}.webp`.
 - Every icon foreground must fit inside the inner **66x66dp safe-area** of the
   108x108dp canvas. Edge-to-edge art gets clipped on OEM masks (teardrop,
   circle).
@@ -63,7 +66,7 @@ this in one command instead of four manual edits.
 ### Using icontool (recommended)
 
 ```bash
-# Add a new stock iOS icon (PNG must exist in drawable-xxxhdpi first):
+# Add a new stock iOS icon (the WebP must exist in drawable-xxxhdpi first):
 python3 scripts/icontool.py add ios18_safari \
     -c "com.android.browser/com.android.browser.BrowserActivity"
 
@@ -76,7 +79,8 @@ python3 scripts/icontool.py add tp_spotify \
 python3 scripts/icontool.py link ios18_phone \
     -c "com.nothing.dialer/com.nothing.dialer.DialtactsActivity"
 
-# Batch-import: drop PNGs in drawable-xxxhdpi/, then sync drawable.xml:
+# Batch-import: drop PNGs in drawable-xxxhdpi/, convert them, then sync drawable.xml:
+python3 fetch_icons.py --convert-png
 python3 scripts/icontool.py rebuild
 
 # Preview what rebuild would change without writing:

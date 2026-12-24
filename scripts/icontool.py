@@ -92,6 +92,10 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 RES_XML = REPO_ROOT / "app/src/main/res/xml"
 ASSETS = REPO_ROOT / "app/src/main/assets"
 DRAWABLE_HDPI = REPO_ROOT / "app/src/main/res/drawable-xxxhdpi"
+# Shipped icons are lossless WebP; PNG is still read so a dropped-in PNG is
+# found (validate_drawables.py then asks for `fetch_icons.py --convert-png`).
+ICON_SUFFIX = ".webp"
+RASTER_SUFFIXES: tuple[str, ...] = (".webp", ".png")
 DRAWABLE_VEC = REPO_ROOT / "app/src/main/res/drawable"
 RES_VALUES = REPO_ROOT / "app/src/main/res/values"
 
@@ -1051,13 +1055,14 @@ def _am_load() -> str:
 # ---------------------------------------------------------------------------
 
 def _drawable_exists(drawable: str) -> bool:
-    png = DRAWABLE_HDPI / f"{drawable}.png"
     vd = DRAWABLE_VEC / f"{drawable}.xml"
-    # Also check other density buckets.
-    other_pngs = list((REPO_ROOT / "app/src/main/res").glob(
-        f"drawable-*/{drawable}.png"
-    ))
-    return png.exists() or vd.exists() or bool(other_pngs)
+    # Raster icons may sit in any density bucket.
+    rasters = [
+        path
+        for suffix in RASTER_SUFFIXES
+        for path in (REPO_ROOT / "app/src/main/res").glob(f"drawable-*/{drawable}{suffix}")
+    ]
+    return vd.exists() or bool(rasters)
 
 
 # ---------------------------------------------------------------------------
@@ -1170,7 +1175,10 @@ def _display_path(path: Path) -> str:
 
 
 def _preview_png_paths(drawable_dir: Path = DRAWABLE_HDPI) -> list[Path]:
-    return sorted(path for path in drawable_dir.glob("*.png") if path.is_file())
+    return sorted(
+        path for path in drawable_dir.iterdir()
+        if path.is_file() and path.suffix.lower() in RASTER_SUFFIXES
+    )
 
 
 def _preview_pillow_modules():
@@ -1753,7 +1761,7 @@ def _quality_findings(
             with Image.open(path) as raw_icon:
                 icon = raw_icon.convert("RGBA")
         except (OSError, ValueError) as exc:
-            _quality_add(findings, name, "critical", 100, f"cannot read shipped PNG: {exc}")
+            _quality_add(findings, name, "critical", 100, f"cannot read shipped icon: {exc}")
             continue
 
         if icon.size != (PREVIEW_ICON_SIZE, PREVIEW_ICON_SIZE):
@@ -1762,7 +1770,7 @@ def _quality_findings(
                 name,
                 "critical",
                 100,
-                f"shipped PNG is {icon.size[0]}x{icon.size[1]}px; expected {PREVIEW_ICON_SIZE}x{PREVIEW_ICON_SIZE}px",
+                f"shipped icon is {icon.size[0]}x{icon.size[1]}px; expected {PREVIEW_ICON_SIZE}x{PREVIEW_ICON_SIZE}px",
             )
             continue
 
@@ -1932,10 +1940,12 @@ def _preview_manifest_diff(
             changed.append({"drawable": name, "fields": ["entry"]})
             continue
 
+        # source_sha256 hashes the file bytes and is kept for reference only:
+        # a lossless re-encode changes it without changing a pixel, and the
+        # full-square render hash already covers every RGBA byte.
         fields: list[str] = []
-        for field in ("source_sha256", "alpha_bounds"):
-            if expected_entry.get(field) != actual_entry.get(field):
-                fields.append(field)
+        if expected_entry.get("alpha_bounds") != actual_entry.get("alpha_bounds"):
+            fields.append("alpha_bounds")
 
         expected_renders = expected_entry.get("renders")
         actual_renders = actual_entry.get("renders")
@@ -2562,7 +2572,7 @@ def _coverage_drawable_priority(drawable: str) -> tuple[int, str]:
 
 def _coverage_existing_drawables_by_base() -> dict[str, str]:
     drawables: set[str] = set()
-    for path in DRAWABLE_HDPI.glob("*.png"):
+    for path in _preview_png_paths():
         drawables.add(path.stem)
     for path in DRAWABLE_VEC.glob("*.xml"):
         drawables.add(path.stem)
@@ -4134,14 +4144,14 @@ def _launcher_apply_diagnostic_errors() -> list[str]:
 # ---------------------------------------------------------------------------
 
 def cmd_add(args: argparse.Namespace) -> int:
-    drawable: str = args.drawable.removesuffix(".png")
+    drawable: str = args.drawable.removesuffix(".png").removesuffix(ICON_SUFFIX)
     components: list[str] = args.component
 
     if not _drawable_exists(drawable):
         print(
             f"error: no drawable file found for '{drawable}'.\n"
-            f"  Place the PNG at:\n"
-            f"    {DRAWABLE_HDPI / (drawable + '.png')}\n"
+            f"  Place the lossless WebP icon at:\n"
+            f"    {DRAWABLE_HDPI / (drawable + ICON_SUFFIX)}\n"
             f"  or a vector drawable at:\n"
             f"    {DRAWABLE_VEC / (drawable + '.xml')}",
             file=sys.stderr,
@@ -4186,7 +4196,7 @@ def cmd_add(args: argparse.Namespace) -> int:
 
 
 def cmd_link(args: argparse.Namespace) -> int:
-    drawable: str = args.drawable.removesuffix(".png")
+    drawable: str = args.drawable.removesuffix(".png").removesuffix(ICON_SUFFIX)
     components: list[str] = args.component
 
     af = _read(APPFILTER_RES)
@@ -5945,7 +5955,7 @@ def cmd_rebuild(args: argparse.Namespace) -> int:
 
     # Drawables that exist on disk (PNGs + vector drawables, non-appfilter-only, non-launcher)
     on_disk: set[str] = set()
-    for f in DRAWABLE_HDPI.glob("*.png"):
+    for f in _preview_png_paths():
         name = f.stem
         if not name.startswith(APPFILTER_ONLY_PREFIXES) and _era_prefix(name):
             on_disk.add(name)
@@ -6073,9 +6083,9 @@ def cmd_style_prototypes(args: argparse.Namespace) -> int:
 
 def cmd_stats(args: argparse.Namespace) -> int:  # noqa: ARG001
     """Print icon pack statistics: counts by era, top apps by mapping count."""
-    # ── per-era PNG counts from disk ──────────────────────────────────────────
+    # ── per-era icon counts from disk ─────────────────────────────────────────
     era_counts: dict[str, int] = {}
-    for f in sorted(DRAWABLE_HDPI.glob("*.png")):
+    for f in _preview_png_paths():
         prefix = _era_prefix(f.stem)
         if prefix:
             era_counts[prefix] = era_counts.get(prefix, 0) + 1

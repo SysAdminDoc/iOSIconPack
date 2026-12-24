@@ -179,10 +179,23 @@ class SettingsArtTest(unittest.TestCase):
         runs = sum(1 for i in range(steps) if samples[i] and not samples[i - 1])
         self.assertEqual(runs, self.fetch.SETTINGS_GEAR_TEETH)
 
+    def test_convert_png_keeps_every_pixel_and_drops_the_png(self) -> None:
+        image = Image.new("RGBA", (192, 192), (200, 10, 90, 0))  # color under alpha 0
+        image.paste((0, 122, 255, 128), (30, 30, 160, 160))
+        with tempfile.TemporaryDirectory() as tmp:
+            png = Path(tmp) / "ios18_test.png"
+            image.save(png)
+            webp = self.fetch._convert_png(png)
+            self.assertIsNotNone(webp)
+            self.assertFalse(png.exists())
+            with Image.open(webp) as out:
+                self.assertEqual(out.format, "WEBP")
+                self.assertEqual(out.convert("RGBA").tobytes(), image.tobytes())
+
     def test_shipped_settings_icons_are_the_gray_gear(self) -> None:
         # Every era shipped Apple's purple Shortcuts art under the Settings name.
         for era in ERA_PREFIXES:
-            path = PNG_DIR / f"{era}_settings.png"
+            path = PNG_DIR / f"{era}_settings.webp"
             with self.subTest(icon=path.name):
                 self.assertLess(mean_saturation(Image.open(path)), 0.12)
 

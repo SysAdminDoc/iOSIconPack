@@ -352,7 +352,7 @@ def _mono_content(name: str) -> str:
 def _target_icons() -> list[str]:
     """Return sorted list of drawable names to generate mono layers for."""
     names: set[str] = set()
-    for p in sorted(PACK_DIR.glob("*.png")):
+    for p in sorted(PACK_DIR.glob("*.webp")):
         stem = p.stem
         if any(stem.startswith(prefix) for prefix in (*ERA_PREFIXES, "tp_")):
             names.add(stem)

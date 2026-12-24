@@ -6,7 +6,6 @@ import argparse
 import csv
 import json
 import re
-import shutil
 import sys
 import tempfile
 import zipfile
@@ -15,11 +14,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from PIL import Image
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DRAWABLE_XML = REPO_ROOT / "app/src/main/res/xml/drawable.xml"
 APPFILTER_XML = REPO_ROOT / "app/src/main/res/xml/appfilter.xml"
 PNG_DIR = REPO_ROOT / "app/src/main/res/drawable-xxxhdpi"
+# The app ships lossless WebP; the widget catalog stays PNG because KWGT and
+# Rainmeter skins expect it, so sources are decoded and re-saved on export.
+SOURCE_SUFFIX = ".webp"
 VERSION_FILE = REPO_ROOT / "buildSrc/src/main/java/MyApp.kt"
 DEFAULT_OUTPUT = REPO_ROOT / "build/widget-catalog/iOSIconPack-widget-catalog.zip"
 
@@ -124,14 +128,14 @@ def _component_package(component: str) -> str | None:
 def collect_icons(include_placeholders: bool = False) -> list[IconRecord]:
     categories = _drawable_categories()
     components = _appfilter_components()
-    names = {path.stem for path in PNG_DIR.glob("*.png")}
-    names.update(name for name in components if (PNG_DIR / f"{name}.png").exists())
+    names = {path.stem for path in PNG_DIR.glob(f"*{SOURCE_SUFFIX}")}
+    names.update(name for name in components if (PNG_DIR / f"{name}{SOURCE_SUFFIX}").exists())
 
     records: list[IconRecord] = []
     for drawable in sorted(names):
         if drawable.startswith("ph_") and not include_placeholders:
             continue
-        source = PNG_DIR / f"{drawable}.png"
+        source = PNG_DIR / f"{drawable}{SOURCE_SUFFIX}"
         if not source.exists():
             continue
         _, default_category, era = _prefix_info(drawable)
@@ -154,7 +158,8 @@ def collect_icons(include_placeholders: bool = False) -> list[IconRecord]:
 def _copy_images(icons: list[IconRecord], destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     for icon in icons:
-        shutil.copy2(PNG_DIR / f"{icon.drawable}.png", destination / f"{icon.drawable}.png")
+        with Image.open(PNG_DIR / f"{icon.drawable}{SOURCE_SUFFIX}") as source:
+            source.convert("RGBA").save(destination / f"{icon.drawable}.png", "PNG", optimize=True)
 
 
 def _write_catalog_files(icons: list[IconRecord], destination: Path, version: str) -> None:

@@ -26,7 +26,7 @@ class IconProvenanceTest(unittest.TestCase):
         manifest = json.loads(PROVENANCE_JSON.read_text(encoding="utf-8"))
         pngs = {
             path.stem
-            for path in PNG_DIR.glob("*.png")
+            for path in PNG_DIR.glob("*.webp")
             if path.stem.startswith(("ios", "tp_"))
         }
         self.assertEqual(set(manifest["entries"]), pngs)

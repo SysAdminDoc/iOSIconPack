@@ -29,6 +29,7 @@ REPO_ROOT = Path(__file__).parent.parent
 DRAWABLE_XML = REPO_ROOT / "app/src/main/res/xml/drawable.xml"
 APPFILTER_XML = REPO_ROOT / "app/src/main/res/xml/appfilter.xml"
 PACK_DIR = REPO_ROOT / "app/src/main/res/drawable-xxxhdpi"
+ICON_SUFFIX = ".webp"  # shipped icons are lossless WebP
 OUT_FILE = REPO_ROOT / "docs/index.html"
 RELEASE_CHANNEL_STATUS = REPO_ROOT / "docs/release-channel.json"
 GALLERY_EXCLUDED_CATEGORIES = {"Glyph"}
@@ -109,14 +110,14 @@ def _parse_drawables() -> list[tuple[str, list[str]]]:
         if cat not in GALLERY_EXCLUDED_CATEGORIES
     ]
 
-    # tp_* icons are not in drawable.xml; show every shipped PNG, even when a
+    # tp_* icons are not in drawable.xml; show every shipped icon, even when a
     # default app mapping has moved to an era-aware variant.
     af_text = APPFILTER_XML.read_text(encoding="utf-8")
     tp_from_appfilter = {
         m.group(1)
         for m in re.finditer(r'drawable="(tp_[^"]+)"', af_text)
     }
-    tp_from_disk = {p.stem for p in PACK_DIR.glob("tp_*.png")}
+    tp_from_disk = {p.stem for p in PACK_DIR.glob(f"tp_*{ICON_SUFFIX}")}
     tp_icons: list[str] = sorted(tp_from_appfilter | tp_from_disk)
     if tp_icons:
         categories.append(("Third Party", tp_icons))
@@ -791,7 +792,7 @@ def _card_html(
 ) -> str:
     colour = ERA_COLOURS.get(era, "#9CA3AF")
     short  = ERA_SHORT.get(era, "TP")
-    img_url = f"{RAW_BASE}/{name}.png"
+    img_url = f"{RAW_BASE}/{name}{ICON_SUFFIX}"
     label  = (name
               .replace("ios14_", "").replace("ios15_", "").replace("ios16_", "")
               .replace("ios17_", "").replace("ios18_", "").replace("ios26_lg_", "")
@@ -820,7 +821,7 @@ def _card_html(
 def _base_app_names() -> list[str]:
     """Return sorted base names (e.g. 'mail') that have an ios18_* drawable on disk."""
     names: list[str] = []
-    for p in sorted(PACK_DIR.glob("ios18_*.png")):
+    for p in sorted(PACK_DIR.glob(f"ios18_*{ICON_SUFFIX}")):
         names.append(p.stem.removeprefix("ios18_"))
     return names
 
@@ -843,10 +844,10 @@ def _comparison_html() -> str:
         cells = ""
         for prefix, label in COMPARE_ERAS:
             drawable = f"{prefix}{base}"
-            exists = (PACK_DIR / f"{drawable}.png").exists()
+            exists = (PACK_DIR / f"{drawable}{ICON_SUFFIX}").exists()
             colour = ERA_COLOURS.get(label, "#9CA3AF")
             if exists:
-                img_url = f"{RAW_BASE}/{drawable}.png"
+                img_url = f"{RAW_BASE}/{drawable}{ICON_SUFFIX}"
                 cells += (
                     f'<td><img class="cmp-img" src="{img_url}" '
                     f'alt="{drawable}" loading="lazy" '

@@ -85,7 +85,29 @@ class PreviewRegressionTest(unittest.TestCase):
 
         self.assertTrue(self.icontool._preview_has_diff(diff))
         self.assertEqual(diff["changed"][0]["drawable"], "ios18_test")
-        self.assertEqual(diff["changed"][0]["fields"], ["source_sha256", "render:circle"])
+        self.assertEqual(diff["changed"][0]["fields"], ["render:circle"])
+
+    def test_lossless_reencode_is_not_a_regression(self) -> None:
+        # PNG -> lossless WebP changes the file bytes but no pixel.
+        Image, _, _ = self.icontool._preview_pillow_modules()
+        with tempfile.TemporaryDirectory() as tmp:
+            png_dir = Path(tmp) / "png"
+            webp_dir = Path(tmp) / "webp"
+            png_dir.mkdir()
+            webp_dir.mkdir()
+            image = Image.new("RGBA", (192, 192), (10, 20, 30, 0))
+            image.paste((0, 122, 255, 200), (20, 20, 172, 172))
+            image.save(png_dir / "ios18_test.png")
+            image.save(webp_dir / "ios18_test.webp", "WEBP", lossless=True, exact=True)
+
+            expected = self.icontool._preview_regression_manifest(png_dir)
+            actual = self.icontool._preview_regression_manifest(webp_dir)
+
+        self.assertNotEqual(
+            expected["entries"]["ios18_test"]["source_sha256"],
+            actual["entries"]["ios18_test"]["source_sha256"],
+        )
+        self.assertFalse(self.icontool._preview_has_diff(self.icontool._preview_manifest_diff(expected, actual)))
 
 
 if __name__ == "__main__":

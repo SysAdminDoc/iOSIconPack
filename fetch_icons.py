@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch real iOS app icons from Apple's iTunes Lookup API and store as PNGs.
+"""Fetch real iOS app icons from Apple's iTunes Lookup API and store them as lossless WebP.
 
 Every App Store source is pinned to an app id or bundle id, and a lookup that
 returns a different app is refused. Settings is not on the App Store, so its
@@ -7,9 +7,10 @@ gear is drawn locally by `_render_settings_art`.
 
 Downloads 1024x1024 originals into `icons_raw/`, resizes to 192x192 for the
 xxxhdpi bucket, applies a per-era color grade or Liquid Glass material pass,
-and writes them under
+and writes them as lossless WebP under
 `app/src/main/res/drawable-xxxhdpi/` using the canonical
-`ios{ver}_{name}` / `tp_{name}` naming convention.
+`ios{ver}_{name}` / `tp_{name}` naming convention. Lossless WebP keeps every
+pixel of the old PNG output at about two thirds of the size.
 
 A SHA-256 hash cache (`icons_raw/.hash_cache.json`) skips redundant re-downloads
 when the raw source file has not changed since the last run.
@@ -27,6 +28,9 @@ Usage:
     python3 fetch_icons.py --list                 # list all known icon names
     python3 fetch_icons.py --write-provenance     # refresh icon provenance JSON
     python3 fetch_icons.py --provenance-check     # verify provenance JSON
+    python3 fetch_icons.py --convert-png          # turn PNGs dropped into
+                                                  # drawable-xxxhdpi into
+                                                  # pixel-identical lossless WebP
 
 Dependencies: Pillow. Install via `pip install -r requirements.txt` before
 running — the script will NOT bootstrap pip on its own, per project policy.
@@ -66,6 +70,11 @@ APPFILTER_XML = SCRIPT_DIR / "app" / "src" / "main" / "res" / "xml" / "appfilter
 PROVENANCE_JSON = SCRIPT_DIR / "app" / "src" / "main" / "assets" / "icon_provenance.json"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 PACK_DIR.mkdir(parents=True, exist_ok=True)
+
+# Shipped icons are lossless WebP. PNG is still read so a contributor's
+# dropped-in PNG can be found and converted by `--convert-png`.
+ICON_SUFFIX = ".webp"
+RASTER_SUFFIXES = (".webp", ".png")
 
 # --- App catalogue ------------------------------------------------------
 
@@ -649,6 +658,75 @@ def _render_settings_art(size: int = 1024, style: str = "classic") -> Image.Imag
     return canvas.resize((size, size), Image.Resampling.LANCZOS)
 
 
+def _save_icon(img: Image.Image, dst: Path) -> None:
+    """Write *img* as lossless WebP.
+
+    `exact` keeps the RGB values under fully transparent pixels, so the file
+    decodes to exactly the pixels it was given.
+    """
+    img.save(dst, "WEBP", lossless=True, quality=100, method=6, exact=True)
+
+
+def _pixels_match(a: Image.Image, b: Image.Image) -> bool:
+    """True when *a* and *b* have identical RGB and identical alpha."""
+    a = a.convert("RGBA")
+    b = b.convert("RGBA")
+    if a.size != b.size:
+        return False
+    # RGBA->RGB drops alpha without compositing, so this compares raw color
+    # even under transparent pixels; alpha is checked as its own channel.
+    if ImageChops.difference(a.convert("RGB"), b.convert("RGB")).getbbox() is not None:
+        return False
+    return ImageChops.difference(a.getchannel("A"), b.getchannel("A")).getbbox() is None
+
+
+def _convert_png(png: Path) -> Path | None:
+    """Replace *png* with a lossless WebP of the same name.
+
+    The PNG is deleted only after the WebP decodes to identical RGB and alpha.
+    Returns the WebP path, or None (PNG kept, WebP removed) on a mismatch.
+    """
+    webp = png.with_suffix(ICON_SUFFIX)
+    with Image.open(png) as src:
+        original = src.convert("RGBA")
+    _save_icon(original, webp)
+    with Image.open(webp) as out:
+        same = _pixels_match(original, out)
+    if not same:
+        webp.unlink(missing_ok=True)
+        return None
+    png.unlink()
+    return webp
+
+
+def _convert_pngs(directory: Path = PACK_DIR) -> int:
+    pngs = sorted(directory.glob("*.png"))
+    if not pngs:
+        print(f"convert-png: no PNGs in {directory}")
+        return 0
+    before = after = 0
+    failed: list[str] = []
+    for png in pngs:
+        size = png.stat().st_size
+        webp = _convert_png(png)
+        if webp is None:
+            failed.append(png.name)
+            continue
+        before += size
+        after += webp.stat().st_size
+    converted = len(pngs) - len(failed)
+    saved = (1 - after / before) * 100 if before else 0.0
+    print(
+        f"convert-png: {converted} PNGs -> lossless WebP, pixels identical "
+        f"({before:,} -> {after:,} bytes, {saved:.1f}% smaller)"
+    )
+    if failed:
+        print(f"convert-png: kept {len(failed)} PNGs whose WebP did not match: {', '.join(failed)}",
+              file=sys.stderr)
+        return 1
+    return 0
+
+
 def _resize(src: Path, dst: Path, size: int = 192, era: str = "tp") -> bool:
     try:
         img = Image.open(src).convert("RGBA")
@@ -657,7 +735,7 @@ def _resize(src: Path, dst: Path, size: int = 192, era: str = "tp") -> bool:
         else:
             img = img.resize((size, size), Image.Resampling.LANCZOS)
             img = _apply_era_grade(img, era)
-        img.save(dst, "PNG", optimize=True)
+        _save_icon(img, dst)
         return True
     except (OSError, ValueError) as exc:
         print(f"    resize failed: {exc}", file=sys.stderr)
@@ -699,7 +777,7 @@ def _transform_record(era: str) -> dict[str, object]:
             "brightness": grade[2],
         },
         "liquid_glass_material": era == "ios26_lg",
-        "output_format": "PNG",
+        "output_format": "WEBP lossless",
     }
 
 
@@ -730,12 +808,18 @@ def _provenance_entry(path: Path) -> dict[str, object]:
     }
 
 
+def _pack_icon_paths() -> list[Path]:
+    """Shipped era and third-party icons (WebP, or a not yet converted PNG)."""
+    return sorted(
+        path for path in PACK_DIR.iterdir()
+        if path.is_file()
+        and path.suffix.lower() in RASTER_SUFFIXES
+        and path.stem.startswith(("ios", "tp_"))
+    )
+
+
 def _provenance_manifest() -> dict[str, object]:
-    entries = {
-        path.stem: _provenance_entry(path)
-        for path in sorted(PACK_DIR.glob("*.png"))
-        if path.stem.startswith(("ios", "tp_"))
-    }
+    entries = {path.stem: _provenance_entry(path) for path in _pack_icon_paths()}
     return {
         "schema_version": 1,
         "project": "iOSIconPack",
@@ -774,7 +858,7 @@ def _process(name: str, icon_url: str | None, prefix: str, dry_run: bool,
              cache: dict[str, str] | None = None) -> bool:
     """Write one era variant; *icon_url* None means the raw is already local."""
     raw = RAW_DIR / f"{name}_1024.png"
-    pack = PACK_DIR / f"{prefix}_{name}.png"
+    pack = PACK_DIR / f"{prefix}_{name}{ICON_SUFFIX}"
     if dry_run:
         print(f"    [dry-run] would write {pack.relative_to(SCRIPT_DIR)}")
         return True
@@ -820,8 +904,7 @@ def _appfilter_components(path: Path) -> dict[str, str]:
 
 def _validate(only: set[str] | None = None) -> int:
     """Report icons that live on disk without a corresponding appfilter entry."""
-    disk = {p.stem for p in PACK_DIR.glob("*.png")
-            if p.stem.startswith(("ios", "tp_"))}
+    disk = {p.stem for p in _pack_icon_paths()}
     if only:
         disk = {s for s in disk if any(s.endswith(n) for n in only)}
     mapped = set(_appfilter_components(APPFILTER_XML).keys())
@@ -853,7 +936,10 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--write-provenance", action="store_true",
                         help="Refresh app/src/main/assets/icon_provenance.json and exit")
     parser.add_argument("--provenance-check", action="store_true",
-                        help="Verify icon provenance JSON matches shipped PNGs and exit")
+                        help="Verify icon provenance JSON matches shipped icons and exit")
+    parser.add_argument("--convert-png", action="store_true",
+                        help="Convert PNGs in drawable-xxxhdpi to pixel-identical lossless WebP, "
+                             "refresh provenance and exit")
     return parser.parse_args(argv)
 
 
@@ -873,6 +959,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.provenance_check:
         return _provenance_check()
+
+    if args.convert_png:
+        status = _convert_pngs()
+        _write_provenance_manifest()
+        return status
 
     if args.list:
         print("Apple stock apps:")
@@ -922,7 +1013,7 @@ def main(argv: list[str] | None = None) -> int:
                 name, None, eras, False, args.dry_run, cache
             )
             if include_lg:
-                lg_pack = PACK_DIR / f"ios26_lg_{name}.png"
+                lg_pack = PACK_DIR / f"ios26_lg_{name}{ICON_SUFFIX}"
                 if args.dry_run:
                     print(f"    [dry-run] would write {lg_pack.relative_to(SCRIPT_DIR)}")
                     success += 1
@@ -961,7 +1052,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"    SKIPPED")
                 continue
             raw = RAW_DIR / f"tp_{name}_1024.png"
-            pack = PACK_DIR / f"tp_{name}.png"
+            pack = PACK_DIR / f"tp_{name}{ICON_SUFFIX}"
             if args.dry_run:
                 print(f"    [dry-run] would write {pack.relative_to(SCRIPT_DIR)}")
                 success += 1
