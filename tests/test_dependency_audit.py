@@ -85,7 +85,6 @@ class DependencyAuditHelpersTest(unittest.TestCase):
                 'object Versions {\n'
                 '    const val gradle = "8.12.0"\n'
                 '    const val kotlin = "2.2.21"\n'
-                '    const val ksp = "2.3.4"\n'
                 '    const val blueprint = "2.5.1"\n'
                 '}\n',
                 encoding="utf-8",

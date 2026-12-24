@@ -103,7 +103,7 @@ The dashboard library, Blueprint, asks for Google Play billing, Google's license
 
 ## Build locally
 
-You'll need Android Studio with its bundled JDK. The Python scripts need Python 3.11 or newer, because Pillow 13 no longer supports 3.10.
+You'll need a current Android Studio with its bundled JDK: the build uses Android Gradle Plugin 9.5 and the API 37 SDK platform. The Python scripts need Python 3.11 or newer, because Pillow 13 no longer supports 3.10.
 
 ```bash
 python -m pip install -r requirements.txt

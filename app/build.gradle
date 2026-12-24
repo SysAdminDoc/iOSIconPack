@@ -1,9 +1,6 @@
 import java.util.Locale
 
 apply plugin: 'com.android.application'
-apply plugin: 'org.jetbrains.kotlin.android'
-apply plugin: 'kotlin-parcelize'
-apply plugin: 'com.google.devtools.ksp'
 
 def truthy = { value ->
     if (value == null) return false
@@ -35,10 +32,12 @@ def normalizeSha256 = { value ->
     value?.replace(':', '')?.replace(' ', '')?.trim()?.toUpperCase(Locale.US)
 }
 
-def generatedSvgResDir = layout.buildDirectory.dir('generated/res/svgProcessor/main')
+// AGP 9 refuses providers in the AndroidSourceSet DSL, so the generated SVG res folder goes in as a
+// plain File; preBuild still depends on convertSvgSources below.
+def generatedSvgResDir = layout.buildDirectory.dir('generated/res/svgProcessor/main').get().asFile
 
 def findApksigner = {
-    def buildToolsDir = new File(android.sdkDirectory, 'build-tools')
+    def buildToolsDir = new File(androidComponents.sdkComponents.sdkDirectory.get().asFile, 'build-tools')
     if (!buildToolsDir.exists()) return null
     def exeName = System.getProperty('os.name').toLowerCase(Locale.US).contains('windows')
             ? 'apksigner.bat'
@@ -48,11 +47,20 @@ def findApksigner = {
     return candidates ? candidates.last() : null
 }
 
+// Release APKs are named com.sysadmindoc.iosicons-<versionName>-release.apk. verifyPublishReleaseSigning
+// and scripts/icontool.py look for that name.
+base {
+    archivesName.set("${MyApp.appId}-${MyApp.versionName}")
+}
+
 android {
+    namespace = MyApp.appId
+    compileSdk = Versions.compileSdk
+
     lint {
-        abortOnError true
-        checkReleaseBuilds true
-        disable 'MissingTranslation', 'GoogleAppIndexingWarning'
+        abortOnError = true
+        checkReleaseBuilds = true
+        disable.addAll(['MissingTranslation', 'GoogleAppIndexingWarning'])
     }
 
     signingConfigs {
@@ -73,19 +81,19 @@ android {
                 if (envKeystore.canonicalFile == localKeystore.canonicalFile) {
                     throw new GradleException("Official publish release cannot use the committed dev keystore.")
                 }
-                storeFile envKeystore
-                storePassword System.getenv('IOSICONS_STORE_PASSWORD')
-                keyAlias System.getenv('IOSICONS_KEY_ALIAS')
-                keyPassword System.getenv('IOSICONS_KEY_PASSWORD')
+                storeFile = envKeystore
+                storePassword = System.getenv('IOSICONS_STORE_PASSWORD')
+                keyAlias = System.getenv('IOSICONS_KEY_ALIAS')
+                keyPassword = System.getenv('IOSICONS_KEY_PASSWORD')
             } else {
                 def resolvedKeystore = (envKeystore && envKeystore.exists())
                         ? envKeystore
                         : (localKeystore.exists() ? localKeystore : null)
                 if (resolvedKeystore != null) {
-                    storeFile resolvedKeystore
-                    storePassword System.getenv('IOSICONS_STORE_PASSWORD') ?: "iconpack123"
-                    keyAlias System.getenv('IOSICONS_KEY_ALIAS') ?: "iosicons"
-                    keyPassword System.getenv('IOSICONS_KEY_PASSWORD') ?: "iconpack123"
+                    storeFile = resolvedKeystore
+                    storePassword = System.getenv('IOSICONS_STORE_PASSWORD') ?: "iconpack123"
+                    keyAlias = System.getenv('IOSICONS_KEY_ALIAS') ?: "iosicons"
+                    keyPassword = System.getenv('IOSICONS_KEY_PASSWORD') ?: "iconpack123"
                 } else {
                     logger.warn("iOSIconPack: no release keystore found; assembleRelease will produce an unsigned APK.")
                 }
@@ -93,47 +101,32 @@ android {
         }
     }
 
-    namespace MyApp.appId
     defaultConfig {
-        applicationId MyApp.appId
-        minSdkVersion Versions.minSdk
-        compileSdk Versions.targetSdk
-        targetSdkVersion Versions.targetSdk
-        versionCode MyApp.version
-        versionName MyApp.versionName
-        setProperty("archivesBaseName", applicationId + "-" + versionName)
+        applicationId = MyApp.appId
+        minSdk = Versions.minSdk
+        targetSdk = Versions.targetSdk
+        versionCode = MyApp.version
+        versionName = MyApp.versionName
         vectorDrawables.useSupportLibrary = true
-        proguardFiles 'proguard-android-optimize.txt', 'proguard-rules.pro'
-        consumerProguardFiles 'proguard-android-optimize.txt', 'proguard-rules.pro'
-
-        ksp {
-            arg("room.schemaLocation", "$projectDir/schemas")
-            arg("room.incremental", "true")
-            arg("room.expandProjection", "true")
-        }
     }
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release.storeFile ? signingConfigs.release : null
-            debuggable false
-            zipAlignEnabled true
-            minifyEnabled true
+            signingConfig = signingConfigs.release.storeFile ? signingConfigs.release : null
+            debuggable = false
+            minifyEnabled = true
             // Icon-pack drawables are resolved dynamically from appfilter/drawable XML.
             // Keep rules live in res/raw/com_sysadmindoc_iosicons_keep.xml.
-            shrinkResources true
+            shrinkResources = true
             proguardFiles 'proguard-android-optimize.txt', 'proguard-rules.pro'
-            consumerProguardFiles 'proguard-android-optimize.txt', 'proguard-rules.pro'
         }
     }
 
     sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
-        test.java.srcDirs += 'src/test/kotlin'
         main.res.srcDir generatedSvgResDir
     }
 
-    packagingOptions {
+    packaging {
         resources {
             pickFirsts += [
                     'META-INF/core_debug.kotlin_module',
@@ -145,12 +138,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = '17'
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     buildFeatures {
@@ -198,15 +187,14 @@ tasks.register('verifyPublishReleaseSigning') {
 
         def apksigner = findApksigner()
         if (apksigner == null) {
-            throw new GradleException("Android SDK apksigner was not found under ${android.sdkDirectory}/build-tools.")
+            throw new GradleException("Android SDK apksigner was not found under ${androidComponents.sdkComponents.sdkDirectory.get().asFile}/build-tools.")
         }
 
-        def stdout = new ByteArrayOutputStream()
-        exec {
+        // Gradle 9 removed Project.exec; providers.exec fails the task on a non-zero exit.
+        def signerOutput = providers.exec {
             commandLine apksigner.absolutePath, 'verify', '--print-certs', apk.absolutePath
-            standardOutput = stdout
-        }
-        def matcher = stdout.toString('UTF-8') =~ /(?:Signer #1|V\d+ Signer):?\s+certificate SHA-256 digest:\s*([A-Fa-f0-9:]+)/
+        }.standardOutput.asText.get()
+        def matcher = signerOutput =~ /(?:Signer #1|V\d+ Signer):?\s+certificate SHA-256 digest:\s*([A-Fa-f0-9:]+)/
         if (!matcher.find()) {
             throw new GradleException("Could not read APK signer SHA-256 digest from apksigner output.")
         }

@@ -20,15 +20,15 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - Kotlin Gradle plugin 2.2.21 is affected by GHSA-r937-wjx7-w2jp (unsafe deserialization in the Kotlin build cache), fixed in 2.4.20-Beta1.
   - Blueprint 2.6.0 (2026-10-11) needs kotlin-stdlib 2.4.20 and brings Kuper 2.7.0 and Frames 3.8.0. Frames 3.8.0 replaces the JitPack `HarmonicColorExtractor` with `dev.jahir:harmonic-colors`.
   Evidence: `icontool.py dependency-audit` output; the OSV entry for GHSA-r937; the Blueprint 2.6.0, Kuper 2.7.0 and Frames 3.8.0 POMs; Blueprint 2.6.0 release notes; Blueprint #340 ("App crashes when selecting the icon category twice").
-  Touches: `buildSrc/src/main/java/Versions.kt`, `buildSrc/src/main/java/Libs.kt`, `app/build.gradle`, and `FDROID_JITPACK_EXCEPTIONS` in `scripts/icontool.py` (the `HarmonicColorExtractor` entry goes away). Run it through `scripts/icontool.py toolchain-upgrade-rehearsal --execute`. If the Blueprint AAR metadata demands compileSdk 37, do the AGP 9 item first.
+  Touches: `buildSrc/src/main/java/Versions.kt`, `buildSrc/src/main/java/Libs.kt`, `app/build.gradle`, and `FDROID_JITPACK_EXCEPTIONS` in `scripts/icontool.py` (the `HarmonicColorExtractor` entry goes away). Run it through `scripts/icontool.py toolchain-upgrade-rehearsal --execute`. compileSdk is already 37, which the Blueprint 2.6.0 AAR metadata demands.
   Acceptance:
   - The rehearsal passes `check` and `test lintRelease assembleRelease`.
   - `dependency-audit` shows no Kotlin advisory.
   - An emulator smoke test where an icon category is selected twice does not crash.
   - The APK stays within the 13 MiB budget.
   Complexity: M
-  State: WIP, unbuilt. `.claude/pending/0004-wip-item-2.patch` (Kotlin 2.5.0, Blueprint 2.6.0, HarmonicColorExtractor group and Jetifier removed, rehearsal CRLF fix) sits on the AGP 9 patch below. Kotlin can't go under 2.3 because Blueprint 2.6.0 is built with 2.4.20.
-  Next: apply 0003 then 0004, run the governor build, `release` size, `provenance-check --strict-fdroid`, `dependency-audit`, rewrite the commit message, and the select-a-category-twice emulator smoke.
+  State: WIP, unbuilt. `.claude/pending/0004-wip-item-2.patch` (Kotlin 2.5.0, Blueprint 2.6.0, HarmonicColorExtractor group and Jetifier removed, rehearsal CRLF fix) applies on top of the AGP 9.5.3 and Gradle 9.9.4 move, which is on master. Kotlin can't go under 2.3 because Blueprint 2.6.0 is built with 2.4.20.
+  Next: apply 0004, run the governor build, `release` size, `provenance-check --strict-fdroid`, `dependency-audit`, rewrite the commit message, and the select-a-category-twice emulator smoke.
 
 ### P2
 
@@ -67,18 +67,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - `preview-regression` and `preflight` pass.
   Complexity: L
   State: prototype only. `.claude/pending/appearance-sets-gen_appearances.py` renders Dark (43.56% from iOS 18) and Tinted (53.76%). The Dark key needs one more tweak. Each set adds about 2.1 MB of WebP, so measure the APK after each one.
-
-- [ ] P2 — Migrate to AGP 9 and Gradle 9
-  Why: Gradle 8.14 gets only critical bug and security fixes until Gradle 10 ships. AGP 9.5 (the latest is 9.5.3) is the line that supports API 37. AGP 9 removes the `kotlin-android` plugin requirement and the legacy variant API.
-  Evidence: gradle.org/releases; AGP 9.0.0 release notes; the AGP release page ("The maximum API level that Android Gradle plugin 9.5 supports is API level 37"); the Gradle 9 upgrade guide (JVM 17).
-  Touches: `buildSrc/src/main/java/Versions.kt`, `buildSrc/src/main/java/Plugins.kt`, `build.gradle`, `app/build.gradle` (drop `org.jetbrains.kotlin.android` and `kotlinOptions`; check `findApksigner`/`exec` for removed APIs); `gradle/wrapper/*` (9.9.4 or later, with the matching `distributionSha256Sum`: AGP 9.5 needs at least Gradle 9.6.0, and 9.9.4 is the first 9.x release with the GHSA-586q-8676-p43g fix). Run it through `toolchain-upgrade-rehearsal --execute`.
-  Acceptance:
-  - The rehearsal passes `check` plus `test lintRelease assembleRelease`.
-  - `verifyPublishReleaseSigning` still runs.
-  - The APK's dex and resources are functionally identical, as shown by a `preview-regression` pass.
-  Complexity: L
-  State: built green, not pushed. `.claude/pending/0003-chore-move-to-AGP-9.5.3-and-Gradle-9.9.4.patch`: AGP 9.5.3, Gradle 9.9.4 (wrapper jar checksum matches gradle.org, fixes GHSA-586q-8676-p43g), compileSdk 37, targetSdk 36, no KSP or separate Kotlin Android plugin. 13 tests, `lintRelease` and `verifyNoStoreLibraries` passed, release APK 9,832,277 bytes.
-  Next: `git am` it, rerun the governor build once on master, then smoke the release APK (AGP 9 turns on R8's strict keep rules): dashboard, a category twice, apply, request, wallpapers, rotate, `adb logcat -b crash` clean.
 
 ### P3
 

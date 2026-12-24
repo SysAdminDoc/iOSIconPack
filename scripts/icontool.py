@@ -3794,7 +3794,6 @@ def _dependency_specs() -> tuple[list[dict[str, str]], list[str]]:
 
     agp = version_constant("gradle")
     kotlin = version_constant("kotlin")
-    ksp = version_constant("ksp")
     blueprint = version_constant("blueprint")
     pillow_requirement, pillow_minimum = _requirement_spec("Pillow")
     pillow_installed = _installed_python_distribution("Pillow")
@@ -3819,16 +3818,6 @@ def _dependency_specs() -> tuple[list[dict[str, str]], list[str]]:
             "package": "org.jetbrains.kotlin:kotlin-gradle-plugin",
             "current": kotlin,
             "advisory_version": kotlin,
-            "scope": "buildscript",
-            "repositories": "mavenCentral,google",
-        },
-        {
-            "id": "ksp",
-            "name": "KSP Gradle Plugin",
-            "ecosystem": "Maven",
-            "package": "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin",
-            "current": ksp,
-            "advisory_version": ksp,
             "scope": "buildscript",
             "repositories": "mavenCentral,google",
         },
@@ -4044,7 +4033,6 @@ def _toolchain_apply_updates(workspace: Path, updates: list[dict[str, object]]) 
     version_constants = {
         "agp": "gradle",
         "kotlin": "kotlin",
-        "ksp": "ksp",
         "blueprint": "blueprint",
     }
     for record in updates:
@@ -7066,7 +7054,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--only",
         action="append",
         default=None,
-        help="Limit planned updates to these ids (repeatable or comma-separated: agp, kotlin, ksp, blueprint, pillow, gradle-wrapper).",
+        help="Limit planned updates to these ids (repeatable or comma-separated: agp, kotlin, blueprint, pillow, gradle-wrapper).",
     )
     rehearsal_p.add_argument(
         "--json",

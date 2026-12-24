@@ -6,8 +6,8 @@ buildscript {
 
     dependencies {
         classpath Plugins.android
+        // AGP 9 compiles Kotlin itself; this pin picks the Kotlin compiler version it uses.
         classpath Plugins.kotlin
-        classpath Plugins.ksp
     }
 }
 
@@ -30,6 +30,6 @@ allprojects {
     }
 }
 
-task clean(type: Delete) {
-    delete rootProject.buildDir
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
 }
