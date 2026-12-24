@@ -21,29 +21,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - In Lawnchair 16 Beta 1, Settings › Themed icons lists iOS Icon Pack as a source, and mapped apps show pack glyphs.
   Complexity: M
 
-- [ ] P1 — Report unique mapping counts and fail on duplicate appfilter components
-  Why: the 671 appfilter rows contain only 617 unique components (464 packages). Fifty-two components repeat with the same drawable, yet every listing says 671.
-  Evidence: `app/src/main/assets/appfilter.xml` (`sort | uniq -d` gives 52); the README coverage table; fastlane; F-Droid yml.
-  Touches: both `appfilter.xml` copies, `scripts/validate_appfilter.py`, `scripts/icontool.py stats`/`rebuild`, `scripts/gen_gallery.py`, README, fastlane, F-Droid yml.
-  Acceptance:
-  - The duplicates are removed.
-  - `validate_appfilter.py` fails on a fixture with a repeated component.
-  - Every published count equals the unique component count that `icontool.py stats` prints.
-  Complexity: S
-
-- [ ] P1 — Rewrite the icon-request form so non-technical users file usable requests
-  Why: all 4 requests filed so far (#1–#4) gave package values Android can't have ("Anaf", "appfilter.xml", "Settings" twice). The form asks for `adb shell pm dump` and never mentions the in-app request, which collects ComponentInfo automatically.
-  Evidence: issue bodies #1–#4; `.github/ISSUE_TEMPLATE/icon-request.yml`; Notion Glass's in-app Request tab, which opens a prefilled issue.
-  Touches: `.github/ISSUE_TEMPLATE/icon-request.yml`, `scripts/icontool.py` (`request-audit` field parsing), `tests/test_icon_request_intake.py`.
-  Acceptance:
-  - The form leads with "use the Request tab in the app".
-  - It requires either a Play Store URL or a "system app" choice plus phone brand and model.
-  - `adb` moves to an optional field.
-  - The form no longer names a label that is missing from the repo (RESEARCH.md, Open Question 3).
-  - `request-audit` parses a fixture of the new form and places a system-app request with brand and model in its own bucket.
-  - The existing intake tests pass.
-  Complexity: S
-
 - [ ] P1 — Move the Gradle wrapper to 8.14.9 with a pinned checksum, and restrict JitPack to its groups
   Why: Gradle 8.13 is end of life, and these advisories cover it:
   - GHSA-586q-8676-p43g (Kotlin DSL accessors code injection; `buildSrc` uses `kotlin-dsl`), fixed in 8.14.9.
@@ -59,26 +36,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - `./gradlew --version` reports 8.14.9.
   - A wrong checksum fails the wrapper download.
   - `icontool.py maven-provenance-check` and `preflight` pass.
-  Complexity: S
-
-- [ ] P1 — Raise the Pillow floor to 13.0.0
-  Why: OSV lists 63 advisories affecting Pillow 12.3.0, the version `dependency-audit` found installed. 13.0.0 leaves only GHSA-rr9w-vmjp-9cg9 (ImageMath, not used anywhere in the repo). `fetch_icons.py` decodes downloaded images.
-  Evidence: the OSV query for pillow 12.3.0 and for 13.0.0; GHSA-332p-7hrc-92wf (fixed in 13.0.0); `requirements.txt` (`Pillow>=10.0.0`); Pillow 13.0.0 release notes (Python 3.10 dropped).
-  Touches: `requirements.txt`; the Python version note in `README.md` and `CONTRIBUTING.md`; `scripts/icontool.py dependency-audit` (record GHSA-rr9w as unreachable, with its reason).
-  Acceptance:
-  - With Pillow 13 installed, `python -m pytest tests` passes.
-  - `fetch_icons.py --provenance-check` and `preview-regression` pass.
-  - `dependency-audit` reports no Pillow advisory except the annotated GHSA-rr9w.
-  Complexity: S
-
-- [ ] P1 — Report how different the eras are, and describe them accurately
-  Why: in five of the six eras, each app's variants come from one App Store image with a global color grade. Mean per-pixel delta is 2.33% for ios14↔ios18 and 1.00% for ios16↔ios17, against 18.78% for ios18↔ios26_lg. The README sells "Six iOS eras".
-  Evidence: `icon_provenance.json` `transform.color_grade` (31 of 57 sources share one raw across all eras); the Pillow delta run in RESEARCH.md.
-  Touches: `scripts/icontool.py preview-regression` (per-era-pair delta report and optional `--min-era-delta`), `README.md`, `scripts/gen_gallery.py` Compare Eras copy, fastlane, F-Droid yml.
-  Acceptance:
-  - `preview-regression` prints the mean delta for each era pair.
-  - The README and gallery describe iOS 14–18 as color variations of current App Store art.
-  - A test covers the delta report.
   Complexity: S
 
 - [ ] P1 — Add an instrumented test that taps every home card
@@ -102,15 +59,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   Complexity: M
 
 ### P2
-
-- [ ] P2 — Drop or fill the empty `games` preview filter, and validate filter arrays
-  Why: `icon_filters` lists `games`, but its string-array has no items. Blueprint uses these arrays for the Previews section, so users likely see an empty category (**Needs live validation**).
-  Evidence: `app/src/main/res/values/icon_pack.xml`; Blueprint sample `icon_pack.xml` ("Make sure the filters names are the same as the other arrays").
-  Touches: `app/src/main/res/values/icon_pack.xml`, `scripts/validate_drawables.py`.
-  Acceptance:
-  - Every `icon_filters` entry has a non-empty array.
-  - The validator fails on a fixture with an empty filter.
-  Complexity: S
 
 - [ ] P2 — Convert the shipped icon PNGs to lossless WebP to free APK budget
   Why: the APK is 12.03 MiB against the 13.0 MiB `preflight` budget, and each era costs about 0.9 MiB. Lossless WebP cut the iOS 18 set from 906 KiB to 568 KiB (37.3%) with identical pixels. That frees room for the new eras below.
@@ -148,16 +96,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - The validator accepts the new tags.
   Complexity: M
 
-- [ ] P2 — Import emailed in-app request ZIPs into the request queue
-  Why: in-app requests are emailed (`blueprint_setup.xml` `email`, with an empty Pacific Manager key), but `request-audit` reads only GitHub issues and `package-inventory-import` reads only ADB or JSON dumps. Arcticons and Delta both parse emailed requests.
-  Evidence: `app/src/main/res/values/blueprint_setup.xml`; Arcticons `Icon-Request-Dashboard` README (`email_parser.py`); Delta `update_requests.yml` (`process_emails.py`).
-  Touches: `scripts/icontool.py` (new `request-zip-import --input <zip|dir>`); new `tests/test_request_zip_import.py`. First capture a real request ZIP from the emulator's Request flow and use it as the fixture.
-  Acceptance:
-  - Given the captured ZIP, the command emits request records with ComponentInfo and candidate appfilter rows.
-  - Already-covered components land in the `already-covered` bucket.
-  - Nothing is uploaded.
-  Complexity: M
-
 - [ ] P2 — Add an iOS 27 era
   Why: iOS 27 shipped on 2026-09-14 with icons Apple calls "sharper and more defined". The newest era in the pack is iOS 26, and a paid competitor already markets "Liquid Glass 27".
   Evidence: Apple Newsroom (2026-09-14); WWDC26 session 102 ("a darkened edge along with brighter specular highlights", glass that "more effectively diffuses complex content behind it", refraction "selectively used"); WWDC26 session 8012 (Icon Composer specular, refraction and translucency controls); AppixoStudio "Liquid Glass 27" (AppGoblin).
@@ -192,16 +130,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   Complexity: L
 
 ### P3
-
-- [ ] P3 — Harden `fetch_icons.py` downloads
-  Why: `_download` streams unbounded bytes from any host the lookup JSON names. It catches only `URLError`, so a read timeout leaves a `.tmp` file behind.
-  Evidence: `fetch_icons.py:248-271`.
-  Touches: `fetch_icons.py` `_download`/`_fetch_json`; `tests/test_fetch_icons_sources.py`.
-  Acceptance:
-  - Downloads are refused for hosts outside Apple's artwork CDN, above a byte cap, or without a PNG or JPEG signature.
-  - `OSError` and `TimeoutError` clean up the temp file.
-  - Tests cover each refusal.
-  Complexity: S
 
 - [ ] P3 — Ship a live Clock icon through `dynamic-clock`
   Why: the iOS Clock icon shows the live time. Lawnchair and Kvaesitso parse `dynamic-clock`, and Delta ships a dynamic-clock flavor.

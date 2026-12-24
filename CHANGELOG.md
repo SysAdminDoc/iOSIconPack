@@ -7,10 +7,14 @@ All notable changes to iOSIconPack will be documented in this file.
 ### Added
 - A Preview Icon Shapes card on the home screen. It shows any era cropped to a squircle, circle, rounded square, square or teardrop, so you can see how the pack will look before picking a launcher shape.
 - A Compare With Your Apps card. It puts the icons you have now next to the pack's, in any era and shape, and tells you how many of your apps are covered. Nothing leaves your phone.
+- Icon requests the app sends by email can be imported into the request list with `icontool.py request-zip-import`.
 
 ### Changed
 - Lawnchair is the first launcher card on the home screen now, and Nova moved down the list. The Samsung note also reminds you to apply the pack in Theme Park again after each update so new icons show up.
 - The shape preview and compare screens follow the light or dark theme you picked in the dashboard instead of always being black. TalkBack reads their filter chips as buttons and says which one is selected, and the compare screen explains what to do when none of your apps are in the pack yet.
+- The icon request form is easier to fill in without adb. It points you to the in-app Request tab first and asks for the Play Store link, or your phone's brand and model for built-in apps.
+- The README, gallery and store listing now say plainly how the eras differ: iOS 14 to 17 are color variations of the current App Store art, and Liquid Glass adds a frosted finish.
+- The icon tooling needs Pillow 13 and Python 3.11 or newer.
 
 ### Fixed
 - Tapping a launcher card on the home screen (Nova, Lawnchair, Samsung One UI and the rest) opened a browser picker instead of applying the pack. The cards go straight to the launcher now.
@@ -20,6 +24,9 @@ All notable changes to iOSIconPack will be documented in this file.
 - Gmail, Google Maps, Google Search, Google Photos, Google Calendar, Google Translate and Spotify were showing Apple's own Mail, Maps, Safari, Photos, Calendar, Translate and Music icons. All seven use their real icons again in every era.
 - `fetch_icons.py` looks up each app by its exact App Store bundle ID and refuses a result for any other app. A cached source image is downloaded again when the app it came from changes.
 - `icontool.py request-audit` and `coverage-gap` see icon requests that arrive without the `icon-request` label, and they list package names Android can't have (like `Settings`) as malformed.
+- 54 duplicate app mappings are gone. The pack maps 687 unique app components, and the README and store listing count those instead of raw rows.
+- Previews no longer shows an empty Games category.
+- `fetch_icons.py` only downloads PNG or JPEG art from Apple's image servers, refuses oversized files and redirects elsewhere, and cleans up partial downloads.
 
 ## [v1.2.6], 2026-09-07
 
