@@ -2,12 +2,15 @@
 
 All notable changes to iOSIconPack will be documented in this file.
 
-## Unreleased
+## [v1.2.7], 2026-12-24
 
 ### Added
 - A Preview Icon Shapes card on the home screen. It shows any era cropped to a squircle, circle, rounded square, square or teardrop, so you can see how the pack will look before picking a launcher shape.
 - A Compare With Your Apps card. It puts the icons you have now next to the pack's, in any era and shape, and tells you how many of your apps are covered. Nothing leaves your phone.
 - Icon requests the app sends by email can be imported into the request list with `icontool.py request-zip-import`.
+- Lawnchair can use the pack for its themed icons. Pick iOS Icon Pack under Settings, Themed icons, and Lawnchair draws its monochrome icons from the pack's own layers.
+- The Calendar icon shows today's date in Lawnchair, Nova and Kvaesitso.
+- The Clock icon ticks in Lawnchair and Kvaesitso.
 
 ### Changed
 - Lawnchair is the first launcher card on the home screen now, and Nova moved down the list. The Samsung note also reminds you to apply the pack in Theme Park again after each update so new icons show up.
@@ -15,6 +18,8 @@ All notable changes to iOSIconPack will be documented in this file.
 - The icon request form is easier to fill in without adb. It points you to the in-app Request tab first and asks for the Play Store link, or your phone's brand and model for built-in apps.
 - The README, gallery and store listing now say plainly how the eras differ: iOS 14 to 17 are color variations of the current App Store art, and Liquid Glass adds a frosted finish.
 - The icon tooling needs Pillow 13 and Python 3.11 or newer.
+- The icon art ships as lossless WebP. The pixels are the same, and the APK is smaller.
+- The Gradle wrapper is pinned to 8.14.9 by checksum, and JitPack is only asked for the libraries that actually come from it.
 
 ### Removed
 - Google Play billing, Google Play services, Google's license check and PiracyChecker are no longer in the app. The dashboard library asks for them, but this pack never used them, and leaving them out makes the APK about 0.5 MB smaller.

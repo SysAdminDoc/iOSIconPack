@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 1.2.6" src="https://img.shields.io/badge/version-v1.2.6-007AFF?style=for-the-badge">
+  <img alt="Version 1.2.7" src="https://img.shields.io/badge/version-v1.2.7-007AFF?style=for-the-badge">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-34C759?style=for-the-badge">
   <img alt="Android" src="https://img.shields.io/badge/platform-Android-007AFF?style=for-the-badge">
   <img alt="Android 8 or newer" src="https://img.shields.io/badge/Android-8%2B-34C759?style=for-the-badge">
@@ -74,7 +74,7 @@ Niagara, Smart Launcher, Action Launcher, Apex, ADW, OnePlus Launcher and Projec
 
 ### Manual install
 
-Download `iOSIconPack-v1.2.6-release.apk` from [GitHub Releases](https://github.com/SysAdminDoc/iOSIconPack/releases/latest). Android 8.0 or newer is required.
+Download `iOSIconPack-v1.2.7-release.apk` from [GitHub Releases](https://github.com/SysAdminDoc/iOSIconPack/releases/latest). Android 8.0 or newer is required.
 
 Official APKs are signed with this certificate. The Obtainium link checks it for you, and `apksigner verify --print-certs` shows it for a downloaded file.
 

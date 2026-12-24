@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+    <version title="1.2.7" date="2026-12-24">
+        <text>Launcher cards on the home screen apply the pack again instead of opening a browser</text>
+        <text>New Preview Icon Shapes and Compare With Your Apps cards</text>
+        <text>Settings is a real gray gear, and Gmail, Maps, Photos, Calendar, Translate, Search and Spotify show their own icons</text>
+        <text>Built-in apps on Xiaomi, Huawei, Honor, OPPO, OnePlus and vivo phones are themed</text>
+        <text>Lawnchair's apply card works with current Lawnchair, and Lawnchair can use the pack for themed icons</text>
+        <text>Calendar shows today's date and Clock ticks in launchers that support it</text>
+        <text>Google Play billing and license-check code is gone from the app, and the APK is smaller</text>
+    </version>
+
     <version title="1.2.6" date="2026-09-07">
         <text>Preserved the original logo and wallpaper concepts with the approved selections clearly recorded</text>
     </version>
