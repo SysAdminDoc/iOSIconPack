@@ -52,13 +52,14 @@ class IconShapesTest {
     fun catalogKeepsOneEraInOrderWithoutGlyphsOrRepeats() {
         val catalog = listOf(
             "ios18_safari", "ios18_settings", "ios17_safari", "ios26_lg_safari",
-            "glyph_ios18_safari", "ios18_settings", "tp_spotify", "ios18_google_maps",
+            "glyph_ios18_safari", "ios18_settings", "tp_spotify", "ios18_google_maps", "ios27_safari",
         )
         assertEquals(
             listOf("ios18_safari", "ios18_settings", "ios18_google_maps"),
             PreviewCatalog.iconsFor(PreviewEra.IOS18, catalog),
         )
         assertEquals(listOf("ios26_lg_safari"), PreviewCatalog.iconsFor(PreviewEra.IOS26, catalog))
+        assertEquals(listOf("ios27_safari"), PreviewCatalog.iconsFor(PreviewEra.IOS27, catalog))
     }
 
     @Test

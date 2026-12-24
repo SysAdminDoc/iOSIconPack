@@ -8,18 +8,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
 
 ### P2
 
-- [ ] P2 — Add an iOS 27 era
-  Why: iOS 27 shipped on 2026-09-14 with icons Apple calls "sharper and more defined". The newest era in the pack is iOS 26, and a paid competitor already markets "Liquid Glass 27".
-  Evidence: Apple Newsroom (2026-09-14); WWDC26 session 102 ("a darkened edge along with brighter specular highlights", glass that "more effectively diffuses complex content behind it", refraction "selectively used"); WWDC26 session 8012 (Icon Composer specular, refraction and translucency controls); AppixoStudio "Liquid Glass 27" (AppGoblin).
-  Touches: `fetch_icons.py` (an `--era ios27` pass derived from `ios26_lg`, with a darkened edge, a brighter specular rim and stronger diffusion of the artwork behind the glass); both `drawable.xml` copies; `app/src/main/res/values/icon_pack.xml`; `scripts/set_era.py`, `scripts/gen_gallery.py`, `scripts/gen_monochrome.py` and `scripts/gen_glyph_variants.py`; provenance; the preview baseline. Depends on the WebP item, or on the era decision (Open Question 1).
-  Acceptance:
-  - 57 `ios27_*` icons appear in an "iOS 27" dashboard category and a gallery tab.
-  - The mean delta against `ios26_lg` is reported by the era-delta check.
-  - `preflight` passes within budget.
-  Complexity: M
-  State: committed, never compiled. `.claude/pending/0002-feat-add-an-iOS-27-era.patch` (plus `0001`, the LF fix for generated mono XML) adds 57 `ios27_*` icons, an iOS 27 category and filter, a gallery tab and a preview chip. Mean delta 7.99% from Liquid Glass, 20.11% to 21.99% from iOS 14 to 18. `check` and 13 pytest tests passed.
-  Next: `git am` both onto master (written on 379c827, before the billing commit), run `:app:testDebugUnitTest --tests com.sysadmindoc.iosicons.IconShapesTest assembleRelease` through the governor, check the APK stays under 13 MiB (estimate about 11.1 MiB), then look at the iOS 27 category on a device.
-
 - [ ] P2 — Add iOS 18 Dark and iOS 18 Tinted appearance sets
   Why: Apple documents dark and tinted as the iOS 18 home-screen appearances, and they would make the eras visibly distinct (the current grades differ by 1–3%). Arcticons users ask for separate day and night variants (#3770).
   Evidence:

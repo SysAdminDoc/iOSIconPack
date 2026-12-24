@@ -3,7 +3,7 @@
 
 Remaps every drawable reference in appfilter.xml from the current era to a
 target era.  Useful for building per-era APKs and for testing how a new icon
-looks across all six design generations.
+looks across every design generation.
 
 Both res/xml/appfilter.xml and assets/appfilter.xml are updated atomically.
 
@@ -52,6 +52,7 @@ ERA_PREFIXES: dict[str, str] = {
     "ios17": "ios17_",
     "ios18": "ios18_",
     "ios26": "ios26_lg_",
+    "ios27": "ios27_",
 }
 
 ERA_DISPLAY: dict[str, str] = {
@@ -61,6 +62,7 @@ ERA_DISPLAY: dict[str, str] = {
     "ios17": "iOS 17",
     "ios18": "iOS 18 (default)",
     "ios26": "iOS 26 Liquid Glass",
+    "ios27": "iOS 27",
 }
 
 DEFAULT_ERA = "ios18"

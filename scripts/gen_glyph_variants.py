@@ -15,6 +15,7 @@ ANDROID_URI = "http://schemas.android.com/apk/res/android"
 ANDROID_NS = f"{{{ANDROID_URI}}}"
 
 SOURCE_PREFIXES = (
+    "ios27_",
     "ios26_lg_",
     "ios18_",
     "ios17_",

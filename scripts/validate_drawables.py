@@ -67,6 +67,7 @@ _GLYPH_SOURCE_PREFIXES = (
     "ios17_",
     "ios18_",
     "ios26_lg_",
+    "ios27_",
     "tp_",
 )
 _THEMED_BACKGROUND_BY_PREFIX = {
@@ -76,6 +77,7 @@ _THEMED_BACKGROUND_BY_PREFIX = {
     "ios17_": "@color/ios17_themed_icon_background",
     "ios18_": "@color/ios18_themed_icon_background",
     "ios26_lg_": "@color/ios26_liquid_glass_themed_icon_background",
+    "ios27_": "@color/ios27_themed_icon_background",
     "tp_": "@color/third_party_themed_icon_background",
 }
 
@@ -146,12 +148,14 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+# Eras and icon sets by drawable prefix (`<era>_<app>`).
+_PNG_SET_ERAS = ("ios27", "ios26_lg", "tp", "ios18", "ios17", "ios16", "ios15", "ios14")
+# Sets drawn with the Liquid Glass material (fetch_icons.GLASS_ERAS).
+_GLASS_ERAS = ("ios26_lg", "ios27")
+
+
 def _png_era(name: str) -> str:
-    if name.startswith("ios26_lg_"):
-        return "ios26_lg"
-    if name.startswith("tp_"):
-        return "tp"
-    for era in ("ios18", "ios17", "ios16", "ios15", "ios14"):
+    for era in _PNG_SET_ERAS:
         if name.startswith(f"{era}_"):
             return era
     return ""
@@ -203,7 +207,7 @@ def check_png_provenance() -> tuple[list[str], int]:
         grade = transform.get("color_grade")
         if not isinstance(grade, dict):
             errors.append(f"  PROVENANCE TRANSFORM  {name}: missing color_grade")
-        if bool(transform.get("liquid_glass_material")) != (expected_era == "ios26_lg"):
+        if bool(transform.get("liquid_glass_material")) != (expected_era in _GLASS_ERAS):
             errors.append(f"  PROVENANCE TRANSFORM  {name}: liquid_glass_material does not match era")
 
     stale = sorted(set(entries) - set(pngs))
@@ -769,7 +773,7 @@ def check_launcher_resources() -> list[str]:
 
 def check_liquid_glass_masks() -> list[str]:
     errors: list[str] = []
-    for path in _icon_paths(pattern="ios26_lg_*"):
+    for path in (p for era in _GLASS_ERAS for p in _icon_paths(pattern=f"{era}_*")):
         try:
             from PIL import Image  # type: ignore
 

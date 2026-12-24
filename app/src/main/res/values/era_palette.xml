@@ -19,6 +19,7 @@
     <color name="ios17_themed_icon_background">@color/era_tint_ios17</color>
     <color name="ios18_themed_icon_background">@color/era_tint_ios18</color>
     <color name="ios26_liquid_glass_themed_icon_background">@color/era_tint_ios26_liquid_glass</color>
+    <color name="ios27_themed_icon_background">@color/era_tint_ios26_liquid_glass</color>
     <color name="third_party_themed_icon_background">@color/era_tint_third_party</color>
 
     <color name="m3_accent">@color/era_tint_ios18</color>

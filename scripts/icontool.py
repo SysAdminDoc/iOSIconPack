@@ -142,7 +142,7 @@ TINT_WALLPAPER_SIMULATIONS: tuple[tuple[str, str, str, str, str], ...] = (
     ("light-neutral", "light", "neutral", "#42474E", "#E1E2E8"),
     ("dark-neutral", "dark", "neutral", "#C4C6CF", "#2F3037"),
 )
-ICON_QUALITY_ERAS: tuple[str, ...] = ("ios14", "ios15", "ios16", "ios17", "ios18", "ios26_lg")
+ICON_QUALITY_ERAS: tuple[str, ...] = ("ios14", "ios15", "ios16", "ios17", "ios18", "ios26_lg", "ios27")
 ICON_QUALITY_SOURCE_MIN_PX = 512
 ICON_QUALITY_WEAK_CONTRAST_RATIO = 1.35
 ICON_QUALITY_LOW_ALPHA_COVERAGE = 0.28
@@ -379,6 +379,7 @@ COVERAGE_GAP_PUBLIC_SOURCES: tuple[dict[str, str], ...] = (
 
 # Order matters: ios26_lg_ must be checked before ios26_ (longer prefix first).
 ERA_PREFIXES: tuple[str, ...] = (
+    "ios27_",
     "ios26_lg_",
     "ios18_",
     "ios17_",
@@ -395,6 +396,7 @@ ERA_CATEGORY: dict[str, str] = {
     "ios15_": "iOS 15",
     "ios14_": "iOS 14",
     "ios26_lg_": "iOS 26 Liquid Glass",
+    "ios27_": "iOS 27",
     "tp_": "Third Party",
 }
 
@@ -406,6 +408,7 @@ CATEGORY_ORDER: list[str] = [
     "iOS 15",
     "iOS 14",
     "iOS 26 Liquid Glass",
+    "iOS 27",
     "Third Party",
     "Glyph",
 ]
@@ -443,6 +446,7 @@ ERA_ARRAY_NAMES: dict[str, str] = {
     "iOS 15": "ios15",
     "iOS 14": "ios14",
     "iOS 26 Liquid Glass": "ios26_liquid_glass",
+    "iOS 27": "ios27",
     "Glyph": "glyph",
 }
 
@@ -1180,7 +1184,7 @@ def _sync_icon_pack_xml(drawable_content: str) -> None:
 
     filter_names = [
         "all", "ios18", "ios17", "ios16", "ios15", "ios14",
-        "ios26_liquid_glass", "glyph", "system", "google", "social",
+        "ios26_liquid_glass", "ios27", "glyph", "system", "google", "social",
         "media", "productivity",
     ]
     filter_arrays: list[tuple[str, list[str]]] = [("all", all_items)]
@@ -6380,6 +6384,7 @@ def cmd_stats(args: argparse.Namespace) -> int:  # noqa: ARG001
         "ios17_":    "iOS 17",
         "ios18_":    "iOS 18",
         "ios26_lg_": "iOS 26 Liquid Glass",
+        "ios27_": "iOS 27",
         "tp_":       "Third Party",
     }
 

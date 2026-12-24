@@ -24,6 +24,7 @@
         <item>ios15</item>
         <item>ios14</item>
         <item>ios26_liquid_glass</item>
+        <item>ios27</item>
         <item>glyph</item>
         <item>system</item>
         <item>google</item>
@@ -375,6 +376,63 @@
         <item>ios26_lg_whatsapp</item>
         <item>ios26_lg_youtube</item>
         <item>ios26_lg_zoom</item>
+        <item>ios27_amazon</item>
+        <item>ios27_appstore</item>
+        <item>ios27_calculator</item>
+        <item>ios27_calendar</item>
+        <item>ios27_camera</item>
+        <item>ios27_chrome</item>
+        <item>ios27_clock</item>
+        <item>ios27_compass</item>
+        <item>ios27_discord</item>
+        <item>ios27_facebook</item>
+        <item>ios27_facetime</item>
+        <item>ios27_files</item>
+        <item>ios27_gmail</item>
+        <item>ios27_google_calendar</item>
+        <item>ios27_google_classroom</item>
+        <item>ios27_google_docs</item>
+        <item>ios27_google_drive</item>
+        <item>ios27_google_keep</item>
+        <item>ios27_google_maps</item>
+        <item>ios27_google_meet</item>
+        <item>ios27_google_one</item>
+        <item>ios27_google_photos</item>
+        <item>ios27_google_search</item>
+        <item>ios27_google_sheets</item>
+        <item>ios27_google_slides</item>
+        <item>ios27_google_translate</item>
+        <item>ios27_health</item>
+        <item>ios27_instagram</item>
+        <item>ios27_mail</item>
+        <item>ios27_maps</item>
+        <item>ios27_messages</item>
+        <item>ios27_music</item>
+        <item>ios27_netflix</item>
+        <item>ios27_notes</item>
+        <item>ios27_paypal</item>
+        <item>ios27_phone</item>
+        <item>ios27_photos</item>
+        <item>ios27_pinterest</item>
+        <item>ios27_reddit</item>
+        <item>ios27_robinhood</item>
+        <item>ios27_safari</item>
+        <item>ios27_settings</item>
+        <item>ios27_shazam</item>
+        <item>ios27_slack</item>
+        <item>ios27_snapchat</item>
+        <item>ios27_spotify</item>
+        <item>ios27_strava</item>
+        <item>ios27_telegram</item>
+        <item>ios27_tiktok</item>
+        <item>ios27_twitter</item>
+        <item>ios27_uber</item>
+        <item>ios27_venmo</item>
+        <item>ios27_wallet</item>
+        <item>ios27_weather</item>
+        <item>ios27_whatsapp</item>
+        <item>ios27_youtube</item>
+        <item>ios27_zoom</item>
         <item>glyph_ios14_amazon</item>
         <item>glyph_ios14_appstore</item>
         <item>glyph_ios14_calculator</item>
@@ -742,6 +800,63 @@
         <item>glyph_tp_whatsapp</item>
         <item>glyph_tp_youtube</item>
         <item>glyph_tp_zoom</item>
+        <item>glyph_ios27_amazon</item>
+        <item>glyph_ios27_appstore</item>
+        <item>glyph_ios27_calculator</item>
+        <item>glyph_ios27_calendar</item>
+        <item>glyph_ios27_camera</item>
+        <item>glyph_ios27_chrome</item>
+        <item>glyph_ios27_clock</item>
+        <item>glyph_ios27_compass</item>
+        <item>glyph_ios27_discord</item>
+        <item>glyph_ios27_facebook</item>
+        <item>glyph_ios27_facetime</item>
+        <item>glyph_ios27_files</item>
+        <item>glyph_ios27_gmail</item>
+        <item>glyph_ios27_google_calendar</item>
+        <item>glyph_ios27_google_classroom</item>
+        <item>glyph_ios27_google_docs</item>
+        <item>glyph_ios27_google_drive</item>
+        <item>glyph_ios27_google_keep</item>
+        <item>glyph_ios27_google_maps</item>
+        <item>glyph_ios27_google_meet</item>
+        <item>glyph_ios27_google_one</item>
+        <item>glyph_ios27_google_photos</item>
+        <item>glyph_ios27_google_search</item>
+        <item>glyph_ios27_google_sheets</item>
+        <item>glyph_ios27_google_slides</item>
+        <item>glyph_ios27_google_translate</item>
+        <item>glyph_ios27_health</item>
+        <item>glyph_ios27_instagram</item>
+        <item>glyph_ios27_mail</item>
+        <item>glyph_ios27_maps</item>
+        <item>glyph_ios27_messages</item>
+        <item>glyph_ios27_music</item>
+        <item>glyph_ios27_netflix</item>
+        <item>glyph_ios27_notes</item>
+        <item>glyph_ios27_paypal</item>
+        <item>glyph_ios27_phone</item>
+        <item>glyph_ios27_photos</item>
+        <item>glyph_ios27_pinterest</item>
+        <item>glyph_ios27_reddit</item>
+        <item>glyph_ios27_robinhood</item>
+        <item>glyph_ios27_safari</item>
+        <item>glyph_ios27_settings</item>
+        <item>glyph_ios27_shazam</item>
+        <item>glyph_ios27_slack</item>
+        <item>glyph_ios27_snapchat</item>
+        <item>glyph_ios27_spotify</item>
+        <item>glyph_ios27_strava</item>
+        <item>glyph_ios27_telegram</item>
+        <item>glyph_ios27_tiktok</item>
+        <item>glyph_ios27_twitter</item>
+        <item>glyph_ios27_uber</item>
+        <item>glyph_ios27_venmo</item>
+        <item>glyph_ios27_wallet</item>
+        <item>glyph_ios27_weather</item>
+        <item>glyph_ios27_whatsapp</item>
+        <item>glyph_ios27_youtube</item>
+        <item>glyph_ios27_zoom</item>
     </string-array>
 
     <string-array name="ios18">
@@ -1102,6 +1217,66 @@
         <item>ios26_lg_whatsapp</item>
         <item>ios26_lg_youtube</item>
         <item>ios26_lg_zoom</item>
+    </string-array>
+
+    <string-array name="ios27">
+        <item>ios27_amazon</item>
+        <item>ios27_appstore</item>
+        <item>ios27_calculator</item>
+        <item>ios27_calendar</item>
+        <item>ios27_camera</item>
+        <item>ios27_chrome</item>
+        <item>ios27_clock</item>
+        <item>ios27_compass</item>
+        <item>ios27_discord</item>
+        <item>ios27_facebook</item>
+        <item>ios27_facetime</item>
+        <item>ios27_files</item>
+        <item>ios27_gmail</item>
+        <item>ios27_google_calendar</item>
+        <item>ios27_google_classroom</item>
+        <item>ios27_google_docs</item>
+        <item>ios27_google_drive</item>
+        <item>ios27_google_keep</item>
+        <item>ios27_google_maps</item>
+        <item>ios27_google_meet</item>
+        <item>ios27_google_one</item>
+        <item>ios27_google_photos</item>
+        <item>ios27_google_search</item>
+        <item>ios27_google_sheets</item>
+        <item>ios27_google_slides</item>
+        <item>ios27_google_translate</item>
+        <item>ios27_health</item>
+        <item>ios27_instagram</item>
+        <item>ios27_mail</item>
+        <item>ios27_maps</item>
+        <item>ios27_messages</item>
+        <item>ios27_music</item>
+        <item>ios27_netflix</item>
+        <item>ios27_notes</item>
+        <item>ios27_paypal</item>
+        <item>ios27_phone</item>
+        <item>ios27_photos</item>
+        <item>ios27_pinterest</item>
+        <item>ios27_reddit</item>
+        <item>ios27_robinhood</item>
+        <item>ios27_safari</item>
+        <item>ios27_settings</item>
+        <item>ios27_shazam</item>
+        <item>ios27_slack</item>
+        <item>ios27_snapchat</item>
+        <item>ios27_spotify</item>
+        <item>ios27_strava</item>
+        <item>ios27_telegram</item>
+        <item>ios27_tiktok</item>
+        <item>ios27_twitter</item>
+        <item>ios27_uber</item>
+        <item>ios27_venmo</item>
+        <item>ios27_wallet</item>
+        <item>ios27_weather</item>
+        <item>ios27_whatsapp</item>
+        <item>ios27_youtube</item>
+        <item>ios27_zoom</item>
     </string-array>
 
     <string-array name="glyph">
@@ -1472,6 +1647,63 @@
         <item>glyph_tp_whatsapp</item>
         <item>glyph_tp_youtube</item>
         <item>glyph_tp_zoom</item>
+        <item>glyph_ios27_amazon</item>
+        <item>glyph_ios27_appstore</item>
+        <item>glyph_ios27_calculator</item>
+        <item>glyph_ios27_calendar</item>
+        <item>glyph_ios27_camera</item>
+        <item>glyph_ios27_chrome</item>
+        <item>glyph_ios27_clock</item>
+        <item>glyph_ios27_compass</item>
+        <item>glyph_ios27_discord</item>
+        <item>glyph_ios27_facebook</item>
+        <item>glyph_ios27_facetime</item>
+        <item>glyph_ios27_files</item>
+        <item>glyph_ios27_gmail</item>
+        <item>glyph_ios27_google_calendar</item>
+        <item>glyph_ios27_google_classroom</item>
+        <item>glyph_ios27_google_docs</item>
+        <item>glyph_ios27_google_drive</item>
+        <item>glyph_ios27_google_keep</item>
+        <item>glyph_ios27_google_maps</item>
+        <item>glyph_ios27_google_meet</item>
+        <item>glyph_ios27_google_one</item>
+        <item>glyph_ios27_google_photos</item>
+        <item>glyph_ios27_google_search</item>
+        <item>glyph_ios27_google_sheets</item>
+        <item>glyph_ios27_google_slides</item>
+        <item>glyph_ios27_google_translate</item>
+        <item>glyph_ios27_health</item>
+        <item>glyph_ios27_instagram</item>
+        <item>glyph_ios27_mail</item>
+        <item>glyph_ios27_maps</item>
+        <item>glyph_ios27_messages</item>
+        <item>glyph_ios27_music</item>
+        <item>glyph_ios27_netflix</item>
+        <item>glyph_ios27_notes</item>
+        <item>glyph_ios27_paypal</item>
+        <item>glyph_ios27_phone</item>
+        <item>glyph_ios27_photos</item>
+        <item>glyph_ios27_pinterest</item>
+        <item>glyph_ios27_reddit</item>
+        <item>glyph_ios27_robinhood</item>
+        <item>glyph_ios27_safari</item>
+        <item>glyph_ios27_settings</item>
+        <item>glyph_ios27_shazam</item>
+        <item>glyph_ios27_slack</item>
+        <item>glyph_ios27_snapchat</item>
+        <item>glyph_ios27_spotify</item>
+        <item>glyph_ios27_strava</item>
+        <item>glyph_ios27_telegram</item>
+        <item>glyph_ios27_tiktok</item>
+        <item>glyph_ios27_twitter</item>
+        <item>glyph_ios27_uber</item>
+        <item>glyph_ios27_venmo</item>
+        <item>glyph_ios27_wallet</item>
+        <item>glyph_ios27_weather</item>
+        <item>glyph_ios27_whatsapp</item>
+        <item>glyph_ios27_youtube</item>
+        <item>glyph_ios27_zoom</item>
     </string-array>
 
     <string-array name="system">

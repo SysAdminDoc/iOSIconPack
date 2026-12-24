@@ -50,6 +50,7 @@ ERA_COLOURS: dict[str, str] = {
     "iOS 15":                 "#FBBF24",
     "iOS 14":                 "#F87171",
     "iOS 26 Liquid Glass":    "#67E8F9",
+    "iOS 27":                 "#7DD3FC",
     "Third Party":            "#9CA3AF",
 }
 
@@ -60,6 +61,7 @@ ERA_SHORT: dict[str, str] = {
     "iOS 15":                "15",
     "iOS 14":                "14",
     "iOS 26 Liquid Glass":   "26",
+    "iOS 27":                "27",
     "Third Party":           "TP",
 }
 
@@ -71,6 +73,7 @@ PREFIX_TO_ERA: dict[str, str] = {
     "ios15_":    "iOS 15",
     "ios14_":    "iOS 14",
     "ios26_lg_": "iOS 26 Liquid Glass",
+    "ios27_": "iOS 27",
 }
 COMPARE_ERAS: list[tuple[str, str]] = [
     ("ios14_",    "iOS 14"),
@@ -79,6 +82,7 @@ COMPARE_ERAS: list[tuple[str, str]] = [
     ("ios17_",    "iOS 17"),
     ("ios18_",    "iOS 18"),
     ("ios26_lg_", "iOS 26"),
+    ("ios27_", "iOS 27"),
 ]
 
 
@@ -799,7 +803,7 @@ def _card_html(
     img_url = f"{RAW_BASE}/{name}{ICON_SUFFIX}"
     label  = (name
               .replace("ios14_", "").replace("ios15_", "").replace("ios16_", "")
-              .replace("ios17_", "").replace("ios18_", "").replace("ios26_lg_", "")
+              .replace("ios17_", "").replace("ios18_", "").replace("ios26_lg_", "").replace("ios27_", "")
               .replace("tp_", ""))
     era_slug = era.replace(" ", "-").replace(".", "").replace("/", "").replace("--", "-").lower()
     comp_str = f"×{comp_count}" if comp_count else ""
@@ -926,7 +930,7 @@ def _generate_html() -> str:
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta name="description" content="Browse {total_icons} iOS-inspired icons across six design generations for Android launchers.">
+          <meta name="description" content="Browse {total_icons} iOS-inspired icons for Android launchers, from iOS 14 to iOS 27.">
           <meta name="theme-color" content="#0d1117">
           <title>iOS Icon Pack: Icon Browser</title>
           <style>

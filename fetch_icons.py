@@ -25,6 +25,7 @@ Usage:
                                                   # mapping (dead weight)
     python3 fetch_icons.py --tp-only              # just third-party apps
     python3 fetch_icons.py --era ios18            # one era (repeatable)
+    python3 fetch_icons.py --era ios27            # just the iOS 27 glass pass
     python3 fetch_icons.py --list                 # list all known icon names
     python3 fetch_icons.py --write-provenance     # refresh icon provenance JSON
     python3 fetch_icons.py --provenance-check     # verify provenance JSON
@@ -158,10 +159,12 @@ ERA_APP_VARIANTS = {
 }
 
 ERAS = ("ios18", "ios17", "ios16", "ios15", "ios14")
+# Glass passes drawn over the App Store art instead of a plain color grade.
+GLASS_ERAS = ("ios26_lg", "ios27")
 LIQUID_GLASS_SUBSET = set(APPLE_APP_IDS) | set(GENERATED_ICONS) | set(ERA_APP_VARIANTS)
 
 # Per-era color grade parameters applied to every resized icon.
-# Keys match ERAS + "ios26_lg" + "tp" (third-party, no grade).
+# Keys match ERAS + GLASS_ERAS + "tp" (third-party, no grade).
 # Tuple: (saturation_factor, contrast_factor, brightness_factor)
 # 1.0 = identity for each channel.
 ERA_GRADES: dict[str, tuple[float, float, float]] = {
@@ -171,6 +174,7 @@ ERA_GRADES: dict[str, tuple[float, float, float]] = {
     "ios15":    (1.08, 1.05, 0.98),   # warm, vibrant
     "ios14":    (1.12, 1.05, 0.97),   # richest saturation, warm shadows
     "ios26_lg": (0.88, 0.95, 1.05),   # pre-grade before Liquid Glass material
+    "ios27":    (0.88, 0.95, 1.05),   # same pre-grade under the iOS 27 glass
     "tp":       (1.00, 1.00, 1.00),   # no grade — preserve brand colors
 }
 
@@ -544,6 +548,119 @@ def _liquid_glass_transform(img: Image.Image, size: int) -> Image.Image:
         width=1,
     )
     material.alpha_composite(rim)
+    material.putalpha(mask)
+    alpha = material.getchannel("A")
+    material = ImageOps.posterize(material.convert("RGB"), 6).convert("RGBA")
+    material.putalpha(alpha)
+    return material
+
+
+# iOS 27 glass, from WWDC26 session 102: "a darkened edge along with brighter
+# specular highlights", and glass that "more effectively diffuses complex
+# content behind it". Built on the Liquid Glass pass above.
+IOS27_BACKDROP_BLUR = 0.10      # fraction of the icon size (Liquid Glass: 0.075)
+IOS27_BACKDROP_INSET = 0.035    # keep the App Store art's white corners out of the blur
+IOS27_DETAIL_OPACITY = 0.64     # artwork drawn over the glass (Liquid Glass: 0.70)
+IOS27_EDGE_DEPTH = 0.045
+IOS27_EDGE_OPACITY = 0.5
+IOS27_RIM_WIDTH = 0.018
+IOS27_RIM_ALPHA = (70, 255)     # rim alpha across the light axis, then along it
+
+
+def _diffused_backdrop(base: Image.Image, size: int) -> Image.Image:
+    """Blur only the art inside the squircle (a normalized blur), so the
+    white corners App Store art keeps outside its tile never bleed in."""
+    k = 2 * max(1, round(size * IOS27_BACKDROP_INSET)) + 1
+    inside = _squircle_mask(size).filter(ImageFilter.MinFilter(k))
+    radius = size * IOS27_BACKDROP_BLUR
+    weight = inside.filter(ImageFilter.GaussianBlur(radius))
+    channels = []
+    for channel in base.convert("RGB").split():
+        spread = ImageChops.multiply(channel, inside).filter(ImageFilter.GaussianBlur(radius))
+        channels.append(ImageMath.lambda_eval(
+            lambda e: e["convert"](
+                e["min"](e["float"](e["s"]) * 255 / e["max"](e["float"](e["w"]), 1), 255), "L"
+            ),
+            s=spread,
+            w=weight,
+        ))
+    return Image.merge("RGB", channels).convert("RGBA")
+
+
+def _edge_darkening(size: int, mask: Image.Image) -> Image.Image:
+    """A dark band along the inside of the squircle, as deep at the corners
+    as on the straight edges."""
+    inset = max(1, round(size * IOS27_EDGE_DEPTH))
+    inner = Image.new("L", (size, size), 0)
+    inner.paste(_squircle_mask(size - 2 * inset), (inset, inset))
+    inner = inner.filter(ImageFilter.GaussianBlur(inset * 0.7))
+    band = ImageChops.subtract(mask, inner)
+    layer = Image.new("RGBA", (size, size), (10, 16, 28, 0))
+    layer.putalpha(band.point(lambda value: int(value * IOS27_EDGE_OPACITY)))
+    return layer
+
+
+def _specular_rim(size: int) -> Image.Image:
+    """A white rim lit from the top left, brightest there and on the
+    opposite corner."""
+    scale = 4
+    big = size * scale
+    ring = Image.new("L", (big, big), 0)
+    width = max(scale, round(size * IOS27_RIM_WIDTH * scale))
+    ImageDraw.Draw(ring).rounded_rectangle(
+        (scale, scale, big - 1 - scale, big - 1 - scale),
+        radius=int(size * 0.235 * scale),
+        outline=255,
+        width=width,
+    )
+    ring = ring.resize((size, size), Image.Resampling.LANCZOS)
+    low, high = IOS27_RIM_ALPHA
+    center = (size - 1) / 2
+    light = Image.new("L", (size, size))
+    light.putdata([
+        int(low + (high - low) * (
+            ((center - x) + (center - y)) / (math.hypot(x - center, y - center) or 1.0) / math.sqrt(2)
+        ) ** 2)
+        for y in range(size)
+        for x in range(size)
+    ])
+    layer = Image.new("RGBA", (size, size), (255, 255, 255, 0))
+    layer.putalpha(ImageChops.multiply(ring, light))
+    return layer
+
+
+def _ios27_glass_transform(img: Image.Image, size: int) -> Image.Image:
+    """Apply the iOS 27 glass: stronger diffusion behind the art, a darkened
+    edge and a brighter specular rim than Liquid Glass."""
+    base = img.convert("RGBA").resize((size, size), Image.Resampling.LANCZOS)
+    mask = _squircle_mask(size)
+
+    backdrop = _diffused_backdrop(base, size)
+    backdrop = ImageEnhance.Color(backdrop).enhance(0.62)
+    backdrop = ImageEnhance.Contrast(backdrop).enhance(0.85)
+    backdrop = ImageEnhance.Brightness(backdrop).enhance(1.08)
+    backdrop = Image.blend(backdrop, Image.new("RGBA", (size, size), (214, 236, 255, 255)), 0.12)
+    material = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    backdrop.putalpha(mask)
+    material.alpha_composite(backdrop)
+
+    detail = _apply_era_grade(base, "ios27")
+    detail = ImageEnhance.Contrast(detail).enhance(1.06)
+    detail.putalpha(_alpha_scaled(mask, IOS27_DETAIL_OPACITY))
+    material.alpha_composite(detail)
+
+    frost = Image.new("RGBA", (size, size), (255, 255, 255, 46))
+    frost.putalpha(_alpha_scaled(mask, 0.10))
+    material.alpha_composite(frost)
+
+    gloss = _diagonal_gloss(size)
+    gloss.putalpha(
+        ImageChops.multiply(gloss.getchannel("A"), mask).point(lambda value: min(255, int(value * 1.25)))
+    )
+    material.alpha_composite(gloss)
+
+    material.alpha_composite(_edge_darkening(size, mask))
+    material.alpha_composite(_specular_rim(size))
     material.putalpha(mask)
     alpha = material.getchannel("A")
     material = ImageOps.posterize(material.convert("RGB"), 6).convert("RGBA")
@@ -986,6 +1103,8 @@ def _resize(src: Path, dst: Path, size: int = 192, era: str = "tp") -> bool:
         img = Image.open(src).convert("RGBA")
         if era == "ios26_lg":
             img = _liquid_glass_transform(img, size)
+        elif era == "ios27":
+            img = _ios27_glass_transform(img, size)
         else:
             img = img.resize((size, size), Image.Resampling.LANCZOS)
             img = _apply_era_grade(img, era)
@@ -999,6 +1118,8 @@ def _resize(src: Path, dst: Path, size: int = 192, era: str = "tp") -> bool:
 def _split_drawable_name(drawable: str) -> tuple[str, str]:
     if drawable.startswith("ios26_lg_"):
         return "ios26_lg", drawable.removeprefix("ios26_lg_")
+    if drawable.startswith("ios27_"):
+        return "ios27", drawable.removeprefix("ios27_")
     if drawable.startswith("tp_"):
         return "tp", drawable.removeprefix("tp_")
     for era in ERAS:
@@ -1034,9 +1155,11 @@ def _transform_record(era: str, name: str = "") -> dict[str, object]:
             "contrast": grade[1],
             "brightness": grade[2],
         },
-        "liquid_glass_material": era == "ios26_lg",
+        "liquid_glass_material": era in GLASS_ERAS,
         "output_format": "WEBP lossless",
     }
+    if era == "ios27":
+        record["glass_variant"] = "iOS 27: darkened edge, brighter specular rim, stronger diffusion"
     day = _calendar_day(name)
     if day:
         record["calendar_day"] = day
@@ -1057,7 +1180,7 @@ def _raw_name(name: str, era: str) -> str:
         return f"{CLOCK_FACE_NAME}_1024.png"
     if era == "tp":
         return f"tp_{name}_1024.png"
-    if era == "ios26_lg" and name in GENERATED_ICONS:
+    if era in GLASS_ERAS and name in GENERATED_ICONS:
         return f"{name}_lg_1024.png"
     return f"{name}_1024.png"
 
@@ -1147,7 +1270,7 @@ def _process_era_variants(
     name: str,
     icon_url: str | None,
     eras: tuple[str, ...],
-    include_lg: bool,
+    glass_eras: tuple[str, ...],
     dry_run: bool,
     cache: dict[str, str] | None,
 ) -> int:
@@ -1155,9 +1278,10 @@ def _process_era_variants(
     for prefix in eras:
         if _process(name, icon_url, prefix, dry_run, cache):
             processed += 1
-    if include_lg and name in LIQUID_GLASS_SUBSET:
-        if _process(name, icon_url, "ios26_lg", dry_run, cache):
-            processed += 1
+    if name in LIQUID_GLASS_SUBSET:
+        for prefix in glass_eras:
+            if _process(name, icon_url, prefix, dry_run, cache):
+                processed += 1
     return processed
 
 
@@ -1200,7 +1324,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--only", help="Comma-separated icon names to process")
     parser.add_argument("--tp-only", action="store_true", help="Fetch only third-party apps")
     parser.add_argument(
-        "--era", action="append", choices=list(ERAS) + ["ios26_lg"],
+        "--era", action="append", choices=list(ERAS) + list(GLASS_ERAS),
         help="Limit Apple-stock fetch to specific era(s); repeatable",
     )
     parser.add_argument("--dry-run", action="store_true", help="Print the plan; don't write files")
@@ -1271,8 +1395,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  tp_{name}")
         return 0
 
-    eras = tuple(era for era in args.era if era != "ios26_lg") if args.era else ERAS
-    include_lg = args.era is None or "ios26_lg" in args.era
+    eras = tuple(era for era in args.era if era not in GLASS_ERAS) if args.era else ERAS
+    glass_eras = tuple(era for era in GLASS_ERAS if args.era is None or era in args.era)
 
     cache = _load_cache() if not args.dry_run else None
     success = 0
@@ -1290,7 +1414,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"    SKIPPED")
                 continue
             success += _process_era_variants(
-                name, icon_url, eras, include_lg, args.dry_run, cache
+                name, icon_url, eras, glass_eras, args.dry_run, cache
             )
             if name == "calendar" and CALENDAR_DAY_ERA in eras:
                 success += _render_calendar_days(RAW_DIR / "calendar_1024.png", args.dry_run)
@@ -1305,17 +1429,17 @@ def main(argv: list[str] | None = None) -> int:
             if not args.dry_run:
                 _render_settings_art().save(RAW_DIR / f"{name}_1024.png", "PNG")
             success += _process_era_variants(
-                name, None, eras, False, args.dry_run, cache
+                name, None, eras, (), args.dry_run, cache
             )
-            if include_lg:
-                lg_pack = PACK_DIR / f"ios26_lg_{name}{ICON_SUFFIX}"
+            for glass_era in glass_eras:
+                lg_pack = PACK_DIR / f"{glass_era}_{name}{ICON_SUFFIX}"
                 if args.dry_run:
                     print(f"    [dry-run] would write {lg_pack.relative_to(SCRIPT_DIR)}")
                     success += 1
                     continue
-                lg_raw = RAW_DIR / _raw_name(name, "ios26_lg")
+                lg_raw = RAW_DIR / _raw_name(name, glass_era)
                 _render_settings_art(style="glass").save(lg_raw, "PNG")
-                if _resize(lg_raw, lg_pack, era="ios26_lg"):
+                if _resize(lg_raw, lg_pack, era=glass_era):
                     success += 1
                 else:
                     failed.append(lg_pack.stem)
@@ -1331,7 +1455,7 @@ def main(argv: list[str] | None = None) -> int:
                 print("    SKIPPED")
                 continue
             success += _process_era_variants(
-                name, icon_url, eras, include_lg, args.dry_run, cache
+                name, icon_url, eras, glass_eras, args.dry_run, cache
             )
             time.sleep(0.3)
 

@@ -18,6 +18,7 @@ enum class PreviewEra(val prefix: String, val label: String) {
     IOS15("ios15_", "iOS 15"),
     IOS14("ios14_", "iOS 14"),
     IOS26("ios26_lg_", "iOS 26"),
+    IOS27("ios27_", "iOS 27"),
 }
 
 object ShapeGeometry {

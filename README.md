@@ -9,7 +9,7 @@
 <h1 align="center">iOS Icon Pack</h1>
 
 <p align="center">
-  Give Android an iOS-inspired home screen. Choose from six visual eras with themed icons and original wallpapers.
+  Give Android an iOS-inspired home screen. Choose from seven visual eras with themed icons and original wallpapers.
 </p>
 
 <p align="center">
@@ -47,8 +47,8 @@
 
 ## What you get
 
-- **Six iOS eras.** Each era includes 57 matching icons. iOS 18 uses each app's current App Store art, and iOS 14 to 17 are color variations of it, from the warm, rich iOS 14 tones to the flatter iOS 17 look. iOS 26 Liquid Glass adds a frosted glass finish and stands furthest apart.
-- **367 raster icons.** The catalog combines 342 era variants with 25 exact icons for popular third-party apps.
+- **Seven iOS eras.** Each era includes 57 matching icons. iOS 18 uses each app's current App Store art, and iOS 14 to 17 are color variations of it, from the warm, rich iOS 14 tones to the flatter iOS 17 look. iOS 26 Liquid Glass adds a frosted glass finish and stands furthest apart. iOS 27 builds on that glass with a darker edge, a brighter rim and softer art behind it.
+- **424 raster icons.** The catalog combines 399 era variants with 25 exact icons for popular third-party apps.
 - **Broad app coverage.** 687 component mappings connect the artwork to common Android apps and system tools.
 - **Android themed icons.** Every catalog icon includes a monochrome vector and a transparent glyph variant. In Lawnchair you can pick the pack as the themed icon source, so mapped apps get its glyphs when themed icons are on.
 - **A calendar that shows the date.** In Lawnchair, Nova and Kvaesitso the Calendar icon changes every day to show today's date. Other launchers show the regular iOS 18 Calendar icon.
@@ -87,12 +87,12 @@ SHA-256: DB:A1:AA:88:E3:7B:90:15:5F:CA:31:35:CA:3B:78:1D:E9:2C:22:51:07:E4:7C:98
 
 | Collection | Count | Purpose |
 |---|---:|---|
-| Era artwork | 342 | 57 icons across each of six iOS styles |
+| Era artwork | 399 | 57 icons across each of seven iOS styles |
 | Exact third-party artwork | 25 | Recognizable icons for apps without an Apple counterpart |
 | App component mappings | 687 | Package and activity matches used by Android launchers |
-| Monochrome vectors | 367 | Material You themed-icon support |
-| Transparent glyphs | 367 | Alternate artwork for supported launchers and widgets |
-| Original wallpapers | 6 | Offline backgrounds matched to the six eras |
+| Monochrome vectors | 424 | Material You themed-icon support |
+| Transparent glyphs | 424 | Alternate artwork for supported launchers and widgets |
+| Original wallpapers | 6 | Offline backgrounds matched to the eras |
 
 The [live gallery](https://sysadmindoc.github.io/iOSIconPack/) lists every shipped icon and makes it easy to compare eras before installing.
 

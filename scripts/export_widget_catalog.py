@@ -36,6 +36,7 @@ ERA_PREFIXES = {
     "ios15_": ("iOS 15", "iOS 15"),
     "ios14_": ("iOS 14", "iOS 14"),
     "ios26_lg_": ("iOS 26 Liquid Glass", "iOS 26"),
+    "ios27_": ("iOS 27", "iOS 27"),
     "tp_": ("Third Party", "Third Party"),
     "ph_": ("Placeholder", "Placeholder"),
 }

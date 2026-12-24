@@ -12,7 +12,8 @@ changes, open a Feature request issue first so we can agree on scope.
   `python3 fetch_icons.py --convert-png`. It swaps each PNG for a WebP with
   identical pixels at about two thirds of the size. `scripts/validate_drawables.py`
   fails on any PNG or lossy WebP left there.
-- **Liquid Glass variants**: `ios26_lg_{app}.webp`.
+- **Liquid Glass variants**: `ios26_lg_{app}.webp`. The iOS 27 glass (`ios27_{app}.webp`)
+  comes from the same raw art through `python3 fetch_icons.py --era ios27`.
 - **Third-party apps without an era assignment**: `tp_{app}.webp`.
 - **Calendar day art**: `ios18_calendar_1.webp` to `ios18_calendar_31.webp` are
   drawn from the Calendar icon by `python3 fetch_icons.py --calendar-days`.

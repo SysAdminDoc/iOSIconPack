@@ -8,12 +8,12 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from PIL import Image
+from PIL import Image, ImageStat
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PNG_DIR = REPO_ROOT / "app" / "src" / "main" / "res" / "drawable-xxxhdpi"
-ERA_PREFIXES = ("ios14", "ios15", "ios16", "ios17", "ios18", "ios26_lg")
+ERA_PREFIXES = ("ios14", "ios15", "ios16", "ios17", "ios18", "ios26_lg", "ios27")
 
 
 def load_fetch_icons():
@@ -198,6 +198,44 @@ class SettingsArtTest(unittest.TestCase):
             path = PNG_DIR / f"{era}_settings.webp"
             with self.subTest(icon=path.name):
                 self.assertLess(mean_saturation(Image.open(path)), 0.12)
+
+
+class Ios27GlassTest(unittest.TestCase):
+    """WWDC26: a darkened edge, brighter specular highlights, more diffusion."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        fetch = load_fetch_icons()
+        # Blue art on a white App Store square, with a sharp white stripe.
+        art = Image.new("RGBA", (512, 512), (255, 255, 255, 255))
+        tile = Image.new("RGBA", (512, 512), (40, 110, 220, 255))
+        art.paste(tile, mask=fetch._squircle_mask(512))
+        art.paste((255, 255, 255, 255), (240, 96, 272, 416))
+        cls.glass = fetch._liquid_glass_transform(art, 192)
+        cls.ios27 = fetch._ios27_glass_transform(art, 192)
+
+    @staticmethod
+    def luma(img: Image.Image, box: tuple[int, int, int, int]) -> float:
+        return sum(ImageStat.Stat(img.convert("RGB").crop(box)).mean) / 3
+
+    def test_edge_is_darker_and_the_rim_brighter_than_liquid_glass(self) -> None:
+        center = (60, 60, 80, 80)
+        inside_top_rim = (60, 6, 132, 10)
+        for img, limit in ((self.glass, 1.0), (self.ios27, 0.8)):
+            ratio = self.luma(img, inside_top_rim) / self.luma(img, center)
+            (self.assertGreater if img is self.glass else self.assertLess)(ratio, limit)
+        # Specular highlights where the light lands, top left and bottom right.
+        for corner in ((13, 13, 17, 17), (175, 175, 179, 179)):
+            self.assertGreater(self.luma(self.ios27, corner), self.luma(self.glass, corner) + 20)
+        self.assertEqual(self.ios27.getpixel((0, 0))[3], 0)
+        self.assertEqual(self.ios27.getpixel((96, 96))[3], 255)
+
+    def test_art_behind_the_glass_is_more_diffused(self) -> None:
+        # The stripe's hard edge bleeds further into its surroundings.
+        beside = (82, 60, 88, 120)
+        stripe = (92, 60, 100, 120)
+        spread = self.luma(self.ios27, beside) / self.luma(self.ios27, stripe)
+        self.assertGreater(spread, self.luma(self.glass, beside) / self.luma(self.glass, stripe))
 
 
 if __name__ == "__main__":
