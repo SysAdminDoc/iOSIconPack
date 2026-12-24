@@ -1,0 +1,22 @@
+<resources>
+	<iconback img1="iconback"/>
+	<iconmask img1="iconmask"/>
+	<iconupon img1="iconupon"/>
+	<scale factor="1.0"/>
+
+	<!-- Spotify -->
+	<item
+		component="ComponentInfo{com.spotify.music/com.spotify.music.MainActivity}"
+		drawable="spotify"/>
+
+	<!-- Signal -->
+	<item
+		component="ComponentInfo{org.thoughtcrime.securesms/org.thoughtcrime.securesms.LauncherActivity}"
+		drawable="signal"/>
+
+	<!-- Obtainium -->
+	<item
+		component="ComponentInfo{dev.imranr.obtainium/dev.imranr.obtainium.MainActivity}"
+		drawable="obtainium"/>
+
+</resources>

@@ -27,6 +27,7 @@ Commands
   developer-verification-check  Report Android developer verification readiness
   request-audit  Audit open icon requests against appfilter.xml
   package-inventory-import  Convert local package inventories into icon-request records
+  request-zip-import  Turn emailed in-app request ZIPs into request records
   coverage-gap  Score high-value missing package coverage from requests and public icon packs
   maven-provenance-check  Verify Maven repository/artifact provenance
   dependency-audit  Check core dependency versions and OSV advisories
@@ -80,6 +81,7 @@ import tempfile
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -2952,6 +2954,153 @@ def _inventory_classify_records(
     return classified
 
 
+# Blueprint 2.5.1 emails in-app requests as IconRequest-<yyyyMMdd_HHmmss>.zip
+# holding appfilter_<stamp>.xml, appmap_<stamp>.xml, theme_resources_<stamp>.xml
+# and one <drawable>.png per app (dev.jahir.blueprint.data.requests.SendIconRequest).
+# Each appfilter entry is "<!-- App name -->" followed by a multi-line <item>.
+# App names are written unescaped, so the files are read with a regex, not XML.
+REQUEST_ZIP_ITEM_RE = re.compile(
+    r"(?:<!--(?P<name>(?:(?!-->).)*)-->\s*)?"
+    r"<item\s+component=\"(?P<component>[^\"]*)\"\s+drawable=\"(?P<drawable>[^\"]*)\"\s*/>",
+    re.S,
+)
+REQUEST_ZIP_MAX_MEMBER_BYTES = 4 * 1024 * 1024
+
+
+def _request_zip_entries(text: str) -> list[dict[str, str]]:
+    entries: list[dict[str, str]] = []
+    for match in REQUEST_ZIP_ITEM_RE.finditer(text):
+        try:
+            component = _norm_component(match.group("component"))
+        except ValueError:
+            continue
+        entries.append(
+            {
+                "app_name": (match.group("name") or "").strip(),
+                "component_info": component,
+                "suggested_drawable": match.group("drawable").strip(),
+            }
+        )
+    return entries
+
+
+def _request_zip_read_archive(path: Path) -> list[tuple[str, str, set[str]]]:
+    """Return (appfilter member, text, icon names) for each appfilter in a ZIP.
+
+    Members are read in memory and size-checked first; nothing is extracted.
+    """
+    found: list[tuple[str, str, set[str]]] = []
+    with zipfile.ZipFile(path) as archive:
+        infos = archive.infolist()
+        icons = {
+            Path(info.filename).stem
+            for info in infos
+            if info.filename.lower().endswith(".png") and not info.is_dir()
+        }
+        for info in infos:
+            name = Path(info.filename).name
+            if not (name.lower().startswith("appfilter") and name.lower().endswith(".xml")):
+                continue
+            if info.file_size > REQUEST_ZIP_MAX_MEMBER_BYTES:
+                raise ValueError(f"{path.name}:{info.filename} is larger than {REQUEST_ZIP_MAX_MEMBER_BYTES} bytes")
+            text = archive.read(info).decode("utf-8-sig", errors="replace")
+            found.append((f"{path.name}:{info.filename}", text, icons))
+    if not found:
+        raise ValueError(f"{path.name} has no appfilter XML; is it an icon request ZIP?")
+    return found
+
+
+def _request_zip_sources(path: Path) -> list[tuple[str, str, set[str]]]:
+    """Read a request ZIP, an extracted request folder, or a folder of ZIPs."""
+    if path.is_file():
+        return _request_zip_read_archive(path)
+    if not path.is_dir():
+        raise OSError(f"{path} does not exist")
+    found: list[tuple[str, str, set[str]]] = []
+    for archive in sorted(path.glob("*.zip")):
+        found.extend(_request_zip_read_archive(archive))
+    icons = {icon.stem for icon in path.glob("*.png")}
+    for xml_path in sorted(path.glob("appfilter*.xml")):
+        if xml_path.stat().st_size > REQUEST_ZIP_MAX_MEMBER_BYTES:
+            raise ValueError(f"{xml_path.name} is larger than {REQUEST_ZIP_MAX_MEMBER_BYTES} bytes")
+        found.append((xml_path.name, xml_path.read_text(encoding="utf-8-sig", errors="replace"), icons))
+    if not found:
+        raise ValueError(f"{path} has no request ZIPs or appfilter XML")
+    return found
+
+
+def _request_zip_records(
+    sources: list[tuple[str, str, set[str]]],
+    by_component: dict[str, str],
+    by_package: dict[str, list[tuple[str, str]]],
+    existing_by_base: dict[str, str],
+) -> list[dict[str, object]]:
+    merged: dict[str, dict[str, object]] = {}
+    for source, text, icons in sources:
+        for entry in _request_zip_entries(text):
+            component = entry["component_info"]
+            record = merged.get(component)
+            if record is None:
+                package_name, _ = _parse_component(component)
+                record = {
+                    "app_name": entry["app_name"] or package_name,
+                    "package": package_name,
+                    "component_info": component,
+                    "suggested_drawable": entry["suggested_drawable"],
+                    "icon_included": False,
+                    "requests": 0,
+                    "sources": [],
+                }
+                merged[component] = record
+            record["requests"] = int(record["requests"]) + 1
+            record["sources"].append(source)  # type: ignore[union-attr]
+            if entry["suggested_drawable"] in icons:
+                record["icon_included"] = True
+
+    records: list[dict[str, object]] = []
+    for component, record in merged.items():
+        package_name = str(record["package"])
+        covered_by = by_component.get(component, "")
+        if covered_by:
+            status = "already-covered"
+            drawable = covered_by
+            reason = "exact component already mapped"
+        else:
+            status = "ready-to-map"
+            package_hits = by_package.get(package_name) or []
+            base = re.sub(r"[^a-z0-9_]", "", str(record["suggested_drawable"]).lower())
+            if package_hits:
+                drawable = package_hits[0][1]
+                reason = f"new launcher activity; {package_name} already uses {drawable}"
+            elif base in existing_by_base:
+                drawable = existing_by_base[base]
+                reason = f"existing artwork matches the requested name '{base}'"
+            else:
+                drawable = "TODO_DRAWABLE"
+                reason = "needs new artwork"
+        records.append(
+            {
+                **record,
+                "status": status,
+                "covered_by": f"{component} -> {covered_by}" if covered_by else "",
+                "candidate_drawable": drawable,
+                "candidate_reason": reason,
+                "candidate_appfilter_item": "" if covered_by else _af_item(drawable, component).strip(),
+                # Keys match the icon request form's field labels.
+                "request_record": {
+                    "App name": str(record["app_name"]),
+                    "Package name or ComponentInfo (optional)": component,
+                    "Anything else": "Imported from an in-app request email.",
+                },
+            }
+        )
+    order = {"ready-to-map": 0, "already-covered": 1}
+    return sorted(
+        records,
+        key=lambda item: (order.get(str(item["status"]), 2), -int(item["requests"]), str(item["app_name"]).lower()),
+    )
+
+
 def _coverage_local_evidence(
     package_name: str,
     components: set[str],
@@ -5116,6 +5265,63 @@ def cmd_package_inventory_import(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_request_zip_import(args: argparse.Namespace) -> int:
+    input_path = _repo_relative_path(args.input)
+    try:
+        sources = _request_zip_sources(input_path)
+    except (OSError, ValueError, zipfile.BadZipFile) as exc:
+        print(f"request zip import: cannot read input: {exc}", file=sys.stderr)
+        return 1
+
+    by_component, by_package = _af_component_index(_read(APPFILTER_RES))
+    records = _request_zip_records(sources, by_component, by_package, _coverage_existing_drawables_by_base())
+    status_counts: dict[str, int] = {}
+    for record in records:
+        status = str(record["status"])
+        status_counts[status] = status_counts.get(status, 0) + 1
+
+    payload = {
+        "schema": 1,
+        "source": str(input_path),
+        "network": False,
+        "request_files": [source for source, _, _ in sources],
+        "requested_components": len(records),
+        "status_counts": status_counts,
+        "records": records,
+    }
+    if args.json_output:
+        output_path = _repo_relative_path(args.json_output)
+        _write(output_path, json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
+        print(f"request zip import: wrote {_display_path(output_path)}")
+    if args.json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True))
+        return 0
+
+    print("request zip import")
+    print(f"  source: {_display_path(input_path)} ({len(sources)} request file(s))")
+    print("  network upload: disabled")
+    print(f"  requested components: {len(records)}")
+    for status in ("ready-to-map", "already-covered"):
+        print(f"  {status}: {status_counts.get(status, 0)}")
+
+    ready = [record for record in records if record["status"] == "ready-to-map"]
+    covered = [record for record in records if record["status"] == "already-covered"]
+    if ready:
+        print("\nReady to map")
+        for record in ready:
+            extras = [f"{record['requests']} request(s)"]
+            if record["icon_included"]:
+                extras.append("icon included")
+            print(f"  - {record['app_name']} ({record['package']}) [{', '.join(extras)}]")
+            print(f"      appfilter: {record['candidate_appfilter_item']}")
+            print(f"      why: {record['candidate_reason']}")
+    if covered:
+        print("\nAlready covered")
+        for record in covered:
+            print(f"  - {record['app_name']}: {record['covered_by']}")
+    return 0
+
+
 def cmd_coverage_gap(args: argparse.Namespace) -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -6408,6 +6614,28 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Maximum records to print in console mode (default: 25).",
     )
     package_inventory_p.set_defaults(func=cmd_package_inventory_import)
+
+    # --- request-zip-import ---
+    request_zip_p = sub.add_parser(
+        "request-zip-import",
+        help="Turn emailed in-app request ZIPs into request records and appfilter rows, offline",
+    )
+    request_zip_p.add_argument(
+        "--input",
+        required=True,
+        help="An IconRequest-*.zip, its extracted folder, or a folder of request ZIPs.",
+    )
+    request_zip_p.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the full request records as JSON.",
+    )
+    request_zip_p.add_argument(
+        "--json-output",
+        default=None,
+        help="Optional path to write the full request records as JSON.",
+    )
+    request_zip_p.set_defaults(func=cmd_request_zip_import)
 
     # --- coverage-gap ---
     coverage_gap_p = sub.add_parser(

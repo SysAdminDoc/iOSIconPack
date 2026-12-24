@@ -1,0 +1,18 @@
+<appmap>
+
+	<!-- Spotify -->
+	<item
+		class="com.spotify.music.MainActivity"
+		name="spotify"/>
+
+	<!-- Signal -->
+	<item
+		class="org.thoughtcrime.securesms.LauncherActivity"
+		name="signal"/>
+
+	<!-- Obtainium -->
+	<item
+		class="dev.imranr.obtainium.MainActivity"
+		name="obtainium"/>
+
+</appmap>
