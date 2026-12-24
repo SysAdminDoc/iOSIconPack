@@ -203,16 +203,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - Tests cover each refusal.
   Complexity: S
 
-- [ ] P3 — Make the shape preview follow the dashboard theme and announce its chips as buttons
-  Why: `ShapePreviewActivity` hardcodes black and iOS-dark colors, ignoring the dashboard's light and Material You themes. Its filter chips are clickable `TextView`s with no button role or selected-state description.
-  Evidence: `ShapePreviewActivity.kt:312-322` (color constants) and `chipRow`.
-  Touches: `app/src/main/kotlin/com/sysadmindoc/iosicons/ShapePreviewActivity.kt`, `app/src/main/res/values/colors.xml`.
-  Acceptance:
-  - The screen follows the system light and dark themes.
-  - TalkBack reads each chip as a button with its selected state.
-  - With 0 covered apps, the compare view shows an explanatory empty state.
-  Complexity: S
-
 - [ ] P3 — Ship a live Clock icon through `dynamic-clock`
   Why: the iOS Clock icon shows the live time. Lawnchair and Kvaesitso parse `dynamic-clock`, and Delta ships a dynamic-clock flavor.
   Evidence: Lawnchair `CustomIconPack.kt` (`"dynamic-clock"`); Kvaesitso `AppFilterIconPackInstaller.kt`; Delta README (`fossdc`).
