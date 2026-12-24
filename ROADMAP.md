@@ -8,17 +8,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
 
 ### P1
 
-- [ ] P1 — Device pass for the v1.2.7 release APK
-  Why: the gate (tests, `lintRelease`, signed `assembleRelease`, `publish-check`) passed and lnT smoked 448457e on an API 36 emulator, but the published APK itself hasn't been on a device: the S22 was in another session's device pass and RAM had no room for an emulator at release time.
-  Touches: no code unless something fails.
-  Acceptance, on the published `iOSIconPack-v1.2.7-release.apk` (SHA-256 `b43fce2e...db782c7`):
-  - Cold launch, open the overflow menu (no Donate), Icons with a category picked twice, Apply, Request, Wallpapers, rotate or Back-exit and relaunch, and `adb logcat -b crash` shows no NoClassDefFoundError for `com.android.billingclient` or `piracychecker`.
-  - Tap Preview Icon Shapes and Compare With Your Apps in light and dark theme, with TalkBack reading a chip as a button with its selected state.
-  - On an emulator with Lawnchair 16: the Lawnchair card opens its apply dialog, iOS Icon Pack is offered under Settings, Themed icons, the Clock ticks, and the Calendar shows today's date.
-  - Previews has no Games category, and the in-app changelog shows 1.2.7.
-  - Send one in-app icon request by email, save the ZIP, and run `icontool.py request-zip-import --input <zip>` on it to confirm the fixture matches a real capture.
-  Complexity: S
-
 - [ ] P1 — Add an instrumented test that taps every home card
   Why: home-card links went to a browser picker for six tags, because the cards were verified with `am start` instead of a tap. None of the static gates exercise Blueprint's `HomeFragment` → Frames `openLink` path.
   Evidence: the 2026-11-30 `PackLinks` entry in the local working notes; commit `67699e4`; tags v1.2.1–v1.2.6 contain `4da75c9`.

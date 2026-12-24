@@ -4,8 +4,9 @@ tests/fixtures/request_zip/IconRequest-20261224_101500/ holds the files
 Blueprint's SendIconRequest writes in email mode (no Request Manager key):
 appfilter_/appmap_/theme_resources_<yyyyMMdd_HHmmss>.xml plus one
 <drawable>.png per app, zipped flat as IconRequest-<stamp>.zip. The text was
-built from the string templates in Blueprint-2.5.1.aar, not from a captured
-request; swap in a real capture's files when one is available.
+built from the string templates in Blueprint-2.5.1.aar. A real request from
+the v1.2.7 release APK (API 36 emulator, 2026-12-24) has the same file names,
+layout and whitespace; only the apps and the PNG bytes differ.
 """
 from __future__ import annotations
 
