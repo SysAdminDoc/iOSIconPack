@@ -173,6 +173,23 @@ python3 scripts/icontool.py publish-check
 The publish guard rejects the repo-root `iosicons.jks` development keystore even
 when it is provided through `IOSICONS_KEYSTORE_PATH`.
 
+### Device tests
+
+`HomeCardsTest` taps the home cards on a running emulator or device and fails if
+one opens a browser or app picker instead of the pack's screen. Start an API 35
+or 36 emulator, then run either of these:
+
+```bash
+./gradlew :app:connectedDebugAndroidTest
+python3 scripts/icontool.py preflight --device
+```
+
+The Lawnchair card test runs only on an emulator with Lawnchair 12 or later
+installed, because the tap starts applying the pack. On a phone it's skipped, so
+your real launcher is left alone. Uninstall any release build of the pack first:
+the debug build is signed with a different key and won't install over it. Gradle
+uninstalls the debug app when the run ends.
+
 ## Commit style
 
 - One commit per logical change. "Why" in the subject, not "what".

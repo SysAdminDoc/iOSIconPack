@@ -6136,6 +6136,19 @@ def cmd_publish_check(args: argparse.Namespace) -> int:
     return 0
 
 
+PREFLIGHT_DEFAULT_TASKS = ("test", "lintRelease", "assembleRelease")
+# HomeCardsTest taps the home cards on a connected emulator or device. A browser picker
+# shipped in v1.2.1 to v1.2.6 because no gate went through a real tap.
+PREFLIGHT_DEVICE_TASK = "connectedDebugAndroidTest"
+
+
+def _preflight_gradle_tasks(args: argparse.Namespace) -> list[str]:
+    tasks = list(args.gradle_task or PREFLIGHT_DEFAULT_TASKS)
+    if getattr(args, "device", False) and PREFLIGHT_DEVICE_TASK not in tasks:
+        tasks.append(PREFLIGHT_DEVICE_TASK)
+    return tasks
+
+
 def cmd_preflight(args: argparse.Namespace) -> int:
     print("preflight: repository validators")
     check_rc = cmd_check(args)
@@ -6147,7 +6160,7 @@ def cmd_preflight(args: argparse.Namespace) -> int:
         print(f"preflight: Gradle wrapper missing: {_display_path(gradle)}", file=sys.stderr)
         return 1
 
-    tasks = args.gradle_task or ["test", "lintRelease", "assembleRelease"]
+    tasks = _preflight_gradle_tasks(args)
     command = [str(gradle), *tasks, "--no-daemon"]
     print("\npreflight: " + " ".join([gradle.name, *tasks, "--no-daemon"]))
     result = subprocess.run(command, cwd=REPO_ROOT, env=_gradle_env())
@@ -7097,6 +7110,11 @@ def _build_parser() -> argparse.ArgumentParser:
         action="append",
         default=None,
         help="Gradle task to run before size check (repeatable; default: test, lintRelease, assembleRelease)",
+    )
+    preflight_p.add_argument(
+        "--device",
+        action="store_true",
+        help=f"Also run the instrumented tests ({PREFLIGHT_DEVICE_TASK}) on the connected emulator or device",
     )
     preflight_p.set_defaults(func=cmd_preflight)
 

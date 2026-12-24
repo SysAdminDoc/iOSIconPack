@@ -6,15 +6,6 @@ Actionable work only. Completed work is recorded in CHANGELOG.md. Operator-gated
 
 Evidence for every item is in RESEARCH.md (2026-12-24).
 
-### P1
-
-- [ ] P1 — Add an instrumented test that taps every home card
-  Why: home-card links went to a browser picker for six tags, because the cards were verified with `am start` instead of a tap. None of the static gates exercise Blueprint's `HomeFragment` → Frames `openLink` path.
-  Evidence: the 2026-11-30 `PackLinks` entry in the local working notes; commit `67699e4`; tags v1.2.1–v1.2.6 contain `4da75c9`.
-  Touches: new `app/src/androidTest/kotlin/com/sysadmindoc/iosicons/HomeCardsTest.kt` (UiAutomator); `app/build.gradle` (`testInstrumentationRunner`, `androidTestImplementation`); an optional device stage in `scripts/icontool.py preflight`.
-  Acceptance: `./gradlew :app:connectedDebugAndroidTest` on an API 35 or 36 emulator taps "Preview Icon Shapes", "Compare With Your Apps" and the Lawnchair apply card. It asserts that the resumed activity is never a `ResolverActivity` or browser, and the test fails when `MainActivity.startActivity` unwrapping is disabled.
-  Complexity: M
-
 ### P2
 
 - [ ] P2 — Add a fallback squircle back and mask for unmapped apps

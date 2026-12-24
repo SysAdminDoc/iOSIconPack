@@ -4,6 +4,9 @@ All notable changes to iOSIconPack will be documented in this file.
 
 ## Unreleased
 
+### Added
+- An instrumented test taps the Preview Icon Shapes, Compare With Your Apps and Lawnchair cards the way you do, and fails if one opens a browser or app picker. Run it on an emulator with `./gradlew connectedDebugAndroidTest`, or add `--device` to `icontool.py preflight`.
+
 ### Fixed
 - The Lawnchair card now tells you to force-stop Lawnchair after you update the pack. Lawnchair keeps the icon list it read before the update until it restarts, even if you pick the pack again, so new icons and the live Clock didn't show.
 - The Apply Icons button and the Apply tab's Lawnchair entry now open Lawnchair's apply screen. They used to show "Lawnchair does not support applying icons directly", because they sent the apply request that only Lawnchair 11 and older answer.

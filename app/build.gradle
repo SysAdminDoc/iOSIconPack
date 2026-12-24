@@ -108,6 +108,7 @@ android {
         versionCode = MyApp.version
         versionName = MyApp.versionName
         vectorDrawables.useSupportLibrary = true
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -257,4 +258,7 @@ dependencies {
         exclude group: 'com.github.javiersantos', module: 'PiracyChecker'
     }
     testImplementation(Libs.junit)
+    androidTestImplementation(Libs.testRunner)
+    androidTestImplementation(Libs.testExtJunit)
+    androidTestImplementation(Libs.uiAutomator)
 }
