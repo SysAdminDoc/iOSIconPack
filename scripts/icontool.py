@@ -5121,6 +5121,11 @@ def cmd_check(args: argparse.Namespace) -> int:  # noqa: ARG001
         result = subprocess.run([sys.executable, str(wallpapers), "--check"])
         if result.returncode != 0:
             rc = result.returncode
+    fallback = REPO_ROOT / "scripts" / "gen_fallback_icons.py"
+    if fallback.exists():
+        result = subprocess.run([sys.executable, str(fallback), "--check"])
+        if result.returncode != 0:
+            rc = result.returncode
     preview_rc = cmd_preview_regression(
         argparse.Namespace(
             baseline=str(PREVIEW_REGRESSION_BASELINE),

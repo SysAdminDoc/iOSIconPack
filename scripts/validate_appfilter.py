@@ -12,6 +12,9 @@ Checks enforced:
   4. No duplicate `<item component="..."/>` entries in appfilter.xml.
   5. First-party Google components with dedicated era art do not regress to
      generic Apple analogues or `tp_*` icons.
+  6. The fallback tags for unmapped apps (`<iconback>`, `<iconmask>`,
+     `<iconupon>`) name drawables that exist, and `<scale factor>` is a number
+     above 0 and at most 1.
 
 Exit code is non-zero on any failure; run this locally before release.
 """
@@ -182,6 +185,7 @@ def _validate_appfilter(path: Path, drawables: set[str], errors: list[str]) -> N
                 errors.append(f"{label}: duplicate component {component} (listed more than once)")
             continue
         components[component] = drawable
+    _validate_fallback_tags(tree.getroot(), label, drawables, errors)
     for component, expected_suffix in GOOGLE_APPFILTER_DEFAULTS.items():
         drawable = components.get(component)
         if not drawable:
@@ -195,6 +199,33 @@ def _validate_appfilter(path: Path, drawables: set[str], errors: list[str]) -> N
                 f"{label}: {component} maps to '{drawable}', "
                 f"expected era-specific '*_{expected_suffix}'"
             )
+
+
+FALLBACK_IMAGE_TAGS = ("iconback", "iconmask", "iconupon")
+
+
+def _validate_fallback_tags(root: ET.Element, label: str, drawables: set[str], errors: list[str]) -> None:
+    """Launchers draw unmapped apps with these; a missing image just drops the effect."""
+    for tag in FALLBACK_IMAGE_TAGS:
+        for node in root.findall(tag):
+            images = {name: value for name, value in node.attrib.items() if name.startswith("img")}
+            if not images:
+                errors.append(f"{label}: <{tag}> has no img1 attribute")
+            for name, value in images.items():
+                if value not in drawables:
+                    errors.append(f"{label}: <{tag}> {name}='{value}' isn't a drawable")
+    scales = root.findall("scale")
+    if len(scales) > 1:
+        errors.append(f"{label}: {len(scales)} <scale> tags; launchers read one")
+    for node in scales:
+        raw = node.get("factor", "")
+        try:
+            factor = float(raw)
+        except ValueError:
+            errors.append(f"{label}: <scale factor='{raw}'> isn't a number")
+            continue
+        if not 0 < factor <= 1:
+            errors.append(f"{label}: <scale factor='{raw}'> must be above 0 and at most 1")
 
 
 def _validate_appmap(path: Path, errors: list[str]) -> None:

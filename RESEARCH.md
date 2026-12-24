@@ -286,3 +286,4 @@ Build, dependencies and security
 2. **Art legality, long term.** Should the pack keep shipping App Store-derived artwork, or invest in redrawn first-party icons? Redrawn art is the only way to remove the takedown exposure described under Security.
 3. **`icon-request` label.** The request form names a label that doesn't exist on the repo, so every request arrives unlabeled. Create the label (a GitHub write, the maintainer's call) or drop it from the form?
 4. **Fallback masking.** Kvaesitso honors `iconback`/`iconmask`, but Smart Launcher's docs say a pack "must not provide … any mask, back, overlay, scalefactor" if it wants Smart Launcher's color features. Is the trade-off acceptable?
+   - Settled 2026-12-24: that rule is about Smart Launcher's "Fallback to Themed icons" (`org.icontheme.FALLBACK_TO_THEMED_ICON`), which this pack doesn't declare, so a back, mask and scale cost nothing there. The pack ships them now (CHANGELOG, Unreleased).

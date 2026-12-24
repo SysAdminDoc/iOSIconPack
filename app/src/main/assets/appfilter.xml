@@ -8,6 +8,14 @@
 -->
 <resources>
 
+    <!-- ==================== APPS WITHOUT AN ICON ==================== -->
+    <!-- Kvaesitso and other launchers that read these draw the app's own icon at 75%,
+         cropped to a squircle, on a light tile. Lawnchair ignores them.
+         scripts/gen_fallback_icons.py makes both images and checks these lines. -->
+    <iconback img1="iconback_tile" />
+    <iconmask img1="iconmask_squircle" />
+    <scale factor="0.75" />
+
     <!-- ==================== PHONE / DIALER ==================== -->
     <item component="ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}" drawable="ios18_phone" />
     <item component="ComponentInfo{com.android.dialer/com.android.dialer.DialtactsActivity}" drawable="ios18_phone" />

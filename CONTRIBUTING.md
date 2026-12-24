@@ -118,6 +118,15 @@ Four files must stay in sync. Edit all four or the validator will fail:
 After manual edits, run `python3 scripts/icontool.py sync` to copy the
 `res/xml/` files to `assets/` in one step.
 
+### Apps without an icon
+
+Both appfilter copies name a tile (`iconback_tile`), a squircle mask
+(`iconmask_squircle`) and a scale that launchers such as Kvaesitso use for apps
+the pack doesn't cover. `scripts/gen_fallback_icons.py` draws both images into
+`res/drawable-nodpi`. To change the tile color or the scale, edit the constants
+at the top of that script, rerun it, and update `<scale factor>` to match;
+`icontool.py check` fails while they disagree.
+
 ### Validation
 
 The scripts need Python 3.11 or newer and Pillow 13 (`python3 -m pip install -r requirements.txt`). Pillow 13 dropped Python 3.10.

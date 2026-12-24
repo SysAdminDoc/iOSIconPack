@@ -8,16 +8,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
 
 ### P2
 
-- [ ] P2 — Add a fallback squircle back and mask for unmapped apps
-  Why: unmapped apps break the iOS grid. Lawnicons #4452 ("Mask missing icons") shows the demand. Kvaesitso honors `iconback`, `iconmask`, `iconupon` and `scale`, while Lawnchair ignores them. Smart Launcher asks packs not to ship masks if they want its color features (RESEARCH.md, Open Question 4).
-  Evidence: Kvaesitso `AppFilterIconPackInstaller.kt`; Lawnchair `CustomIconPack.kt` (no handling); the Smart Launcher icon-pack docs; Lawnicons #4452; Notion Glass README (unthemed apps get its glass tile behind a scaled-down original icon).
-  Touches: both `appfilter.xml` copies (`<iconback>`, `<iconmask>`, `<scale factor="…"/>`); new `iconback_squircle` and `iconmask_squircle` drawables; `scripts/validate_appfilter.py`; the README launcher notes.
-  Acceptance:
-  - In Kvaesitso, an unmapped app renders inside the squircle back at the configured scale.
-  - Lawnchair's rendering is unchanged.
-  - The validator accepts the new tags.
-  Complexity: M
-
 - [ ] P2 — Add an iOS 27 era
   Why: iOS 27 shipped on 2026-09-14 with icons Apple calls "sharper and more defined". The newest era in the pack is iOS 26, and a paid competitor already markets "Liquid Glass 27".
   Evidence: Apple Newsroom (2026-09-14); WWDC26 session 102 ("a darkened edge along with brighter specular highlights", glass that "more effectively diffuses complex content behind it", refraction "selectively used"); WWDC26 session 8012 (Icon Composer specular, refraction and translucency controls); AppixoStudio "Liquid Glass 27" (AppGoblin).

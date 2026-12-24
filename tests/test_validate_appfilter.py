@@ -57,5 +57,47 @@ class DuplicateComponentTest(unittest.TestCase):
         self.assertEqual(errors, [])
 
 
+class FallbackTagTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.validator = load_validator()
+
+    def errors_for(self, tags: str) -> list[str]:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "appfilter.xml"
+            path.write_text(f"<resources>\n{tags}\n</resources>\n", encoding="utf-8")
+            errors: list[str] = []
+            self.validator._validate_appfilter(path, {"iconback_tile", "iconmask_squircle"}, errors)
+        return [error for error in errors if "<icon" in error or "<scale" in error or "scale>" in error]
+
+    def test_shipped_tags_pass(self) -> None:
+        errors = self.errors_for(
+            '<iconback img1="iconback_tile" />\n'
+            '<iconmask img1="iconmask_squircle" />\n'
+            '<scale factor="0.75" />'
+        )
+
+        self.assertEqual(errors, [])
+
+    def test_missing_image_fails(self) -> None:
+        errors = self.errors_for('<iconback img1="iconback_tile" img2="iconback_gone" />')
+
+        self.assertEqual(len(errors), 1)
+        self.assertIn("iconback_gone", errors[0])
+
+    def test_tag_without_an_image_fails(self) -> None:
+        self.assertEqual(len(self.errors_for("<iconupon />")), 1)
+
+    def test_scale_out_of_range_fails(self) -> None:
+        for factor in ("0", "1.5", "big"):
+            with self.subTest(factor=factor):
+                self.assertEqual(len(self.errors_for(f'<scale factor="{factor}" />')), 1)
+
+    def test_second_scale_fails(self) -> None:
+        errors = self.errors_for('<scale factor="0.75" />\n<scale factor="0.8" />')
+
+        self.assertEqual(len(errors), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
