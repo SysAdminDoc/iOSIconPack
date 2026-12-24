@@ -31,6 +31,8 @@ DEFAULT_OUTPUT = REPO_ROOT / "build/widget-catalog/iOSIconPack-widget-catalog.zi
 
 ERA_PREFIXES = {
     "ios18_": ("iOS 18", "iOS 18"),
+    "ios18dark_": ("iOS 18 Dark", "iOS 18 Dark"),
+    "ios18tint_": ("iOS 18 Tinted", "iOS 18 Tinted"),
     "ios17_": ("iOS 17", "iOS 17"),
     "ios16_": ("iOS 16", "iOS 16"),
     "ios15_": ("iOS 15", "iOS 15"),

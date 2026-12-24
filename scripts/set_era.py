@@ -51,6 +51,8 @@ ERA_PREFIXES: dict[str, str] = {
     "ios16": "ios16_",
     "ios17": "ios17_",
     "ios18": "ios18_",
+    "ios18dark": "ios18dark_",
+    "ios18tint": "ios18tint_",
     "ios26": "ios26_lg_",
     "ios27": "ios27_",
 }
@@ -61,6 +63,8 @@ ERA_DISPLAY: dict[str, str] = {
     "ios16": "iOS 16",
     "ios17": "iOS 17",
     "ios18": "iOS 18 (default)",
+    "ios18dark": "iOS 18 Dark",
+    "ios18tint": "iOS 18 Tinted",
     "ios26": "iOS 26 Liquid Glass",
     "ios27": "iOS 27",
 }

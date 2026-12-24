@@ -7037,6 +7037,2913 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18dark_amazon": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_amazon.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/amazon_1024.png",
+      "sha256": "bd2784b1f507466458be3519059c63273459f1c5f285467cb137945ac05b0b69",
+      "source_name": "amazon",
+      "source_query": "com.amazon.Amazon",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.amazon.Amazon&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_amazon.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_appstore": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_appstore.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/appstore_1024.png",
+      "sha256": "809b977ee12ce9954fe784180f56886dc125444c45b075233ce86f43f18a4d82",
+      "source_name": "appstore",
+      "source_query": "1108187803",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187803&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_appstore.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_calculator": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_calculator.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calculator_1024.png",
+      "sha256": "6d31ec44bd37a843dd63ddfe8b2316805f974bd8f1f7607296aade26fd1e7c2f",
+      "source_name": "calculator",
+      "source_query": "1069511488",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069511488&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_calculator.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_calendar": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_calendar.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_1024.png",
+      "sha256": "5136b227ff54bc0a1c69c23b941c9fb2655d12c74cc9485de0c8a399d1764847",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_calendar.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_camera": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_camera.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/camera_1024.png",
+      "sha256": "86f339b0fe7b0856fa8eeeb67693480eab4ac8f37ade87e3939b356173547881",
+      "source_name": "camera",
+      "source_query": "1584216193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584216193&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_camera.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_chrome": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_chrome.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/chrome_1024.png",
+      "sha256": "f151a6663052f3778bb6b6d99659bdbd461f03dfc9fdddad64f1f3c7876c107f",
+      "source_name": "chrome",
+      "source_query": "com.google.chrome.ios",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.chrome.ios&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_chrome.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_clock": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_clock.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/clock_1024.png",
+      "sha256": "6679b4208d3a4b9545e9956937057a8a3090926437aa5aec5f6ecaac2471d6ed",
+      "source_name": "clock",
+      "source_query": "1584215688",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584215688&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_clock.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_compass": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_compass.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/compass_1024.png",
+      "sha256": "c731b892ca1949b831eb39d60cca3c2ce07fa80f57974b0a480f84724929aae1",
+      "source_name": "compass",
+      "source_query": "1067456176",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1067456176&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_compass.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_discord": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_discord.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/discord_1024.png",
+      "sha256": "805d3442c45bd2f90f41f99bb91f88f69605e6ca11980d314e29f01fad00c21d",
+      "source_name": "discord",
+      "source_query": "com.hammerandchisel.discord",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.hammerandchisel.discord&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_discord.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_facebook": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_facebook.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/facebook_1024.png",
+      "sha256": "f3e101215c53595e62766161029e5ec7f748fa72792d90daaba72f681e6e33fc",
+      "source_name": "facebook",
+      "source_query": "com.facebook.Facebook",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.facebook.Facebook&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_facebook.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_facetime": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_facetime.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/facetime_1024.png",
+      "sha256": "b820c958ef4dfd5aa72abd21c002a6257f04fd9d9a0532b59bfffd5a3b9a8cd0",
+      "source_name": "facetime",
+      "source_query": "1110145091",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145091&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_facetime.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_files": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_files.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/files_1024.png",
+      "sha256": "6edbf98a45d1351e717bb0f731d17ad528091bcf9411f023d6f9633836873116",
+      "source_name": "files",
+      "source_query": "1232058109",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_files.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_gmail": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_gmail.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/gmail_1024.png",
+      "sha256": "9a5770c74900f338183206720442ea3e0b572634e51664e15ccad3af40af320f",
+      "source_name": "gmail",
+      "source_query": "com.google.Gmail",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Gmail&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_gmail.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_calendar": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_calendar.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_calendar_1024.png",
+      "sha256": "6028b24a395edfeda2760845180f49a9a26386e2610a43f187cc6099325980a5",
+      "source_name": "google_calendar",
+      "source_query": "com.google.calendar",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.calendar&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_calendar.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_classroom": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_classroom.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_classroom_1024.png",
+      "sha256": "86bb494185f25e40b9a46210dd0e0bbf4843ac9cb6a55f647503bf8fb4f3b8ed",
+      "source_name": "google_classroom",
+      "source_query": "com.google.Classroom",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Classroom&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_classroom.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_docs": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_docs.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_docs_1024.png",
+      "sha256": "993b37a8ae965c54243c9ed16f084cd5bd2cc6908bde80e1d438da046cf67b63",
+      "source_name": "google_docs",
+      "source_query": "com.google.Docs",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Docs&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_docs.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_drive": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_drive.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_drive_1024.png",
+      "sha256": "6f8ca680cbfc12aef2f6ffbb4b8619d62ce4bae1b0e12b54ea0c27c866c6eaf4",
+      "source_name": "google_drive",
+      "source_query": "com.google.Drive",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Drive&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_drive.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_keep": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_keep.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_keep_1024.png",
+      "sha256": "611de3c6118ad04e4ed877819dbd9b0e506452e22a42b0f4269f6fdc71d36447",
+      "source_name": "google_keep",
+      "source_query": "com.google.Keep",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Keep&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_keep.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_maps": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_maps.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_maps_1024.png",
+      "sha256": "240f040b7fdad5edf5616c169e555d24c1959e924cf9ba58a6a47c31903c79ef",
+      "source_name": "google_maps",
+      "source_query": "com.google.Maps",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Maps&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_maps.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_meet": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_meet.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_meet_1024.png",
+      "sha256": "2b806c2ea9fd7b637a267eb20d8595bb16c08307aa9220e189c683dfc9c8d948",
+      "source_name": "google_meet",
+      "source_query": "com.google.Tachyon",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Tachyon&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_meet.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_one": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_one.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_one_1024.png",
+      "sha256": "eb9ff4f11f41fd216ee051fd43d5652513aae7b0fe347a7fda3b99e9ba98d499",
+      "source_name": "google_one",
+      "source_query": "com.google.one",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.one&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_one.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_photos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_photos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_photos_1024.png",
+      "sha256": "0baded82a872b69437e0a900f9d153e2f165a3563ed280ef8194011130fbc54c",
+      "source_name": "google_photos",
+      "source_query": "com.google.photos",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.photos&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_photos.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_search": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_search.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_search_1024.png",
+      "sha256": "a1310e11e840884fed8542390b64714c2981a0c69378027a73fb5e23165b087e",
+      "source_name": "google_search",
+      "source_query": "com.google.GoogleMobile",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.GoogleMobile&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_search.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_sheets": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_sheets.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_sheets_1024.png",
+      "sha256": "5d2340a3c29466340bb203550d457ed242db6cdd1fa7440a9d6716d3f125132e",
+      "source_name": "google_sheets",
+      "source_query": "com.google.Sheets",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Sheets&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_sheets.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_slides": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_slides.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_slides_1024.png",
+      "sha256": "d52d6f1bf8d41c3e6c447aa8e67969128046b9802514a5de2d9bf386c852c09d",
+      "source_name": "google_slides",
+      "source_query": "com.google.Slides",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Slides&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_slides.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_google_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_google_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_translate_1024.png",
+      "sha256": "a00b251c8655c8f428173612bb9cc4004e3c7e921e5591332e2440bb0c26c26a",
+      "source_name": "google_translate",
+      "source_query": "com.google.Translate",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Translate&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_translate.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_health": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_health.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/health_1024.png",
+      "sha256": "bccb92080584e9fb7177dc8925ba34e93163858992a87b51e1332493495aca3f",
+      "source_name": "health",
+      "source_query": "1242545199",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1242545199&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_health.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_instagram": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_instagram.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/instagram_1024.png",
+      "sha256": "0c9f46b11e607bb236ccb7c11632b3621d81735af9511da899cf99f367fb34a9",
+      "source_name": "instagram",
+      "source_query": "com.burbn.instagram",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.burbn.instagram&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_instagram.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_mail": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_mail.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/mail_1024.png",
+      "sha256": "06ee5b6fd7dc29c5c238695500f113ca8553969760b8fa4daf25d09d3a74f7e0",
+      "source_name": "mail",
+      "source_query": "1108187098",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187098&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_mail.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_maps": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_maps.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/maps_1024.png",
+      "sha256": "4dd961b211f525abc51f29c36027fcc509d3876142359c91e19814cb53e81417",
+      "source_name": "maps",
+      "source_query": "915056765",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=915056765&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_maps.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_messages": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_messages.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/messages_1024.png",
+      "sha256": "c8680d4fe91221d6152187e9b70b0082abe7561e0357545f9ffd8d51a0f84004",
+      "source_name": "messages",
+      "source_query": "1146560473",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146560473&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_messages.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_music": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_music.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/music_1024.png",
+      "sha256": "987eaed7ab0bcd4476303aa2790eb97b49bef7ad628df2462e508b151b977645",
+      "source_name": "music",
+      "source_query": "1108187390",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187390&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_music.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_netflix": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_netflix.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/netflix_1024.png",
+      "sha256": "0a8103a55543b5a5e644da2486b61d18638e562dd847610e2e9016e9fc517b88",
+      "source_name": "netflix",
+      "source_query": "com.netflix.Netflix",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.netflix.Netflix&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_netflix.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_notes": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_notes.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/notes_1024.png",
+      "sha256": "159ff1196e57dbe45d32e3689f18160fca13a1ced1bfb7a8d7036fc42b83984a",
+      "source_name": "notes",
+      "source_query": "1110145109",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145109&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_notes.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_paypal": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_paypal.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/paypal_1024.png",
+      "sha256": "49123300ec0778a82f05d3fed17ca706e6f7f493fd09a619b96603d17f2340d1",
+      "source_name": "paypal",
+      "source_query": "com.yourcompany.PPClient",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.yourcompany.PPClient&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_paypal.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_phone": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_phone.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/phone_1024.png",
+      "sha256": "7f21f5bf1ca54599eb1d50382034959a328c577b83b826042e1839d368cc5ff5",
+      "source_name": "phone",
+      "source_query": "1146562108",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146562108&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_phone.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_photos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_photos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/photos_1024.png",
+      "sha256": "9bb74cdd947dc56ec098f229ba24954703cf3f69992f0cc013f8df16170eb5ce",
+      "source_name": "photos",
+      "source_query": "1584215428",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584215428&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_photos.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_pinterest": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_pinterest.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/pinterest_1024.png",
+      "sha256": "975f43df2b2e9e96521ea74f5ecfc5e8d7f8935c0b806e30792b7dfb08743cfc",
+      "source_name": "pinterest",
+      "source_query": "pinterest",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=pinterest&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_pinterest.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_reddit": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_reddit.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reddit_1024.png",
+      "sha256": "80688759756369a75764ed2969ea69882729e71db7fac8b021ae92ab5048dabe",
+      "source_name": "reddit",
+      "source_query": "com.reddit.Reddit",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_reddit.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_robinhood": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_robinhood.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/robinhood_1024.png",
+      "sha256": "f2489b9ec7b51b06730e6797db6299c7b55c15eebad7fb6e1c846cd383747555",
+      "source_name": "robinhood",
+      "source_query": "com.robinhood.release.Robinhood",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.robinhood.release.Robinhood&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_robinhood.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_safari": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_safari.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/safari_1024.png",
+      "sha256": "9fb58f5d187a913904390a848ff65ea9dc09978bcbbb22a03abb7716adbcf33b",
+      "source_name": "safari",
+      "source_query": "1146562112",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146562112&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_safari.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_settings": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_settings.webp",
+      "license_note": "Original artwork drawn by fetch_icons.py and released under the repository's MIT license.",
+      "provider": "fetch_icons.py generated art",
+      "raw_artifact": "icons_raw/settings_1024.png",
+      "sha256": "2e611947dd89dbe68efdf74810c918db0e04c073c0c55f78b3a91bc98ad8d9ed",
+      "source_name": "settings",
+      "source_query": "generated:settings",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/SysAdminDoc/iOSIconPack/blob/main/fetch_icons.py",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_settings.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_shazam": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_shazam.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/shazam_1024.png",
+      "sha256": "96fe8d066d229e57f7f262574866b7dee681941d77fb5cc9bac784d1320866af",
+      "source_name": "shazam",
+      "source_query": "com.shazam.Shazam",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.shazam.Shazam&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_shazam.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_slack": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_slack.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/slack_1024.png",
+      "sha256": "df389d784209456d509213a24f134c9cce6fe592360232ee20ef830a79284c27",
+      "source_name": "slack",
+      "source_query": "com.tinyspeck.chatlyio",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.tinyspeck.chatlyio&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_slack.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_snapchat": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_snapchat.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/snapchat_1024.png",
+      "sha256": "36e1f0c0e216c125cd1c7c6ce5348461224abdf99393b46075a525cdfa7c4542",
+      "source_name": "snapchat",
+      "source_query": "com.toyopagroup.picaboo",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.toyopagroup.picaboo&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_snapchat.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_spotify": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_spotify.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/spotify_1024.png",
+      "sha256": "1c4556fcd451b0fe08b901caafb1fbb01b22721657333c0c7ec7bafe10e676d3",
+      "source_name": "spotify",
+      "source_query": "com.spotify.client",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.spotify.client&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_spotify.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_strava": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_strava.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/strava_1024.png",
+      "sha256": "7d0ec2a3b87263912bdfe5a05fd813f9bf49f1135cdbbd8084e7ddc8961ec8c6",
+      "source_name": "strava",
+      "source_query": "com.strava.stravaride",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.strava.stravaride&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_strava.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_telegram": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_telegram.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/telegram_1024.png",
+      "sha256": "ec8039c26dce3a6b20344dd7a272c2658f4ceeb2df8df7743d5d563fdf218550",
+      "source_name": "telegram",
+      "source_query": "ph.telegra.Telegraph",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=ph.telegra.Telegraph&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_telegram.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_tiktok": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_tiktok.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tiktok_1024.png",
+      "sha256": "66866c17fd04be219f899563a25d50a00e695d932061cc7026279501e1fe4c2b",
+      "source_name": "tiktok",
+      "source_query": "com.zhiliaoapp.musically",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.zhiliaoapp.musically&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_tiktok.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_twitter": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_twitter.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/twitter_1024.png",
+      "sha256": "ef050b7fa1ef457c066e0bdb50cb990701a8426d0a40095fc296bb8a09c0abf1",
+      "source_name": "twitter",
+      "source_query": "com.atebits.Tweetie2",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.atebits.Tweetie2&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_twitter.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_uber": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_uber.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/uber_1024.png",
+      "sha256": "12302c0af7bbff0397500ac9e01e3a6bceca44431b319b8a6ae8d2e90a42c0b2",
+      "source_name": "uber",
+      "source_query": "com.ubercab.UberClient",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.ubercab.UberClient&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_uber.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_venmo": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_venmo.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/venmo_1024.png",
+      "sha256": "21993e485dd13680b966c1d13e872732da458bd0e8040006fb0d3584c8138bd3",
+      "source_name": "venmo",
+      "source_query": "net.kortina.labs.Venmo",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_venmo.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_wallet": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_wallet.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/wallet_1024.png",
+      "sha256": "c46f600b89d0020c01a2b1d78b2aa2a86091069ca100dbb353fc14da1c185b3a",
+      "source_name": "wallet",
+      "source_query": "1160481993",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1160481993&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_wallet.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_weather": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_weather.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/weather_1024.png",
+      "sha256": "f0b5434f7ce91b6cf4f708278d30ac77f0c51dafdde32a6c9bf74061a91e3b0f",
+      "source_name": "weather",
+      "source_query": "1069513131",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069513131&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_weather.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_whatsapp": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_whatsapp.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/whatsapp_1024.png",
+      "sha256": "82cffeb0ad361e82a426a2aa5be45be3e4e0a138f03cfbfda52a42d315699456",
+      "source_name": "whatsapp",
+      "source_query": "net.whatsapp.WhatsApp",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=net.whatsapp.WhatsApp&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_whatsapp.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_youtube": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_youtube.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/youtube_1024.png",
+      "sha256": "a40f31ecc02798987f80fde6cdad02748d5f1592c61d001b8ea465bc183da5bb",
+      "source_name": "youtube",
+      "source_query": "com.google.ios.youtube",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.ios.youtube&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_youtube.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_zoom": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_zoom.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/zoom_1024.png",
+      "sha256": "b285b199c11276ae1c9383c4794a68f5a1798ce4de8d1e2ce5f56016dae1aea5",
+      "source_name": "zoom",
+      "source_query": "us.zoom.videomeetings",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=us.zoom.videomeetings&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_zoom.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18tint_amazon": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_amazon.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/amazon_1024.png",
+      "sha256": "4125bfb7571fd4973425b92375acf3617df40dd4a0b98ba9c36a0f15209a71a6",
+      "source_name": "amazon",
+      "source_query": "com.amazon.Amazon",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.amazon.Amazon&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_amazon_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_appstore": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_appstore.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/appstore_1024.png",
+      "sha256": "9c587b4f7589172310f79dfb0b2db4f21ebb99ca43ba91e1222ae48d867c1449",
+      "source_name": "appstore",
+      "source_query": "1108187803",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187803&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_appstore_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_calculator": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_calculator.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calculator_1024.png",
+      "sha256": "9051c1e5533f16a95c6c9d3db863ecc0120aa783c55b161a88c4f627615aad7e",
+      "source_name": "calculator",
+      "source_query": "1069511488",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069511488&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_calculator_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_calendar": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_calendar.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_1024.png",
+      "sha256": "e4ecb28a91973d69f0f1d1030a8781465c69091d4504615c3566036f6ad2b5a2",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_calendar_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_camera": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_camera.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/camera_1024.png",
+      "sha256": "cbf590d9c0df814f65a684eb3beb91898dc0f09dfd5476f5e78a3b6271ad600f",
+      "source_name": "camera",
+      "source_query": "1584216193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584216193&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_camera_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_chrome": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_chrome.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/chrome_1024.png",
+      "sha256": "a70b9564547cce6b635d77a5430e47beba54e47e00c64b66aab32bbccbd9d487",
+      "source_name": "chrome",
+      "source_query": "com.google.chrome.ios",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.chrome.ios&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_chrome_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_clock": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_clock.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/clock_1024.png",
+      "sha256": "3d1562614461c7a1ec7ceef7d41b2ea4d3f61064e344d824966e81a3832c7bc9",
+      "source_name": "clock",
+      "source_query": "1584215688",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584215688&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_clock_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_compass": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_compass.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/compass_1024.png",
+      "sha256": "1adae67e030105be14c714413786bc380a793ff7d2a71382c2bdae1aea0729dd",
+      "source_name": "compass",
+      "source_query": "1067456176",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1067456176&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_compass_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_discord": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_discord.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/discord_1024.png",
+      "sha256": "fc1564a9cc9ca7b4d13db14647d236124f22fa9b745ff9873f8c46a0acf955c4",
+      "source_name": "discord",
+      "source_query": "com.hammerandchisel.discord",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.hammerandchisel.discord&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_discord_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_facebook": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_facebook.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/facebook_1024.png",
+      "sha256": "93f5e09d4be90f6995a87a2b5181d7cc3a5a2ca50e22c26ba959c23849b2fdb9",
+      "source_name": "facebook",
+      "source_query": "com.facebook.Facebook",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.facebook.Facebook&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_facebook_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_facetime": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_facetime.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/facetime_1024.png",
+      "sha256": "8f4f3d34a518df1622b486c827477c80bf96cf1be8ebd0d65e1344c479612105",
+      "source_name": "facetime",
+      "source_query": "1110145091",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145091&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_facetime_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_files": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_files.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/files_1024.png",
+      "sha256": "3095fc2e9865937b0a17ab4e59ad576be4d88503cb93caf87568809c77c57f14",
+      "source_name": "files",
+      "source_query": "1232058109",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_files_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_gmail": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_gmail.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/gmail_1024.png",
+      "sha256": "1c8cb64ed35692a9f9a075732c92d972933609d2bee4fa740c88dcdea8c45463",
+      "source_name": "gmail",
+      "source_query": "com.google.Gmail",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Gmail&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_gmail_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_calendar": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_calendar.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_calendar_1024.png",
+      "sha256": "e4ecb28a91973d69f0f1d1030a8781465c69091d4504615c3566036f6ad2b5a2",
+      "source_name": "google_calendar",
+      "source_query": "com.google.calendar",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.calendar&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_calendar_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_classroom": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_classroom.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_classroom_1024.png",
+      "sha256": "f6af06aeafe8ae3bf85430dfae072fe181333498ce498c9c6d3ca468dbd80a3f",
+      "source_name": "google_classroom",
+      "source_query": "com.google.Classroom",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Classroom&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_classroom_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_docs": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_docs.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_docs_1024.png",
+      "sha256": "0baced1e04dd853bc4acfa882fd7b20de673c616486ac8fffdb98c7f21086cb9",
+      "source_name": "google_docs",
+      "source_query": "com.google.Docs",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Docs&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_docs_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_drive": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_drive.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_drive_1024.png",
+      "sha256": "4b6084071b4f3822f5864adc83c171d63d6a70348867623f60232fae82799482",
+      "source_name": "google_drive",
+      "source_query": "com.google.Drive",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Drive&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_drive_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_keep": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_keep.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_keep_1024.png",
+      "sha256": "669a19800a901a02655a297447773c0c5e8a1084dddbc9f44e363f1d753792ad",
+      "source_name": "google_keep",
+      "source_query": "com.google.Keep",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Keep&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_keep_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_maps": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_maps.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_maps_1024.png",
+      "sha256": "f91be7c67cca9de080d44e41be105cb6fd9d2fd06009b96f9915d0ad2cef0dea",
+      "source_name": "google_maps",
+      "source_query": "com.google.Maps",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Maps&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_maps_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_meet": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_meet.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_meet_1024.png",
+      "sha256": "8f4f3d34a518df1622b486c827477c80bf96cf1be8ebd0d65e1344c479612105",
+      "source_name": "google_meet",
+      "source_query": "com.google.Tachyon",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Tachyon&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_meet_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_one": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_one.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_one_1024.png",
+      "sha256": "0932a1e1a7d4e0be85cf110b5467ecf33b7f4e45b16621ca376750cbe0a3b24b",
+      "source_name": "google_one",
+      "source_query": "com.google.one",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.one&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_one_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_photos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_photos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_photos_1024.png",
+      "sha256": "094e6cd9eafd9b4be80c586342c7bb5d3470fab5e6f373f837969406dff1c51e",
+      "source_name": "google_photos",
+      "source_query": "com.google.photos",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.photos&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_photos_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_search": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_search.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_search_1024.png",
+      "sha256": "2a32e307e4a9ecb6fa363b25e0699329edd6876a4282ffbfeaf288abee9793f5",
+      "source_name": "google_search",
+      "source_query": "com.google.GoogleMobile",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.GoogleMobile&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_search_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_sheets": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_sheets.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_sheets_1024.png",
+      "sha256": "828e80cdcf8d8af3e7f2d332be7ef10403c9bbb3f083728a98c23802c8ac9e51",
+      "source_name": "google_sheets",
+      "source_query": "com.google.Sheets",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Sheets&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_sheets_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_slides": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_slides.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_slides_1024.png",
+      "sha256": "7f19d16c73ed66bc6e28e7b56c4a04ebc9d18300bae99b30bd7959051677b1e2",
+      "source_name": "google_slides",
+      "source_query": "com.google.Slides",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Slides&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_slides_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_google_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_google_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_translate_1024.png",
+      "sha256": "c7a08ffc0673f3c1525426ca636cd87c9a6bb65b06e11a310c0f39c4bd8b08a7",
+      "source_name": "google_translate",
+      "source_query": "com.google.Translate",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Translate&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_google_translate_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_health": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_health.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/health_1024.png",
+      "sha256": "6f78b1b3b04b7274a2337e39889a098bb55e0b88ae6fbad5ba6022671cfa4359",
+      "source_name": "health",
+      "source_query": "1242545199",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1242545199&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_health_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_instagram": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_instagram.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/instagram_1024.png",
+      "sha256": "f6c7b15b9a46250ee5a2fe59c217deb45aca714e4d1c194e5221a8fb454c37f8",
+      "source_name": "instagram",
+      "source_query": "com.burbn.instagram",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.burbn.instagram&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_instagram_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_mail": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_mail.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/mail_1024.png",
+      "sha256": "6b1394c0a52eabb2ce7ab771d3690ce7105edbdcbbc631a5f4425fc6dbc1ae76",
+      "source_name": "mail",
+      "source_query": "1108187098",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187098&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_mail_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_maps": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_maps.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/maps_1024.png",
+      "sha256": "a5092750dffb00cbe8ea96319f3b396f77a7b6cc969433eeb5cafc7ff8efb9db",
+      "source_name": "maps",
+      "source_query": "915056765",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=915056765&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_maps_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_messages": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_messages.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/messages_1024.png",
+      "sha256": "7522c13f1559517dfc98efe13b951d65a191a305e6bf972bfc73c299588046fb",
+      "source_name": "messages",
+      "source_query": "1146560473",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146560473&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_messages_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_music": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_music.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/music_1024.png",
+      "sha256": "bbb7a026285dc502059304ff3648eb05572d53cd2193f721fdbcb680976ff0a7",
+      "source_name": "music",
+      "source_query": "1108187390",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187390&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_music_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_netflix": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_netflix.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/netflix_1024.png",
+      "sha256": "a32e60048e057585d3fa0788eaa53ca86d3f228f4fdf6480d7d54b9bed0c10d8",
+      "source_name": "netflix",
+      "source_query": "com.netflix.Netflix",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.netflix.Netflix&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_netflix_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_notes": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_notes.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/notes_1024.png",
+      "sha256": "294157252a6e4780511f5e1d74fbafd002005fbe22ae145a04c35b62e64137b7",
+      "source_name": "notes",
+      "source_query": "1110145109",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145109&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_notes_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_paypal": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_paypal.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/paypal_1024.png",
+      "sha256": "9e28c73c2bf9bab93f7c2c3e777d5e52f7abd1231ebacb4b86ebe742a3752434",
+      "source_name": "paypal",
+      "source_query": "com.yourcompany.PPClient",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.yourcompany.PPClient&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_paypal_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_phone": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_phone.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/phone_1024.png",
+      "sha256": "3b019aaa0ff5b3cdfc8fcfadd09f5c126c2dbdff94fcdc92b157e96dac5a88e2",
+      "source_name": "phone",
+      "source_query": "1146562108",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146562108&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_phone_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_photos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_photos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/photos_1024.png",
+      "sha256": "094e6cd9eafd9b4be80c586342c7bb5d3470fab5e6f373f837969406dff1c51e",
+      "source_name": "photos",
+      "source_query": "1584215428",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584215428&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_photos_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_pinterest": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_pinterest.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/pinterest_1024.png",
+      "sha256": "e2c9d4b52be530d32000c03dd020fd4d8a5bae02029833dbccfb6c4580e503d8",
+      "source_name": "pinterest",
+      "source_query": "pinterest",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=pinterest&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_pinterest_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_reddit": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_reddit.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reddit_1024.png",
+      "sha256": "43feb37a58b5d585bbe48466a321da4d0fcc5d16839a4542cdf34d976d6004fa",
+      "source_name": "reddit",
+      "source_query": "com.reddit.Reddit",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_reddit_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_robinhood": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_robinhood.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/robinhood_1024.png",
+      "sha256": "b54e3a4436ab35a6d82793cf89cbbf42ac8c7c10ce370acd703c8d52e12c64d5",
+      "source_name": "robinhood",
+      "source_query": "com.robinhood.release.Robinhood",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.robinhood.release.Robinhood&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_robinhood_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_safari": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_safari.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/safari_1024.png",
+      "sha256": "c18d86ce5795600e882cc29cc789a0735569e7a86b15c7dc137c28f5463d42c3",
+      "source_name": "safari",
+      "source_query": "1146562112",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146562112&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_safari_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_settings": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_settings.webp",
+      "license_note": "Original artwork drawn by fetch_icons.py and released under the repository's MIT license.",
+      "provider": "fetch_icons.py generated art",
+      "raw_artifact": "icons_raw/settings_1024.png",
+      "sha256": "6f9336cc0538b8761acc7bd4e7d058f2f09043276ce2152f54f791c52f1ec1bb",
+      "source_name": "settings",
+      "source_query": "generated:settings",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/SysAdminDoc/iOSIconPack/blob/main/fetch_icons.py",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_settings_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_shazam": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_shazam.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/shazam_1024.png",
+      "sha256": "a8eeb18da0508102faf90dfff02870ce485b37f5801ddd1d39568c6e383046b0",
+      "source_name": "shazam",
+      "source_query": "com.shazam.Shazam",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.shazam.Shazam&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_shazam_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_slack": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_slack.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/slack_1024.png",
+      "sha256": "fbbb14412a4272dc9a506591784876c5b97ddf3f82f3000bcabc3ea659bd8b9b",
+      "source_name": "slack",
+      "source_query": "com.tinyspeck.chatlyio",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.tinyspeck.chatlyio&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_slack_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_snapchat": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_snapchat.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/snapchat_1024.png",
+      "sha256": "53f40a4c51a1106fb7423d8f8bd6a1d8077730375eccf47fb55cc80fbcb4864f",
+      "source_name": "snapchat",
+      "source_query": "com.toyopagroup.picaboo",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.toyopagroup.picaboo&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_snapchat_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_spotify": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_spotify.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/spotify_1024.png",
+      "sha256": "cd00cc1b8d997052df10b567bff16aeca549fd465bcd8bdbd9433378d8bf2e5d",
+      "source_name": "spotify",
+      "source_query": "com.spotify.client",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.spotify.client&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_spotify_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_strava": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_strava.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/strava_1024.png",
+      "sha256": "5ffaaeca89384a1101f6f4dbc03003b8bdb15aaa4c1fa4ee1635d1189578b459",
+      "source_name": "strava",
+      "source_query": "com.strava.stravaride",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.strava.stravaride&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_strava_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_telegram": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_telegram.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/telegram_1024.png",
+      "sha256": "0786f1d7789bdbb7b5bbf61a2f7d5be4977520bc54183af3d4c0b9ccd672fa98",
+      "source_name": "telegram",
+      "source_query": "ph.telegra.Telegraph",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=ph.telegra.Telegraph&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_telegram_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_tiktok": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_tiktok.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tiktok_1024.png",
+      "sha256": "2d7dcd6fb9c6b5b97d733adbfb3023923d514669d68b2a9ca0fb3c1078349b7d",
+      "source_name": "tiktok",
+      "source_query": "com.zhiliaoapp.musically",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.zhiliaoapp.musically&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_tiktok_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_twitter": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_twitter.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/twitter_1024.png",
+      "sha256": "705d0264639844434548fe4826a99113c78e896c0ebbf0052fb87d20b127374b",
+      "source_name": "twitter",
+      "source_query": "com.atebits.Tweetie2",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.atebits.Tweetie2&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_twitter_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_uber": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_uber.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/uber_1024.png",
+      "sha256": "fd571722b3f4d5ce2f71c7cc1c4001ecbf7f8ac49236d9f4b9d3a1bb26c26a42",
+      "source_name": "uber",
+      "source_query": "com.ubercab.UberClient",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.ubercab.UberClient&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_uber_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_venmo": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_venmo.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/venmo_1024.png",
+      "sha256": "8ba53e4c15cbc5a29b13885a3a42bfadfb90f96bb9eeb6ecccaabb4e5f4c45a9",
+      "source_name": "venmo",
+      "source_query": "net.kortina.labs.Venmo",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_venmo_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_wallet": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_wallet.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/wallet_1024.png",
+      "sha256": "0c6af95a8c78273d0c1dea3aefc4d67156e69ceeaf0342d23f59e831184b7c16",
+      "source_name": "wallet",
+      "source_query": "1160481993",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1160481993&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_wallet_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_weather": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_weather.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/weather_1024.png",
+      "sha256": "1a392a90897d5fa53133c76ec1a78c8e7c50d2c5bd96232e26516f8965ecbe32",
+      "source_name": "weather",
+      "source_query": "1069513131",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069513131&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_weather_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_whatsapp": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_whatsapp.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/whatsapp_1024.png",
+      "sha256": "8013d05eed3b8b7b48bd94545b19953cbaedef5b21797d985bfb4d1a7d64c8ac",
+      "source_name": "whatsapp",
+      "source_query": "net.whatsapp.WhatsApp",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=net.whatsapp.WhatsApp&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_whatsapp_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_youtube": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_youtube.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/youtube_1024.png",
+      "sha256": "2b7fc20b054e42d6c8039029499062d4bb8479398237f8d4d4b88b65d68b8f7a",
+      "source_name": "youtube",
+      "source_query": "com.google.ios.youtube",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.ios.youtube&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_youtube_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_zoom": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_zoom.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/zoom_1024.png",
+      "sha256": "8f4f3d34a518df1622b486c827477c80bf96cf1be8ebd0d65e1344c479612105",
+      "source_name": "zoom",
+      "source_query": "us.zoom.videomeetings",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=us.zoom.videomeetings&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios18_zoom_mono.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios26_lg_amazon": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_amazon.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -10153,7 +13060,7 @@
       }
     }
   },
-  "entry_count": 456,
+  "entry_count": 570,
   "project": "iOSIconPack",
   "schema_version": 1
 }

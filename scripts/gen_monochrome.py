@@ -70,6 +70,8 @@ THEMED_TEMPLATE = """\
 ERA_PREFIXES = (
     "ios27_",
     "ios26_lg_",
+    "ios18dark_",
+    "ios18tint_",
     "ios18_",
     "ios17_",
     "ios16_",
@@ -83,6 +85,8 @@ THEMED_BACKGROUND_BY_PREFIX: dict[str, str] = {
     "ios16_": "ios16_themed_icon_background",
     "ios17_": "ios17_themed_icon_background",
     "ios18_": "ios18_themed_icon_background",
+    "ios18dark_": "ios18dark_themed_icon_background",
+    "ios18tint_": "ios18tint_themed_icon_background",
     "ios26_lg_": "ios26_liquid_glass_themed_icon_background",
     "ios27_": "ios27_themed_icon_background",
     "tp_": "third_party_themed_icon_background",

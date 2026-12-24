@@ -14,6 +14,13 @@ changes, open a Feature request issue first so we can agree on scope.
   fails on any PNG or lossy WebP left there.
 - **Liquid Glass variants**: `ios26_lg_{app}.webp`. The iOS 27 glass (`ios27_{app}.webp`)
   comes from the same raw art through `python3 fetch_icons.py --era ios27`.
+- **iOS 18 Dark and Tinted**: `ios18dark_{app}.webp` and `ios18tint_{app}.webp` are
+  drawn from the iOS 18 icon and its `ios18_{app}_mono.xml` glyph by
+  `python3 scripts/gen_appearances.py`, so don't edit them by hand. After you change
+  an iOS 18 icon or glyph, run it again, then `scripts/gen_monochrome.py`,
+  `scripts/gen_glyph_variants.py`, `scripts/icontool.py rebuild` and
+  `python3 fetch_icons.py --write-provenance`. `icontool.py check` fails while
+  either set is out of date.
 - **Third-party apps without an era assignment**: `tp_{app}.webp`.
 - **Calendar day art**: `ios18_calendar_1.webp` to `ios18_calendar_31.webp` are
   drawn from the Calendar icon by `python3 fetch_icons.py --calendar-days`.

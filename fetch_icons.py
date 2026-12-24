@@ -161,6 +161,14 @@ ERA_APP_VARIANTS = {
 ERAS = ("ios18", "ios17", "ios16", "ios15", "ios14")
 # Glass passes drawn over the App Store art instead of a plain color grade.
 GLASS_ERAS = ("ios26_lg", "ios27")
+# Apple's other home-screen appearances. scripts/gen_appearances.py draws them
+# from the iOS 18 art and its monochrome glyph; nothing is fetched for them.
+APPEARANCE_SETS: dict[str, str] = {
+    "ios18dark": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+    "ios18tint": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+}
+# Apple lets people pick the tint; the pack draws its tinted sets in this amber.
+APPEARANCE_TINT = (255, 204, 112)
 LIQUID_GLASS_SUBSET = set(APPLE_APP_IDS) | set(GENERATED_ICONS) | set(ERA_APP_VARIANTS)
 
 # Per-era color grade parameters applied to every resized icon.
@@ -1127,6 +1135,9 @@ def _split_drawable_name(drawable: str) -> tuple[str, str]:
         return "ios26_lg", drawable.removeprefix("ios26_lg_")
     if drawable.startswith("ios27_"):
         return "ios27", drawable.removeprefix("ios27_")
+    for appearance in APPEARANCE_SETS:
+        if drawable.startswith(f"{appearance}_"):
+            return appearance, drawable.removeprefix(f"{appearance}_")
     if drawable.startswith("tp_"):
         return "tp", drawable.removeprefix("tp_")
     for era in ERAS:
@@ -1167,6 +1178,16 @@ def _transform_record(era: str, name: str = "") -> dict[str, object]:
     }
     if era == "ios27":
         record["glass_variant"] = "iOS 27: darkened edge, brighter specular rim, stronger diffusion"
+    if era in APPEARANCE_SETS:
+        # Drawn from the shipped iOS 18 icon, which carries the iOS 18 grade.
+        record["color_grade"] = dict(zip(("saturation", "contrast", "brightness"), ERA_GRADES["ios18"]))
+        record["appearance"] = APPEARANCE_SETS[era]
+        record["drawn_by"] = "scripts/gen_appearances.py"
+        source = f"app/src/main/res/drawable-xxxhdpi/ios18_{name}{ICON_SUFFIX}"
+        if era == "ios18tint":
+            source = f"app/src/main/res/drawable/ios18_{name}_mono.xml"
+            record["tint"] = "#{:02X}{:02X}{:02X}".format(*APPEARANCE_TINT)
+        record["drawn_from"] = source
     day = _calendar_day(name)
     if day:
         record["calendar_day"] = day

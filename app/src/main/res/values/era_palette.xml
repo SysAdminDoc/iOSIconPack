@@ -7,6 +7,7 @@
     <color name="era_tint_ios18">#0A84FF</color>
     <color name="era_tint_ios26_liquid_glass">#B5E8FF</color>
     <color name="era_tint_third_party">#8E8E93</color>
+    <color name="appearance_dark_backdrop">#1C1C1E</color>
 
     <color name="era_container_ios14">#29FF9F0A</color>
     <color name="era_container_ios17">#2964D2FF</color>
@@ -18,6 +19,8 @@
     <color name="ios16_themed_icon_background">@color/era_tint_ios16</color>
     <color name="ios17_themed_icon_background">@color/era_tint_ios17</color>
     <color name="ios18_themed_icon_background">@color/era_tint_ios18</color>
+    <color name="ios18dark_themed_icon_background">@color/appearance_dark_backdrop</color>
+    <color name="ios18tint_themed_icon_background">@color/appearance_dark_backdrop</color>
     <color name="ios26_liquid_glass_themed_icon_background">@color/era_tint_ios26_liquid_glass</color>
     <color name="ios27_themed_icon_background">@color/era_tint_ios26_liquid_glass</color>
     <color name="third_party_themed_icon_background">@color/era_tint_third_party</color>

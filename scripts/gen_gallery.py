@@ -45,6 +45,8 @@ GITHUB_URL = "https://github.com/SysAdminDoc/iOSIconPack"
 
 ERA_COLOURS: dict[str, str] = {
     "iOS 18":                 "#58A6FF",
+    "iOS 18 Dark":            "#8B949E",
+    "iOS 18 Tinted":          "#FFCC70",
     "iOS 17":                 "#A78BFA",
     "iOS 16":                 "#34D399",
     "iOS 15":                 "#FBBF24",
@@ -56,6 +58,8 @@ ERA_COLOURS: dict[str, str] = {
 
 ERA_SHORT: dict[str, str] = {
     "iOS 18":                "18",
+    "iOS 18 Dark":           "18D",
+    "iOS 18 Tinted":         "18T",
     "iOS 17":                "17",
     "iOS 16":                "16",
     "iOS 15":                "15",
@@ -68,6 +72,8 @@ ERA_SHORT: dict[str, str] = {
 # Prefix → category title mapping (for comparison grid)
 PREFIX_TO_ERA: dict[str, str] = {
     "ios18_":    "iOS 18",
+    "ios18dark_": "iOS 18 Dark",
+    "ios18tint_": "iOS 18 Tinted",
     "ios17_":    "iOS 17",
     "ios16_":    "iOS 16",
     "ios15_":    "iOS 15",
@@ -81,6 +87,8 @@ COMPARE_ERAS: list[tuple[str, str]] = [
     ("ios16_",    "iOS 16"),
     ("ios17_",    "iOS 17"),
     ("ios18_",    "iOS 18"),
+    ("ios18dark_", "iOS 18 Dark"),
+    ("ios18tint_", "iOS 18 Tinted"),
     ("ios26_lg_", "iOS 26"),
     ("ios27_", "iOS 27"),
 ]
@@ -803,7 +811,7 @@ def _card_html(
     img_url = f"{RAW_BASE}/{name}{ICON_SUFFIX}"
     label  = (name
               .replace("ios14_", "").replace("ios15_", "").replace("ios16_", "")
-              .replace("ios17_", "").replace("ios18_", "").replace("ios26_lg_", "").replace("ios27_", "")
+              .replace("ios17_", "").replace("ios18dark_", "").replace("ios18tint_", "").replace("ios18_", "").replace("ios26_lg_", "").replace("ios27_", "")
               .replace("tp_", ""))
     era_slug = era.replace(" ", "-").replace(".", "").replace("/", "").replace("--", "-").lower()
     comp_str = f"×{comp_count}" if comp_count else ""
@@ -873,7 +881,7 @@ def _comparison_html() -> str:
     rows_html = "\n".join(rows)
     return f"""\
 <section id="compare-view" role="tabpanel" aria-labelledby="tab-compare" hidden>
-  <p class="compare-note">Every app with era variants, side by side. iOS 18 uses each app's current App Store art and iOS 14 to 17 are color variations of it, so they differ in tone more than shape. iOS 26 Liquid Glass adds a frosted glass finish.</p>
+  <p class="compare-note">Every app with era variants, side by side. iOS 18 uses each app's current App Store art and iOS 14 to 17 are color variations of it, so they differ in tone more than shape. iOS 18 Dark and Tinted are the looks iOS 18 added to the home screen, and iOS 26 Liquid Glass adds a frosted glass finish.</p>
   <div class="cmp-scroll">
     <table class="cmp-table">
       <caption class="sr-only">Icon artwork comparison by iOS era</caption>

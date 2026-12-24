@@ -142,7 +142,9 @@ TINT_WALLPAPER_SIMULATIONS: tuple[tuple[str, str, str, str, str], ...] = (
     ("light-neutral", "light", "neutral", "#42474E", "#E1E2E8"),
     ("dark-neutral", "dark", "neutral", "#C4C6CF", "#2F3037"),
 )
-ICON_QUALITY_ERAS: tuple[str, ...] = ("ios14", "ios15", "ios16", "ios17", "ios18", "ios26_lg", "ios27")
+ICON_QUALITY_ERAS: tuple[str, ...] = (
+    "ios14", "ios15", "ios16", "ios17", "ios18", "ios18dark", "ios18tint", "ios26_lg", "ios27",
+)
 ICON_QUALITY_SOURCE_MIN_PX = 512
 ICON_QUALITY_WEAK_CONTRAST_RATIO = 1.35
 ICON_QUALITY_LOW_ALPHA_COVERAGE = 0.28
@@ -383,6 +385,8 @@ COVERAGE_GAP_PUBLIC_SOURCES: tuple[dict[str, str], ...] = (
 ERA_PREFIXES: tuple[str, ...] = (
     "ios27_",
     "ios26_lg_",
+    "ios18dark_",
+    "ios18tint_",
     "ios18_",
     "ios17_",
     "ios16_",
@@ -393,6 +397,8 @@ ERA_PREFIXES: tuple[str, ...] = (
 
 ERA_CATEGORY: dict[str, str] = {
     "ios18_": "iOS 18",
+    "ios18dark_": "iOS 18 Dark",
+    "ios18tint_": "iOS 18 Tinted",
     "ios17_": "iOS 17",
     "ios16_": "iOS 16",
     "ios15_": "iOS 15",
@@ -405,6 +411,8 @@ ERA_CATEGORY: dict[str, str] = {
 # Canonical order in drawable.xml — used when creating a missing category.
 CATEGORY_ORDER: list[str] = [
     "iOS 18",
+    "iOS 18 Dark",
+    "iOS 18 Tinted",
     "iOS 17",
     "iOS 16",
     "iOS 15",
@@ -443,6 +451,8 @@ _DYNAMIC_LINE_RE = re.compile(r"^\s*<(?:calendar|dynamic-clock)\b[^>]*/>\s*$")
 
 ERA_ARRAY_NAMES: dict[str, str] = {
     "iOS 18": "ios18",
+    "iOS 18 Dark": "ios18_dark",
+    "iOS 18 Tinted": "ios18_tinted",
     "iOS 17": "ios17",
     "iOS 16": "ios16",
     "iOS 15": "ios15",
@@ -1187,7 +1197,7 @@ def _sync_icon_pack_xml(drawable_content: str) -> None:
     }
 
     filter_names = [
-        "all", "ios18", "ios17", "ios16", "ios15", "ios14",
+        "all", "ios18", "ios18_dark", "ios18_tinted", "ios17", "ios16", "ios15", "ios14",
         "ios26_liquid_glass", "ios27", "glyph", "system", "google", "social",
         "media", "productivity",
     ]
@@ -5129,11 +5139,12 @@ def cmd_check(args: argparse.Namespace) -> int:  # noqa: ARG001
         result = subprocess.run([sys.executable, str(wallpapers), "--check"])
         if result.returncode != 0:
             rc = result.returncode
-    fallback = REPO_ROOT / "scripts" / "gen_fallback_icons.py"
-    if fallback.exists():
-        result = subprocess.run([sys.executable, str(fallback), "--check"])
-        if result.returncode != 0:
-            rc = result.returncode
+    for generator in ("gen_fallback_icons.py", "gen_appearances.py"):
+        script = REPO_ROOT / "scripts" / generator
+        if script.exists():
+            result = subprocess.run([sys.executable, str(script), "--check"])
+            if result.returncode != 0:
+                rc = result.returncode
     preview_rc = cmd_preview_regression(
         argparse.Namespace(
             baseline=str(PREVIEW_REGRESSION_BASELINE),
@@ -6396,6 +6407,8 @@ def cmd_stats(args: argparse.Namespace) -> int:  # noqa: ARG001
         "ios16_":    "iOS 16",
         "ios17_":    "iOS 17",
         "ios18_":    "iOS 18",
+        "ios18dark_": "iOS 18 Dark",
+        "ios18tint_": "iOS 18 Tinted",
         "ios26_lg_": "iOS 26 Liquid Glass",
         "ios27_": "iOS 27",
         "tp_":       "Third Party",

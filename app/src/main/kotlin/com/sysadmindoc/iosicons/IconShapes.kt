@@ -13,6 +13,8 @@ enum class IconShape { SQUIRCLE, CIRCLE, ROUNDED, SQUARE, TEARDROP }
 /** Eras shown in the shape preview, in dashboard order, matched by drawable-name prefix. */
 enum class PreviewEra(val prefix: String, val label: String) {
     IOS18("ios18_", "iOS 18"),
+    IOS18_DARK("ios18dark_", "iOS 18 Dark"),
+    IOS18_TINTED("ios18tint_", "iOS 18 Tinted"),
     IOS17("ios17_", "iOS 17"),
     IOS16("ios16_", "iOS 16"),
     IOS15("ios15_", "iOS 15"),

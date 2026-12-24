@@ -17,6 +17,8 @@ ANDROID_NS = f"{{{ANDROID_URI}}}"
 SOURCE_PREFIXES = (
     "ios27_",
     "ios26_lg_",
+    "ios18dark_",
+    "ios18tint_",
     "ios18_",
     "ios17_",
     "ios16_",

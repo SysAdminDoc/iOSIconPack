@@ -6,22 +6,6 @@ Actionable work only. Completed work is recorded in CHANGELOG.md. Operator-gated
 
 Evidence for every item is in RESEARCH.md (2026-12-24).
 
-### P2
-
-- [ ] P2 — Add iOS 18 Dark and iOS 18 Tinted appearance sets
-  Why: Apple documents dark and tinted as the iOS 18 home-screen appearances, and they would make the eras visibly distinct (the current grades differ by 1–3%). Arcticons users ask for separate day and night variants (#3770).
-  Evidence:
-  - HIG app icons (change log 2024-06-10).
-  - Xcode "Configuring your app icon": "Provide your tinted app icon as a grayscale image. Provide your dark app icon with a transparent background".
-  - Arcticons #3770.
-  Touches: new `scripts/gen_appearances.py`. Tinted renders the existing `*_mono` glyph in the tint color on a dark squircle. Dark puts the segmented foreground over Apple's dark backdrop. Also touches both `drawable.xml` copies (categories "iOS 18 Dark" and "iOS 18 Tinted"), `icon_pack.xml` filters, the gallery, provenance and the preview baseline. Depends on the WebP item.
-  Acceptance:
-  - Two categories with 57 icons each appear in the dashboard and gallery.
-  - Each set's mean delta against iOS 18 default is at least 10%.
-  - `preview-regression` and `preflight` pass.
-  Complexity: L
-  State: prototype only. `.claude/pending/appearance-sets-gen_appearances.py` renders Dark (43.56% from iOS 18) and Tinted (53.76%). The Dark key needs one more tweak. Each set adds about 2.1 MB of WebP, so measure the APK after each one.
-
 ### P3
 
 - [ ] P3 — Add Gradle dependency verification metadata
@@ -44,11 +28,11 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   Complexity: L
 
 - [ ] P3 — Add iOS 26 Clear and Tinted appearance sets
-  Why: the HIG lists six iOS 26 appearances (default, dark, clear light, clear dark, tinted light, tinted dark), and the pack ships only default. WWDC25 says a single "mono" master drives clear and tinted, and the pack already has 367 `*_mono` vectors.
+  Why: the HIG lists six iOS 26 appearances (default, dark, clear light, clear dark, tinted light, tinted dark), and the pack ships only default. WWDC25 says a single "mono" master drives clear and tinted, and the pack already has a `*_mono` vector for every icon.
   Evidence: HIG app icons spec table; WWDC25 sessions 220 and 361.
-  Touches: `scripts/gen_appearances.py` (from the iOS 18 Dark and Tinted item); both `drawable.xml` copies; `icon_pack.xml`; the gallery; provenance. Depends on that item and on the WebP item.
+  Touches: `scripts/gen_appearances.py` (add the two sets to its `RENDERERS` and to `fetch_icons.APPEARANCE_SETS`); the era tables the iOS 18 sets were added to; both `drawable.xml` copies; `icon_pack.xml`; the gallery; provenance; the preview baseline.
   Acceptance:
   - "iOS 26 Clear" and "iOS 26 Tinted" categories with 57 icons each appear in the dashboard and gallery.
   - `preflight` passes within budget.
   Complexity: L
-  State: prototype renders exist in the same generator as the iOS 18 sets above. Budget is the limit: iOS 27 plus all four sets come close to the 13 MiB cap.
+  State: the iOS 26 renderers (`render_ios26_clear`, `render_ios26_tinted`, `_glass_rim`) are in the prototype at `.claude/pending/appearance-sets-gen_appearances.py`; `scripts/gen_appearances.py` already has the vector rasterizer they use. Measure the APK after adding them against the 13 MiB cap.

@@ -53,6 +53,7 @@ class IconShapesTest {
         val catalog = listOf(
             "ios18_safari", "ios18_settings", "ios17_safari", "ios26_lg_safari",
             "glyph_ios18_safari", "ios18_settings", "tp_spotify", "ios18_google_maps", "ios27_safari",
+            "ios18dark_safari", "ios18tint_safari",
         )
         assertEquals(
             listOf("ios18_safari", "ios18_settings", "ios18_google_maps"),
@@ -60,6 +61,8 @@ class IconShapesTest {
         )
         assertEquals(listOf("ios26_lg_safari"), PreviewCatalog.iconsFor(PreviewEra.IOS26, catalog))
         assertEquals(listOf("ios27_safari"), PreviewCatalog.iconsFor(PreviewEra.IOS27, catalog))
+        assertEquals(listOf("ios18dark_safari"), PreviewCatalog.iconsFor(PreviewEra.IOS18_DARK, catalog))
+        assertEquals(listOf("ios18tint_safari"), PreviewCatalog.iconsFor(PreviewEra.IOS18_TINTED, catalog))
     }
 
     @Test

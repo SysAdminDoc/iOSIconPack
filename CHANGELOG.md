@@ -5,12 +5,12 @@ All notable changes to iOSIconPack will be documented in this file.
 ## Unreleased
 
 ### Added
+- iOS 18 Dark and iOS 18 Tinted, two more sets of 57 icons in the looks iOS 18 added to the home screen. Dark puts each app's art on a near-black tile, with white marks taking the tile's color and Calendar's and Clock's black digits turning white. Tinted draws the app's glyph in amber on dark. Each set gets its own category, gallery tab and shape preview, with monochrome, themed and glyph versions like the eras.
 - An iOS 27 era: 57 icons with the glass iOS 27 brought, which has a darker edge, a brighter rim and more blur behind the art than iOS 26 Liquid Glass. It gets its own category, gallery tab and shape preview, with monochrome, themed and glyph versions like the other eras.
 - Apps the pack has no icon for now sit at three-quarter size on a light tile in Kvaesitso, cropped to a squircle, so they line up with the pack's icons instead of showing as bare circles. Lawnchair ignores the tile and shows them as before.
 - An instrumented test taps the Preview Icon Shapes, Compare With Your Apps and Lawnchair cards the way you do, and fails if one opens a browser or app picker. Run it on an emulator with `./gradlew connectedDebugAndroidTest`, or add `--device` to `icontool.py preflight`.
 
 ### Fixed
-- `icontool.py rebuild` keeps `drawable.xml` tidy when it adds a category. It used to leave a line of spaces before the new category and strip the indent from the one after it, which is how the Glyph category lost its indent.
 - The Lawnchair card now tells you to force-stop Lawnchair after you update the pack. Lawnchair keeps the icon list it read before the update until it restarts, even if you pick the pack again, so new icons and the live Clock didn't show.
 - The Apply Icons button and the Apply tab's Lawnchair entry now open Lawnchair's apply screen. They used to show "Lawnchair does not support applying icons directly", because they sent the apply request that only Lawnchair 11 and older answer.
 - `icontool.py dependency-audit` now sees a `PIL.ImageMath` import that spans lines. It had called Pillow advisory GHSA-rr9w-vmjp-9cg9 unreachable while `fetch_icons.py` imported ImageMath that way. `fetch_icons.py` now does the same pixel arithmetic without ImageMath, with identical output, so the advisory is unreachable again.
