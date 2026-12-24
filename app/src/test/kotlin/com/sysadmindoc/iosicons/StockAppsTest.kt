@@ -35,7 +35,7 @@ class StockAppsTest {
     fun xiaomiStockAppsAreCovered() {
         val expected = mapOf(
             "com.android.contacts/com.android.contacts.activities.TwelveKeyDialer" to "ios18_phone",
-            "com.android.deskclock/com.android.deskclock.DeskClockTabActivity" to "ios18_clock",
+            "com.android.deskclock/com.android.deskclock.DeskClockTabActivity" to "ios18_clock_dynamic",
             "com.android.calendar/com.android.calendar.AllInOneActivity" to "ios18_calendar",
             "com.miui.weather2/com.miui.weather2.ActivityWeatherMain" to "ios18_weather",
             "com.android.fileexplorer/com.android.fileexplorer.FileExplorerTabActivity" to "ios18_files",
