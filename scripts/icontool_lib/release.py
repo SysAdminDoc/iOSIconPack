@@ -126,7 +126,6 @@ FDROID_MISSING_METADATA_ALLOWLIST: dict[str, str] = {
     "com.google.auto.value:auto-value-annotations:1.6.2": "buildscript-only AGP/Kotlin transitive; not packaged in the APK runtime graph.",
     "com.google.guava:failureaccess:1.0.2": "buildscript-only Gradle/AGP transitive; not packaged in the APK runtime graph.",
     "com.google.guava:guava:33.4.0-jre": "buildscript-only Gradle/AGP transitive; not packaged in the APK runtime graph.",
-    "com.google.guava:listenablefuture:1.0": "buildscript-only Gradle/AGP transitive; not packaged in the APK runtime graph.",
     "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava": "buildscript-only dependency-resolution placeholder; not packaged in the APK runtime graph.",
     "com.google.jimfs:jimfs:1.1": "buildscript-only Gradle/AGP transitive; not packaged in the APK runtime graph.",
     "com.google.protobuf:protobuf-java-util:3.25.5": "buildscript-only AGP/protobuf transitive; not packaged in the APK runtime graph.",
