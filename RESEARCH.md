@@ -21,7 +21,7 @@ Top opportunities, in priority order:
 2. **Make the copy match the APK.** Cover the bundled proprietary libraries, unique mapping counts, the artwork license boundary and how era variants are made.
 3. **Expose the 367 monochrome layers to Lawnchair** through `res/xml/grayscale_icon_map.xml` and the `app.lawnchair.icons.THEMED_ICON` action.
 4. **Rewrite the icon-request form.** All 4 requests filed so far were unusable.
-5. **Harden the build.** Move Gradle 8.13 (EOL, inside several 2026 advisories) to 8.14.9 with a checksum and a JitPack content filter. Raise the Pillow floor to 13.0.0. Move Kotlin to 2.4.20 or later with Blueprint 2.6.0.
+5. **Harden the build.** Move Gradle 8.13 (EOL, inside three 2026 advisories) to 8.14.9 with a checksum and a JitPack content filter. Raise the Pillow floor to 13.0.0. Move Kotlin to 2.4.20 or later with Blueprint 2.6.0.
 6. **Add an instrumented test that taps the home cards.** The `am start`-based check let a broken card ship in six tags.
 7. **Measure era distinctness, then free about 2 MiB** with lossless WebP.
 8. **Add an iOS 27 era and iOS 18 Dark and Tinted sets.**
@@ -41,7 +41,7 @@ Top opportunities, in priority order:
   - Non-technical Android users who want an iOS look and sideload from GitHub or Obtainium.
   - Launcher tinkerers on Lawnchair, Nova, Kvaesitso or Samsung Theme Park.
   - A single maintainer who runs everything locally (no CI, by repo rule).
-- **Platforms**: Android 8+ (minSdk 26, target 36). A GitHub Pages gallery lives in `docs/`. There are no Play or F-Droid listings; draft metadata sits in `fdroid/` and `fastlane/`.
+- **Platforms**: Android 8+ (minSdk 26, target 36). A GitHub Pages gallery lives in `docs/`. Distribution is GitHub Releases and Obtainium only, by owner rule (no stores). Store-style metadata still sits in `fdroid/` and `fastlane/`.
 - **Data flows**
   - Art: `fetch_icons.py` queries the iTunes Lookup API by exact bundle ID, writes `icons_raw/`, applies a Pillow grade and the Liquid Glass pass, then outputs `drawable-xxxhdpi/` plus `app/src/main/assets/icon_provenance.json`.
   - Resources: `icontool.py rebuild` regenerates `appfilter.xml`, `drawable.xml`, `appmap.xml` and `icon_pack.xml`.
@@ -50,30 +50,30 @@ Top opportunities, in priority order:
 
 ## Competitive Landscape
 
-- **Arcticons** (line icons, 16k+, on F-Droid). Learn from its request pipeline: `Icon-Request-Dashboard/email_parser.py` turns emailed requests into `requests.txt`, and `Crowdsource_Appfilter` merges other packs' appfilters. Learn also from its Play/FOSS flavor split on `candybar-foss`. Avoid: paid queue-jumping, which clashes with the free, no-IAP positioning.
+- **Arcticons** (line icons, 16k+). Learn from its request pipeline: `Icon-Request-Dashboard/email_parser.py` turns emailed requests into `requests.txt`, and `Crowdsource_Appfilter` merges other packs' appfilters. Avoid: paid queue-jumping, which clashes with the free, no-IAP positioning.
 - **Lawnicons** (monochrome, Lawnchair team). Learn: it is the reference *themed icon source* for Lawnchair (grayscale map plus the `org.icontheme.*` categories in its manifest), `lint_icons.py` canvas checks, and a request dashboard. Avoid: confusing the two projects' tools, since its tool is also named `icontool.py`. Also avoid a custom Compose dashboard; it costs far more than staying on Blueprint.
-- **Delta Icons** (14,606 icons as of v2.23.0-beta.2, 2026-12-20). Learn: `gplay`/`foss`/`fossdc` flavors, the last of which carries a dynamic clock, and `process_emails.py` request processing. Avoid: copying its GitHub Actions automation, because this repo bans CI. Run the same scripts locally.
+- **Delta Icons** (14,606 icons as of v2.23.0-beta.2, 2026-12-20). Learn: its `fossdc` build carries a dynamic clock, and `process_emails.py` processes emailed requests. Avoid: copying its GitHub Actions automation, because this repo bans CI. Run the same scripts locally.
 - **Notion Glass** (`lyfiiu/notion-glass-icons`, v1.1.3 on 2026-12-23, 20,747 icons). It is the first OSS liquid-glass rival. Learn:
   - It generates its glass tile with `tools/make_glass.py`.
   - Its in-app Request tab scans installed apps, then opens a prefilled GitHub issue or exports a ZIP.
   - It ships 282 dynamic calendar components and falls back to a dateless icon on static theme engines such as Theme Park.
   - Unthemed apps get the glass tile behind a scaled-down original icon.
   - Avoid: nothing yet.
-- **Stellar_Studios "iOS 26 - icon pack"** (Play, 573K installs, ad-supported). Learn: there is real demand at roughly 40× this pack's downloads, and its listing bundles clock widgets. Avoid: ads, and Apple names in titles (see Rejected Ideas).
+- **Stellar_Studios "iOS 26 - icon pack"** (Play, 573K installs, ad-supported). Learn: there is real demand at roughly 40× this pack's downloads, and its listing bundles clock widgets. Avoid: ads.
 - **AppixoStudio "Liquid Glass 27"** and **Eatos "iPear 18"** (paid, Play). Learn: Liquid Glass 27 already markets iOS 27, while this pack stops at iOS 26. iPear 18 keeps "iOS" and "Apple" out of its name. Avoid: paywalled wallpapers and requests.
-- **One4Studio and Icon Pack Studio**. Learn: One4Studio publishes launcher setup guides; the Samsung card links one. Icon Pack Studio ships a Play build and a separate sideload APK. Avoid: Pro-gated features.
+- **One4Studio**. Learn: it publishes launcher setup guides; the Samsung card links one. Avoid: Pro-gated features.
 - **Pixel Launcher** (Android 16 QPR2 forces themed icons onto apps that don't supply one; on-device AI icon styles since 2026-03). Learn: hand-drawn monochrome glyphs beat filtered auto-theming on quality. Avoid: pitching "uniform look", which Pixel now gives away free. It still has no third-party pack support.
-- **CandyBar vs Blueprint dashboards**. Learn: CandyBar has a maintained FOSS fork (`Donnnno/candybar-foss`). Blueprint has none, and it closed "Make license checks allow F-Droid installations" as Wont Fix (#108, opened 2018-07-24). Avoid: forking Blueprint.
+- **CandyBar vs Blueprint dashboards**. Learn: CandyBar has a maintained FOSS fork (`Donnnno/candybar-foss`); Blueprint has none. Avoid: forking Blueprint.
 - **OFlow and Kyant0/AndroidLiquidGlass** (live Liquid Glass rendering). Learn: rendering parameters for a preview screen. Avoid: OFlow depends on root (LSPosed).
 
 ## Reported Issues
 
-Tracker as of 2026-12-24: 4 issues, all icon requests; 0 PRs ever; 42 stars, 7 forks. Discussions are enabled (`has_discussions: true` in the REST API), which contradicts the CLAUDE.md note. Thread content couldn't be read without auth (**Needs live validation**).
+Tracker as of 2026-12-24: 4 issues, all icon requests; 0 PRs ever; 42 stars, 7 forks. Discussions are enabled but empty (0 threads); the repo's local working notes still say they are off.
 
 - **#3, open, filed 2026-11-30** — Settings, with the note "Make the settings app actually look like the ios 26 icon". Traced to two causes:
   - v1.2.6 shipped Apple's Shortcuts art as Settings. This is fixed on master by `_render_settings_art` in `fetch_icons.py` (commit `039ddd5`, 2026-11-30) but not released.
   - Only `com.android.settings/com.android.settings.Settings` is mapped. The Xiaomi (`MainSettings`), Huawei (`HWSettings`) and OPPO (`OppoSettings`) launch activities are absent from `appfilter.xml`. All three exist in Arcticons' public appfilter.
-  - An untracked `app/src/test/kotlin/.../StockAppsTest.kt` on the maintainer's machine already asserts these mappings and would fail today. **Verified.**
+  - An untracked `app/src/test/kotlin/.../StockAppsTest.kt` on the maintainer's machine already asserts these mappings, which commit `0b3eae1` lacks. **Verified.**
 - **#4, open, filed 2026-12-07** — Settings, iOS 18. It was filed a week after the art fix landed, so it comes from users still on v1.2.6. Same causes as #3.
 - **#1, closed 2026-12-11** — "Apl", package "Anaf", no Play link. The reporter never answered the maintainer's request for one.
 - **#2, closed 2026-12-11** — package "appfilter.xml". The maintainer linked the appfilter and asked which app was meant; no answer.
@@ -117,15 +117,13 @@ Tracker as of 2026-12-24: 4 issues, all icon requests; 0 PRs ever; 42 stars, 7 f
 - **Legal exposure of the art.**
   - Every provenance entry says the source URL "is provenance metadata, not a license grant".
   - Apple's archived iTunes Search API documentation allows promotional content, app icons included, "only to promote store content and not for entertainment purposes". Apple's guidelines for third parties prohibit using an "Apple-owned graphic symbol, logo, or icon".
-  - Apple got Themer pulled from Play in 2014 over its icons.
+  - Apple has acted on iOS-lookalike icons before: its 2014 copyright complaint got the Themer app taken down.
   - The README presents the repo as MIT without an asset carve-out.
-- **Recovery and rollback.**
-  - Android developer verification goes global in 2027. Registering an open-source app ties the package to the signing certificate SHA-256, so losing `IOSICONS_KEYSTORE_PATH` would mean losing the package identity.
-  - Users can't roll back an icon era in the launcher if drawable names are removed. Launchers store per-app picks as pack plus drawable name (**Likely**). Any era consolidation must keep the old drawable names as aliases.
+- **Recovery and rollback.** Users can't roll back an icon era in the launcher if drawable names are removed. Launchers store per-app picks as pack plus drawable name (**Likely**). Any era consolidation must keep the old drawable names as aliases.
 
 ## Architecture Assessment
 
-- **Themed layers are dead weight today** (**Verified**).
+- **Themed layers are dead weight in v1.2.6** (**Verified**).
   - `*_mono` and `*_themed` (734 files) are not referenced by `appfilter.xml`, `appmap.xml`, `theme_resources.xml` or `drawable.xml`. They only survive shrinking because of `res/raw/com_sysadmindoc_iosicons_keep.xml`.
   - Lawnchair takes monochrome icons from a pack only through `res/xml/grayscale_icon_map.xml` (`LawnchairIconProvider.kt`) plus the discovery action `app.lawnchair.icons.THEMED_ICON` (`res/values/config.xml`).
   - Kvaesitso reads grayscale maps only from an allowlist of three packages.
@@ -153,15 +151,8 @@ Tracker as of 2026-12-24: 4 issues, all icon requests; 0 PRs ever; 42 stars, 7 f
 ## Rejected Ideas
 
 - **Per-app era picker in the dashboard.** Launchers read the pack's compiled XML (confirmed in Lawnchair `CustomIconPack.kt` and Kvaesitso `AppFilterIconPackInstaller.kt`). Keep it dropped. Source: `Roadmap_Blocked.md`.
-- **F-Droid submission with the current art.**
-  - The Inclusion Policy requires "necessary trademark and copyright permissions".
-  - The Non-Free Assets anti-feature is described for art under a restrictive license (NC or ND), which App Store art is not (**Likely**, my reading).
-  - On the F-Droid forum (2025-08-11), a pack built from Google's weather icons was told: "presumably dumped from the proprietary Google apps/website? This won't pass inclusion criteria."
-  - It would also need billing and GMS removed ("strictly forbidden").
-  - Sources: f-droid.org Inclusion_Policy and Anti-Features; the F-Droid forum Google Weather Icons thread.
-- **Google Play listing with the current art.** The Play IP policy forbids "fan art indistinguishable from the original"; Apple got Themer pulled from Play in 2014. Sources: Play IP policy, Android Police 2014-02-10.
-- **IzzyOnDroid.** "there should be no proprietary components", and billing isn't essential to an icon pack. Revisit only after a billing-free build exists. Source: IzzyOnDroid AppInclusionPolicy.
-- **Forking Blueprint or moving to CandyBar-FOSS to reach F-Droid.** XL effort, and F-Droid stays blocked by the art anyway. Source: Blueprint #108 (Wont Fix); Arcticons `app/build.gradle`, whose non-Play flavors build on `candybar-foss`.
+- **Store listings and developer registration.** Owner rule: distribution is GitHub Releases and direct sideload only. Nothing in ROADMAP.md derives from app stores or Android developer verification, and none should be added.
+- **Forking Blueprint or moving to CandyBar-FOSS to drop the billing code.** XL effort. Try the dependency-exclusion spike (P3) first.
 - **Custom Compose dashboard (Lawnicons-style).** XL. Blueprint's open tracker shows one bug (#340) and no Android 14–17 breakage.
 - **Pixel Launcher apply card.** There is still no third-party pack support. Sources: Android Authority 2026-04-15, axolauncher 2026-10-30.
 - **Historically accurate iOS 14–17 art.** There is no licensed source, and it would compound the legal exposure. Prefer Apple's documented appearance modes.
@@ -187,7 +178,6 @@ Dashboards and dependencies
 - https://api.github.com/repos/jahirfiquitiva/Blueprint/releases?per_page=2
 - https://raw.githubusercontent.com/jahirfiquitiva/Blueprint/sample/app/src/main/res/values/icon_pack.xml
 - https://github.com/jahirfiquitiva/Blueprint/issues/340
-- https://github.com/jahirfiquitiva/Blueprint/issues/108
 - https://repo1.maven.org/maven2/dev/jahir/Blueprint/2.6.0/Blueprint-2.6.0.pom
 - https://repo1.maven.org/maven2/dev/jahir/Kuper/2.7.0/Kuper-2.7.0.pom
 - https://repo1.maven.org/maven2/dev/jahir/Frames/3.8.0/Frames-3.8.0.pom
@@ -201,7 +191,6 @@ Competitors and request tooling
 - https://raw.githubusercontent.com/Arcticons-Team/Icon-Request-Dashboard/main/README.md
 - https://raw.githubusercontent.com/Arcticons-Team/Crowdsource_Appfilter/main/README.md
 - https://raw.githubusercontent.com/Arcticons-Team/Arcticons/main/newicons/appfilter.xml
-- https://raw.githubusercontent.com/Arcticons-Team/Arcticons/main/app/build.gradle
 - https://github.com/LawnchairLauncher/lawnicons
 - https://github.com/LawnchairLauncher/lawnicons/issues/4452
 - https://raw.githubusercontent.com/LawnchairLauncher/lawnicons/develop/app/src/main/AndroidManifest.xml
@@ -215,7 +204,6 @@ Competitors and request tooling
 - https://appgoblin.info/apps/com.liquid.glass.pro
 - https://appgoblin.info/apps/com.eatos.ipux
 - https://appgoblin.info/apps/one4studio.iconpack.aresarctic
-- https://www.iconpackstudio.com/
 - https://github.com/Kostubet/OFlow
 - https://github.com/Kyant0/AndroidLiquidGlass
 
@@ -239,10 +227,6 @@ Launchers and Android platform
 - https://news.ycombinator.com/item?id=46686655
 - https://www.one4studio.com/blog/custom-packs-samsung-oneui
 - https://github.com/stbenjam/HyperIcons
-- https://developer.android.com/developer-verification
-- https://developer.android.com/developer-verification/guides/faq
-- https://developer.android.com/developer-verification/guides/open-source-app-registration
-- https://developer.android.com/developer-verification/guides/limited-distribution
 
 Apple design
 - https://developer.apple.com/tutorials/data/design/human-interface-guidelines/app-icons.json
@@ -261,13 +245,7 @@ Apple design
 Policy and legal
 - https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html
 - https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/index.html
-- https://support.google.com/googleplay/android-developer/answer/9888072
 - https://www.androidpolice.com/2014/02/10/apple-copyright-complaint-gets-themer-pulled-from-google-play-might-not-be-back-for-a-few-weeks/
-- https://f-droid.org/docs/Inclusion_Policy/
-- https://f-droid.org/docs/Anti-Features/
-- https://forum.f-droid.org/t/google-weather-icons-v4-pack-open-source-icon-pack-for-breezy-weather/33056
-- https://izzyondroid.org/docs/general/AppInclusionPolicy/
-- https://gitlab.com/fdroid/fdroidserver/-/raw/master/fdroidserver/scanner.py
 - https://etip.exodus-privacy.eu.org/trackers/3bc11db6-499b-441b-84c4-5266063229c1
 
 Build, dependencies and security
@@ -299,6 +277,6 @@ Build, dependencies and security
    - Option A: keep iOS 14–17 as color-graded variants and say so.
    - Option B: retire them and use their space (about 3.7 MiB of PNG) for distinct appearance sets: iOS 27, and iOS 18 Dark and Tinted.
    - This decides the order of the P2 appearance items. Retiring them needs drawable-name aliases so users' saved per-app picks survive.
-2. **Art legality, long term.** Should the pack stay GitHub-only with App Store artwork, or invest in redrawn Apple first-party icons? Redrawn art is the only path to a Play or F-Droid flavor.
-3. **Developer verification.** Will the maintainer register `com.sysadmindoc.iosicons` (cert `dba1aa88…fdd8`) before the 2027 global rollout? Full distribution costs $25 and needs government ID. A limited-distribution account exists for developers who won't provide ID, and there is an open-source registration flow. Unregistered apps will need each user's one-time advanced flow or ADB.
+2. **Art legality, long term.** Should the pack keep shipping App Store-derived artwork, or invest in redrawn first-party icons? Redrawn art is the only way to remove the takedown exposure described under Security.
+3. **`icon-request` label.** The request form names a label that doesn't exist on the repo, so every request arrives unlabeled. Create the label (a GitHub write, the maintainer's call) or drop it from the form?
 4. **Fallback masking.** Kvaesitso honors `iconback`/`iconmask`, but Smart Launcher's docs say a pack "must not provide … any mask, back, overlay, scalefactor" if it wants Smart Launcher's color features. Is the trade-off acceptable?

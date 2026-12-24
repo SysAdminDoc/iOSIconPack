@@ -15,7 +15,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   Acceptance:
   - The `lawnchair` target first tries `app.lawnchair.APPLY_ICONS` with `setPackage("app.lawnchair")` and extra `packageName`. It falls back to the legacy action only for `ch.deletescape.lawnchair`.
   - A unit test asserts the action, package and extra.
-  - On an emulator with Lawnchair 16 Beta 1, tapping the card opens Lawnchair's apply dialog with no Play fallback.
+  - On an emulator with Lawnchair 16 Beta 1, tapping the card opens Lawnchair's apply dialog with no Play fallback. Use the emulator only: Lawnchair is the live launcher on the maintainer's phone, so a tap there really applies the pack.
   Complexity: S
 
 - [ ] P0 — Map the OEM Settings and Xiaomi stock-app launch activities, and land `StockAppsTest`
@@ -41,7 +41,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - `buildSrc/src/main/java/MyApp.kt` (versionCode 19, versionName 1.2.7), `CHANGELOG.md`, `app/src/main/res/xml/changelog.xml`.
   - `README.md` badge and APK name, `fastlane/metadata/android/en-US/`, `fdroid/metadata/com.sysadmindoc.iosicons.yml`.
   - `docs/release-channel.json` (via `release-channel-check --write-status`).
-  - The `## Current State` heading in CLAUDE.md and the `Roadmap_Blocked.md` heading (both checked by `release-check`).
+  - The `## Current State` heading in the local working notes and the `Roadmap_Blocked.md` heading (both checked by `release-check`).
   Depends on: the two P0 items above.
   Acceptance:
   - `python scripts/icontool.py preflight` passes.
@@ -87,7 +87,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - Every published count equals the unique component count that `icontool.py stats` prints.
   Complexity: S
 
-- [ ] P1 — State the artwork license boundary in the README and store copy
+- [ ] P1 — State the artwork license boundary in the README and app description
   Why: the README says "Released under the MIT License" with no carve-out. Yet every provenance entry says the source URL "is provenance metadata, not a license grant". Apple's archived iTunes Search API documentation also allows app icons "only to promote store content".
   Evidence: `app/src/main/assets/icon_provenance.json` `license_note`; Apple's guidelines for third parties; the archived iTunes Search API documentation on developer.apple.com.
   Touches: `README.md` (License, Credits), `CONTRIBUTING.md` (provenance section), `fastlane/metadata/android/en-US/full_description.txt`.
@@ -102,6 +102,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - The form leads with "use the Request tab in the app".
   - It requires either a Play Store URL or a "system app" choice plus phone brand and model.
   - `adb` moves to an optional field.
+  - The form no longer names a label that is missing from the repo (RESEARCH.md, Open Question 3).
   - `request-audit` parses a fixture of the new form and places a system-app request with brand and model in its own bucket.
   - The existing intake tests pass.
   Complexity: S
@@ -116,7 +117,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - `gradle/wrapper/gradle-wrapper.properties`: `distributionUrl` 8.14.9 and `distributionSha256Sum=a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`.
   - `gradle/wrapper/gradle-wrapper.jar`: expected SHA-256 `ad16bca46cb71bb5887c546860d93992aeee35c1fdaf4a242b0a612375d937e0`.
   - `gradlew`, `gradlew.bat`.
-  - A JitPack `content { includeGroup(...) }` filter in each `repositories` block that declares `jitpack.io` (`build.gradle`, `buildSrc/build.gradle.kts`). List the six groups in `FDROID_JITPACK_EXCEPTIONS` (`scripts/icontool.py`): `com.github.LeonardoSM04`, `com.github.MikeOrtiz`, `com.github.jahirfiquitiva`, `com.github.javiersantos`, `com.github.sarsamurmu` and `com.jahirfiquitiva`.
+  - A JitPack `content { includeGroup(...) }` filter in each `repositories` block that declares `jitpack.io` (`build.gradle`, `buildSrc/build.gradle.kts`). List the six groups in `FDROID_JITPACK_EXCEPTIONS` (`scripts/icontool.py`): `com.github.LeonardoSM04`, `com.github.MikeOrtiz`, `com.github.jahirfiquitiva`, `com.github.javiersantos`, `com.github.sarsamurmu` and `com.jahirfiquitiva`. `com.github.fondesa:kpermissions` resolves from Maven Central, so it needs no entry.
   Acceptance:
   - `./gradlew --version` reports 8.14.9.
   - A wrong checksum fails the wrapper download.
@@ -145,7 +146,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
 
 - [ ] P1 — Add an instrumented test that taps every home card
   Why: home-card links went to a browser picker for six tags, because the cards were verified with `am start` instead of a tap. None of the static gates exercise Blueprint's `HomeFragment` → Frames `openLink` path.
-  Evidence: CLAUDE.md Learned (2026-11-30, the `PackLinks` fix); commit `67699e4`; tags v1.2.1–v1.2.6 contain `4da75c9`.
+  Evidence: the 2026-11-30 `PackLinks` entry in the local working notes; commit `67699e4`; tags v1.2.1–v1.2.6 contain `4da75c9`.
   Touches: new `app/src/androidTest/kotlin/com/sysadmindoc/iosicons/HomeCardsTest.kt` (UiAutomator); `app/build.gradle` (`testInstrumentationRunner`, `androidTestImplementation`); an optional device stage in `scripts/icontool.py preflight`.
   Acceptance: `./gradlew :app:connectedDebugAndroidTest` on an API 35 or 36 emulator taps "Preview Icon Shapes", "Compare With Your Apps" and the Lawnchair apply card. It asserts that the resumed activity is never a `ResolverActivity` or browser, and the test fails when `MainActivity.startActivity` unwrapping is disabled.
   Complexity: M
@@ -244,7 +245,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   Complexity: M
 
 - [ ] P2 — Add an iOS 27 era
-  Why: iOS 27 shipped on 2026-09-14 with icons Apple calls "sharper and more defined". The newest era in the pack is iOS 26, and a Play competitor already markets "Liquid Glass 27".
+  Why: iOS 27 shipped on 2026-09-14 with icons Apple calls "sharper and more defined". The newest era in the pack is iOS 26, and a paid competitor already markets "Liquid Glass 27".
   Evidence: Apple Newsroom (2026-09-14); WWDC26 session 102 ("a darkened edge along with brighter specular highlights", glass that "more effectively diffuses complex content behind it", refraction "selectively used"); WWDC26 session 8012 (Icon Composer specular, refraction and translucency controls); AppixoStudio "Liquid Glass 27" (AppGoblin).
   Touches: `fetch_icons.py` (an `--era ios27` pass derived from `ios26_lg`, with a darkened edge, a brighter specular rim and stronger diffusion of the artwork behind the glass); both `drawable.xml` copies; `app/src/main/res/values/icon_pack.xml`; `scripts/set_era.py`, `scripts/gen_gallery.py`, `scripts/gen_monochrome.py` and `scripts/gen_glyph_variants.py`; provenance; the preview baseline. Depends on the WebP item, or on the era decision (Open Question 1).
   Acceptance:
@@ -254,7 +255,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   Complexity: M
 
 - [ ] P2 — Add iOS 18 Dark and iOS 18 Tinted appearance sets
-  Why: Apple documents dark and tinted as the iOS 18 home-screen appearances, and they would make the eras visibly distinct (today's grades differ by 1–3%). Arcticons users ask for separate day and night variants (#3770).
+  Why: Apple documents dark and tinted as the iOS 18 home-screen appearances, and they would make the eras visibly distinct (the current grades differ by 1–3%). Arcticons users ask for separate day and night variants (#3770).
   Evidence:
   - HIG app icons (change log 2024-06-10).
   - Xcode "Configuring your app icon": "Provide your tinted app icon as a grayscale image. Provide your dark app icon with a transparent background".
@@ -306,7 +307,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   Complexity: M
 
 - [ ] P3 — Add Gradle dependency verification metadata
-  Why: the build resolves from JitPack, where anyone can publish under `com.github.*`. Gradle fixed silent repository fall-through (GHSA-j5m7-59rp-24f5), but nothing pins artifact checksums today.
+  Why: the build resolves from JitPack, where anyone can publish under `com.github.*`. Gradle fixed silent repository fall-through (GHSA-j5m7-59rp-24f5), but nothing pins artifact checksums.
   Evidence: `build.gradle` repositories; the GHSA-j5m7-59rp-24f5 advisory page; the Gradle 8.14.9 dependency verification guide (`gradle --write-verification-metadata sha256 help`); Gradle's "Securing the Build Tool" page.
   Touches: new `gradle/verification-metadata.xml` (via `--write-verification-metadata sha256`); `CONTRIBUTING.md` (how to refresh it).
   Acceptance:
@@ -315,8 +316,8 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   Complexity: M
 
 - [ ] P3 — Spike: build without billing, the licensing library, PiracyChecker and GMS
-  Why: removing those libraries would make the privacy copy literally true and shrink the APK. It is also the prerequisite for any IzzyOnDroid listing. Frames 3.8.0 still declares `billing-ktx` and PiracyChecker.
-  Evidence: apkanalyzer package list; the Frames 3.8.0 POM; the billing 8.3.0 POM (brings datatransport and play-services); IzzyOnDroid inclusion policy ("no proprietary components").
+  Why: removing those libraries would make the privacy copy literally true and shrink the APK. Frames 3.8.0 still declares `billing-ktx` and PiracyChecker, so a dashboard upgrade won't remove them.
+  Evidence: apkanalyzer package list; the Frames 3.8.0 POM; the billing 8.3.0 POM (brings datatransport and play-services).
   Touches: `app/build.gradle` (`exclude group: 'com.android.billingclient'` and `'com.github.javiersantos'`); `app/proguard-rules.pro`; possibly no-op shim classes under `app/src/main/kotlin`; the manifest `tools:node="remove"` for the billing `<queries>` and any inherited permissions found unused.
   Acceptance: a written result in RESEARCH.md, one of two outcomes:
   - The spike APK contains no `com.android.billingclient`, `com.google.android.gms` or `piracychecker` classes, and the dashboard, icons, apply, request and wallpaper flows all run on the emulator.
@@ -326,7 +327,7 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
 - [ ] P3 — Split `scripts/icontool.py` into a package
   Why: one 6,437-line file holds 28 subcommands, so validators, network audits and generators share module state and are hard to test in isolation.
   Evidence: `scripts/icontool.py` line count; `tests/` imports.
-  Touches: new `scripts/icontool/` package (`cli.py`, `appfilter.py`, `release.py`, `audits.py`, `requests.py`); `scripts/icontool.py` becomes a thin entry point; the `tests/*`.
+  Touches: new `scripts/icontool_lib/` package (`cli.py`, `appfilter.py`, `release.py`, `audits.py`, `requests.py`); `scripts/icontool.py` becomes a thin entry point; the `tests/*`. Don't name the package `icontool`: a package directory would shadow `icontool.py` on import.
   Acceptance:
   - `python scripts/icontool.py --help` lists the same subcommands.
   - `python -m pytest tests` and `icontool.py check` pass unchanged.
