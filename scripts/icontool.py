@@ -6151,6 +6151,15 @@ PREFLIGHT_DEFAULT_TASKS = ("test", "lintRelease", "assembleRelease")
 PREFLIGHT_DEVICE_TASK = "connectedDebugAndroidTest"
 
 
+def _preflight_release_apk(version_name: str) -> Path:
+    """The release APK preflight sizes. Without a keystore, as in a fresh clone, AGP
+    names it -release-unsigned.apk; when both names exist the newer one is this build's."""
+    signed = _default_release_apk(version_name)
+    unsigned = signed.with_name(signed.name.replace("-release.apk", "-release-unsigned.apk"))
+    built = [path for path in (signed, unsigned) if path.exists()]
+    return max(built, key=lambda path: path.stat().st_mtime) if built else signed
+
+
 def _preflight_gradle_tasks(args: argparse.Namespace) -> list[str]:
     tasks = list(args.gradle_task or PREFLIGHT_DEFAULT_TASKS)
     if getattr(args, "device", False) and PREFLIGHT_DEVICE_TASK not in tasks:
@@ -6183,7 +6192,7 @@ def cmd_preflight(args: argparse.Namespace) -> int:
             print(f"  - {error}", file=sys.stderr)
         return 1
 
-    apk = _repo_relative_path(args.apk) if args.apk else _default_release_apk(version_name)
+    apk = _repo_relative_path(args.apk) if args.apk else _preflight_release_apk(version_name)
     if not apk.exists():
         print(f"preflight: release APK not found: {_display_path(apk)}", file=sys.stderr)
         return 1

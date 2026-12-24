@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import importlib.util
+import os
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -48,6 +50,50 @@ class PreflightGradleTasksTest(unittest.TestCase):
         self.assertEqual(
             self.tasks("--gradle-task", "connectedDebugAndroidTest", "--device"),
             ["connectedDebugAndroidTest"],
+        )
+
+
+class PreflightReleaseApkTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.icontool = load_icontool()
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.saved_root = self.icontool.REPO_ROOT
+        self.icontool.REPO_ROOT = Path(self.tmp.name)
+        self.addCleanup(setattr, self.icontool, "REPO_ROOT", self.saved_root)
+        self.out = Path(self.tmp.name) / "app/build/outputs/apk/release"
+        self.out.mkdir(parents=True)
+
+    def apk(self, suffix: str, mtime: int) -> Path:
+        path = self.out / f"com.sysadmindoc.iosicons-1.2.7-{suffix}.apk"
+        path.write_bytes(b"apk")
+        os.utime(path, (mtime, mtime))
+        return path
+
+    def test_unsigned_build_is_sized(self) -> None:
+        unsigned = self.apk("release-unsigned", 1_000)
+
+        self.assertEqual(self.icontool._preflight_release_apk("1.2.7"), unsigned)
+
+    def test_newer_of_two_builds_wins(self) -> None:
+        self.apk("release", 1_000)
+        unsigned = self.apk("release-unsigned", 2_000)
+
+        self.assertEqual(self.icontool._preflight_release_apk("1.2.7"), unsigned)
+
+    def test_signed_build_is_sized(self) -> None:
+        signed = self.apk("release", 2_000)
+        self.apk("release-unsigned", 1_000)
+
+        self.assertEqual(self.icontool._preflight_release_apk("1.2.7"), signed)
+
+    def test_missing_build_names_the_signed_path(self) -> None:
+        self.assertEqual(
+            self.icontool._preflight_release_apk("1.2.7").name,
+            "com.sysadmindoc.iosicons-1.2.7-release.apk",
         )
 
 
