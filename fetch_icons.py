@@ -57,7 +57,7 @@ from xml.etree import ElementTree as ET
 
 try:
     from PIL import (
-        Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageMath, ImageOps,
+        Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps,
     )
 except ImportError:
     sys.stderr.write(
@@ -567,6 +567,14 @@ IOS27_RIM_WIDTH = 0.018
 IOS27_RIM_ALPHA = (70, 255)     # rim alpha across the light axis, then along it
 
 
+def _normalized(spread: Image.Image, weight: Image.Image) -> Image.Image:
+    """spread * 255 / weight per pixel, rounded down and capped at 255: the blurred
+    art divided by how much of the blur fell inside the squircle."""
+    return Image.frombytes("L", spread.size, bytes(
+        min(s * 255 // max(w, 1), 255) for s, w in zip(spread.tobytes(), weight.tobytes())
+    ))
+
+
 def _diffused_backdrop(base: Image.Image, size: int) -> Image.Image:
     """Blur only the art inside the squircle (a normalized blur), so the
     white corners App Store art keeps outside its tile never bleed in."""
@@ -577,13 +585,7 @@ def _diffused_backdrop(base: Image.Image, size: int) -> Image.Image:
     channels = []
     for channel in base.convert("RGB").split():
         spread = ImageChops.multiply(channel, inside).filter(ImageFilter.GaussianBlur(radius))
-        channels.append(ImageMath.lambda_eval(
-            lambda e: e["convert"](
-                e["min"](e["float"](e["s"]) * 255 / e["max"](e["float"](e["w"]), 1), 255), "L"
-            ),
-            s=spread,
-            w=weight,
-        ))
+        channels.append(_normalized(spread, weight))
     return Image.merge("RGB", channels).convert("RGBA")
 
 
@@ -1017,9 +1019,14 @@ def _clock_row_shading(img: Image.Image, clean: Image.Image) -> list[Image.Image
 def _shifted(src: Image.Image, src_shading: list[Image.Image],
              shading: list[Image.Image]) -> Image.Image:
     """*src* moved onto the shading of the spot it fills: src - its shading + the target's."""
+    # to_shade - from_shade is added where it is positive and taken away where it is
+    # negative, so only the final sum is clipped to 0..255, the same as computing
+    # band - from_shade + to_shade unclipped and clipping once.
     bands = [
-        ImageMath.lambda_eval(lambda e: e["s"] - e["a"] + e["b"],
-                              s=band, a=from_shade, b=to_shade).convert("L")
+        ImageChops.subtract(
+            ImageChops.add(band, ImageChops.subtract(to_shade, from_shade)),
+            ImageChops.subtract(from_shade, to_shade),
+        )
         for band, from_shade, to_shade in zip(src.convert("RGB").split(), src_shading, shading)
     ]
     return Image.merge("RGB", bands)

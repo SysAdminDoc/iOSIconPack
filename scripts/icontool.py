@@ -236,7 +236,9 @@ UNREACHABLE_ADVISORIES: dict[str, dict[str, dict[str, str]]] = {
     "pillow": {
         "GHSA-rr9w-vmjp-9cg9": {
             "reason": "ImageMath integer division crash; no repo script uses PIL.ImageMath",
-            "uses": r"^\s*(?:from\s+PIL\s+import\s+[^#\n]*\bImageMath\b|import\s+PIL\.ImageMath\b|from\s+PIL\.ImageMath\s+import\b)",
+            # The parenthesized form spans lines: fetch_icons.py imported ImageMath that way
+            # for months while this pattern only read single-line imports.
+            "uses": r"^\s*(?:from\s+PIL\s+import\s+(?:\([^)]*?\bImageMath\b|[^#\n(]*\bImageMath\b)|import\s+PIL\.ImageMath\b|from\s+PIL\.ImageMath\s+import\b)",
         },
     },
 }

@@ -60,6 +60,27 @@ class DependencyAuditHelpersTest(unittest.TestCase):
             self.assertEqual(reachable, ["GHSA-rr9w-vmjp-9cg9"])
             self.assertEqual(unreachable, [])
 
+    def test_parenthesized_import_makes_the_pillow_advisory_reachable(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            user = Path(tmp) / "user.py"
+            user.write_text(
+                "try:\n    from PIL import (\n        Image, ImageChops, ImageMath,\n    )\n"
+                "except ImportError:\n    pass\n",
+                encoding="utf-8",
+            )
+            unrelated = Path(tmp) / "unrelated.py"
+            unrelated.write_text("from PIL import (\n    Image,\n)\nImageMath = None\n", encoding="utf-8")
+
+            reachable, _ = self.icontool._split_unreachable_advisories(
+                "pillow", ["GHSA-rr9w-vmjp-9cg9"], [user]
+            )
+            self.assertEqual(reachable, ["GHSA-rr9w-vmjp-9cg9"])
+
+            reachable, _ = self.icontool._split_unreachable_advisories(
+                "pillow", ["GHSA-rr9w-vmjp-9cg9"], [unrelated]
+            )
+            self.assertEqual(reachable, [])
+
     def test_gradle_wrapper_version_parses_distribution_url(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             properties = Path(tmp) / "gradle-wrapper.properties"

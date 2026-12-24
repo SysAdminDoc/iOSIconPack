@@ -12,6 +12,7 @@ All notable changes to iOSIconPack will be documented in this file.
 ### Fixed
 - The Lawnchair card now tells you to force-stop Lawnchair after you update the pack. Lawnchair keeps the icon list it read before the update until it restarts, even if you pick the pack again, so new icons and the live Clock didn't show.
 - The Apply Icons button and the Apply tab's Lawnchair entry now open Lawnchair's apply screen. They used to show "Lawnchair does not support applying icons directly", because they sent the apply request that only Lawnchair 11 and older answer.
+- `icontool.py dependency-audit` now sees a `PIL.ImageMath` import that spans lines. It had called Pillow advisory GHSA-rr9w-vmjp-9cg9 unreachable while `fetch_icons.py` imported ImageMath that way. `fetch_icons.py` now does the same pixel arithmetic without ImageMath, with identical output, so the advisory is unreachable again.
 - `icontool.py preflight` no longer fails with "release APK not found" in a clone without a keystore. Gradle names that build `-release-unsigned.apk`, and preflight now sizes it.
 - The home screen no longer shows Share and Rate. Both pointed at a Google Play page the pack doesn't have, since it ships only through GitHub Releases.
 

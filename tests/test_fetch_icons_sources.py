@@ -238,5 +238,35 @@ class Ios27GlassTest(unittest.TestCase):
         self.assertGreater(spread, self.luma(self.glass, beside) / self.luma(self.glass, stripe))
 
 
+class PixelArithmeticTest(unittest.TestCase):
+    """The glass and clock passes divide and shift bands without PIL.ImageMath."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.fetch = load_fetch_icons()
+
+    @staticmethod
+    def band(values: list[int]) -> Image.Image:
+        return Image.frombytes("L", (len(values), 1), bytes(values))
+
+    def test_normalized_divides_rounds_down_and_caps(self) -> None:
+        spread = self.band([128, 10, 0, 100, 255])
+        weight = self.band([255, 0, 0, 200, 254])
+
+        out = self.fetch._normalized(spread, weight)
+
+        self.assertEqual(list(out.tobytes()), [128, 255, 0, 127, 255])
+
+    def test_shifted_clips_only_the_sum(self) -> None:
+        src = Image.merge("RGB", [self.band([10, 250, 100])] * 3)
+        from_shade = [self.band([50, 10, 100])] * 3
+        to_shade = [self.band([60, 30, 0])] * 3
+
+        out = self.fetch._shifted(src, from_shade, to_shade)
+
+        # 10-50+60 = 20 (an early clip at 0 would give 60), 250-10+30 = 270 -> 255, 100-100+0 = 0
+        self.assertEqual(list(out.getchannel("R").tobytes()), [20, 255, 0])
+
+
 if __name__ == "__main__":
     unittest.main()
