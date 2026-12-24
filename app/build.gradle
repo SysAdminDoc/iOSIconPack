@@ -118,7 +118,7 @@ android {
             // Icon-pack drawables are resolved dynamically from appfilter/drawable XML.
             // Keep rules live in res/raw/com_sysadmindoc_iosicons_keep.xml.
             shrinkResources = true
-            proguardFiles 'proguard-android-optimize.txt', 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 
