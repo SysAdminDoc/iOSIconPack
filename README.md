@@ -52,6 +52,7 @@
 - **Broad app coverage.** 687 component mappings connect the artwork to common Android apps and system tools.
 - **Android themed icons.** Every catalog icon includes a monochrome vector and a transparent glyph variant. In Lawnchair you can pick the pack as the themed icon source, so mapped apps get its glyphs when themed icons are on.
 - **A calendar that shows the date.** In Lawnchair, Nova and Kvaesitso the Calendar icon changes every day to show today's date. Other launchers show the regular iOS 18 Calendar icon.
+- **A clock that keeps time.** In Lawnchair and Kvaesitso the Clock icon's hands move with the real time, second hand included, and the themed version ticks too. Other launchers show it at 10:09, the way Apple draws it.
 - **Shape preview.** The Preview Icon Shapes card shows every era cropped the way launchers crop icons, from squircle and circle to teardrop.
 - **Side by side with your apps.** Compare With Your Apps puts your current icons next to the pack's, in any era, and counts how many of your apps are covered. It all happens on your phone.
 - **Six original wallpapers.** Each included background was designed for this pack and works offline.

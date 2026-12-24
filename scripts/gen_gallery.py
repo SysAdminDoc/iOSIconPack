@@ -32,7 +32,7 @@ PACK_DIR = REPO_ROOT / "app/src/main/res/drawable-xxxhdpi"
 ICON_SUFFIX = ".webp"  # shipped icons are lossless WebP
 # Calendar day art and dynamic clocks reach launchers through appfilter's
 # <calendar>/<dynamic-clock> tags; the gallery shows the static icon instead.
-DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic$")
+DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic(?:_face)?$")
 OUT_FILE = REPO_ROOT / "docs/index.html"
 RELEASE_CHANNEL_STATUS = REPO_ROOT / "docs/release-channel.json"
 GALLERY_EXCLUDED_CATEGORIES = {"Glyph"}
@@ -134,7 +134,8 @@ def _parse_component_counts() -> dict[str, int]:
     by_component = dict(re.findall(r'<item\s+component="([^"]+)"\s+drawable="([^"]+)"', text))
     counts: dict[str, int] = defaultdict(int)
     for drawable in by_component.values():
-        counts[drawable] += 1
+        # A live clock's components count toward the static icon the gallery shows.
+        counts[drawable.removesuffix("_dynamic")] += 1
     return dict(counts)
 
 

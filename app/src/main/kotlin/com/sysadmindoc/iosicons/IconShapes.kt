@@ -69,13 +69,20 @@ object PreviewCatalog {
     fun component(entry: String?): String? =
         entry?.removeSurrounding("ComponentInfo{", "}")?.takeIf { it != entry && '/' in it }
 
-    /** The [era] version of an appfilter [drawable] when the pack ships one, else the drawable itself. */
+    /**
+     * The [era] version of an appfilter [drawable] when the pack ships one, else the drawable itself.
+     * A live clock (`ios18_clock_dynamic`) previews as its static icon, since its hands only
+     * move in launchers that read appfilter's `<dynamic-clock>`.
+     */
     fun forEra(drawable: String, era: PreviewEra, catalog: Set<String>): String {
-        val prefix = (PreviewEra.entries.map { it.prefix } + "tp_").firstOrNull(drawable::startsWith)
-            ?: return drawable
-        val variant = era.prefix + drawable.removePrefix(prefix)
-        return if (variant in catalog) variant else drawable
+        val static = drawable.removeSuffix(DYNAMIC_SUFFIX)
+        val prefix = (PreviewEra.entries.map { it.prefix } + "tp_").firstOrNull(static::startsWith)
+            ?: return static
+        val variant = era.prefix + static.removePrefix(prefix)
+        return if (variant in catalog) variant else static
     }
+
+    private const val DYNAMIC_SUFFIX = "_dynamic"
 
     /** "ios18_google_maps" -> "Google Maps". */
     fun label(drawable: String, era: PreviewEra): String =

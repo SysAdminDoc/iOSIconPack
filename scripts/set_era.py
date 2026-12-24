@@ -34,6 +34,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from icontool import (  # noqa: E402
     APPFILTER_RES,
+    DYNAMIC_SUFFIX,
     DRAWABLE_HDPI,
     DRAWABLE_VEC,
     _read,
@@ -144,6 +145,12 @@ def _remap(
 
         if candidate is None:
             continue
+
+        # Live clocks exist for some eras only: take the era's live clock when
+        # it has one and its static icon when it doesn't.
+        static = candidate.removesuffix(DYNAMIC_SUFFIX)
+        live = static + DYNAMIC_SUFFIX
+        candidate = live if live in available_drawables else static
 
         if candidate not in available_drawables:
             skipped += 1

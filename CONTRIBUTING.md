@@ -18,6 +18,10 @@ changes, open a Feature request issue first so we can agree on scope.
   drawn from the Calendar icon by `python3 fetch_icons.py --calendar-days`.
   `scripts/icontool.py rebuild` writes the matching `<calendar>` tags into
   appfilter.xml and keeps the days out of drawable.xml.
+- **Live clock**: `ios18_clock_dynamic.xml` puts vector hands over
+  `ios18_clock_dynamic_face.webp`, the Clock art with its hands painted out by
+  `python3 fetch_icons.py --clock-face`. Its layer order and rotation spans must
+  match the `<dynamic-clock>` tag, which `scripts/validate_drawables.py` checks.
 - Every icon foreground must fit inside the inner **66x66dp safe-area** of the
   108x108dp canvas. Edge-to-edge art gets clipped on OEM masks (teardrop,
   circle).

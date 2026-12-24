@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Live iOS 18 Clock for appfilter.xml's <dynamic-clock drawable="ios18_clock_dynamic" />.
+    Lawnchair and Kvaesitso set each <rotate> layer's level from the time:
+      hour   level = hours past the default * 60 + minute  (720 a turn: toDegrees = fromDegrees + 5000)
+      minute level = hour * 60 + minutes past the default  (60 a turn: toDegrees = fromDegrees + 60000)
+      second level = seconds past the default * 10         (600 a turn: toDegrees = fromDegrees + 6000)
+    At level 0 the hands show the default time, 10:09:30, the way Apple draws the icon.
+    fromDegrees is that default (hour 10 = 300, minute 9 = 54, second 30 = 180); icontool.py
+    reads the layer order and these angles to write the <dynamic-clock> tag, and
+    validate_drawables.py checks the two agree. Launchers that ignore <dynamic-clock>
+    draw the same layers at level 0.
+    Geometry: the 1024px App Store art maps onto the middle 72dp of the 108dp layer, so
+    1 art px = 0.0703125dp and the pivot is (54, 54).
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background>
+        <layer-list>
+            <item>
+                <color android:color="#FFFFFFFF" />
+            </item>
+            <item>
+                <inset
+                    android:drawable="@drawable/ios18_clock_dynamic_face"
+                    android:inset="16.666666%" />
+            </item>
+        </layer-list>
+    </background>
+    <foreground>
+        <layer-list>
+            <!-- 0: hour hand -->
+            <item>
+                <rotate
+                    android:fromDegrees="300"
+                    android:toDegrees="5300"
+                    android:pivotX="50%"
+                    android:pivotY="50%">
+                    <vector
+                        android:width="108dp"
+                        android:height="108dp"
+                        android:viewportWidth="108"
+                        android:viewportHeight="108">
+                        <path
+                            android:strokeColor="#FF000000"
+                            android:strokeWidth="1.3359"
+                            android:pathData="M54,54 L54,48.0234" />
+                        <path
+                            android:strokeColor="#FF000000"
+                            android:strokeWidth="3.0586"
+                            android:strokeLineCap="round"
+                            android:pathData="M54,48.0234 L54,37.125" />
+                    </vector>
+                </rotate>
+            </item>
+            <!-- 1: minute hand -->
+            <item>
+                <rotate
+                    android:fromDegrees="54"
+                    android:toDegrees="60054"
+                    android:pivotX="50%"
+                    android:pivotY="50%">
+                    <vector
+                        android:width="108dp"
+                        android:height="108dp"
+                        android:viewportWidth="108"
+                        android:viewportHeight="108">
+                        <path
+                            android:strokeColor="#FF000000"
+                            android:strokeWidth="1.3359"
+                            android:pathData="M54,54 L54,47.9883" />
+                        <path
+                            android:strokeColor="#FF000000"
+                            android:strokeWidth="3.0586"
+                            android:strokeLineCap="round"
+                            android:pathData="M54,47.9883 L54,27.2109" />
+                    </vector>
+                </rotate>
+            </item>
+            <!-- 2: second hand -->
+            <item>
+                <rotate
+                    android:fromDegrees="180"
+                    android:toDegrees="6180"
+                    android:pivotX="50%"
+                    android:pivotY="50%">
+                    <vector
+                        android:width="108dp"
+                        android:height="108dp"
+                        android:viewportWidth="108"
+                        android:viewportHeight="108">
+                        <path
+                            android:strokeColor="#FFFF9500"
+                            android:strokeWidth="1.4063"
+                            android:strokeLineCap="round"
+                            android:pathData="M54,58.0781 L54,26.4375" />
+                    </vector>
+                </rotate>
+            </item>
+            <!-- 3: center cap, drawn over the hands -->
+            <item>
+                <vector
+                    android:width="108dp"
+                    android:height="108dp"
+                    android:viewportWidth="108"
+                    android:viewportHeight="108">
+                    <path
+                        android:fillColor="#FF000000"
+                        android:pathData="M54,51.7148 A2.2852,2.2852 0 1,1 54,56.2852 A2.2852,2.2852 0 1,1 54,51.7148 Z" />
+                    <path
+                        android:fillColor="#FFFF9500"
+                        android:pathData="M54,52.6289 A1.3711,1.3711 0 1,1 54,55.3711 A1.3711,1.3711 0 1,1 54,52.6289 Z" />
+                    <path
+                        android:fillColor="#FFE8E7F0"
+                        android:pathData="M54,53.332 A0.668,0.668 0 1,1 54,54.668 A0.668,0.668 0 1,1 54,53.332 Z" />
+                </vector>
+            </item>
+        </layer-list>
+    </foreground>
+    <!-- Themed icons: the same hand layers in the style of ios18_clock_mono. -->
+    <monochrome>
+        <layer-list>
+            <item>
+                <rotate
+                    android:fromDegrees="300"
+                    android:toDegrees="5300"
+                    android:pivotX="50%"
+                    android:pivotY="50%">
+                    <vector
+                        android:width="108dp"
+                        android:height="108dp"
+                        android:viewportWidth="108"
+                        android:viewportHeight="108">
+                        <path
+                            android:strokeColor="#FFFFFFFF"
+                            android:strokeWidth="6.1875"
+                            android:strokeLineCap="round"
+                            android:pathData="M54,54 L54,39.375" />
+                    </vector>
+                </rotate>
+            </item>
+            <item>
+                <rotate
+                    android:fromDegrees="54"
+                    android:toDegrees="60054"
+                    android:pivotX="50%"
+                    android:pivotY="50%">
+                    <vector
+                        android:width="108dp"
+                        android:height="108dp"
+                        android:viewportWidth="108"
+                        android:viewportHeight="108">
+                        <path
+                            android:strokeColor="#FFFFFFFF"
+                            android:strokeWidth="6.1875"
+                            android:strokeLineCap="round"
+                            android:pathData="M54,54 L54,32.625" />
+                    </vector>
+                </rotate>
+            </item>
+            <item>
+                <rotate
+                    android:fromDegrees="180"
+                    android:toDegrees="6180"
+                    android:pivotX="50%"
+                    android:pivotY="50%">
+                    <vector
+                        android:width="108dp"
+                        android:height="108dp"
+                        android:viewportWidth="108"
+                        android:viewportHeight="108">
+                        <path
+                            android:strokeColor="#FFFFFFFF"
+                            android:strokeWidth="2.25"
+                            android:strokeLineCap="round"
+                            android:pathData="M54,61 L54,28" />
+                    </vector>
+                </rotate>
+            </item>
+            <item>
+                <vector
+                    android:width="108dp"
+                    android:height="108dp"
+                    android:viewportWidth="108"
+                    android:viewportHeight="108">
+                    <path
+                        android:fillColor="#00000000"
+                        android:strokeColor="#FFFFFFFF"
+                        android:strokeWidth="6.1875"
+                        android:pathData="M54,20.25 A33.75,33.75 0 1,1 54,87.75 A33.75,33.75 0 1,1 54,20.25 Z" />
+                </vector>
+            </item>
+        </layer-list>
+    </monochrome>
+</adaptive-icon>

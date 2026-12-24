@@ -75,6 +75,13 @@ class IconShapesTest {
     }
 
     @Test
+    fun theLiveClockPreviewsAsItsStaticIcon() {
+        val catalog = setOf("ios18_clock", "ios26_lg_clock")
+        assertEquals("ios26_lg_clock", PreviewCatalog.forEra("ios18_clock_dynamic", PreviewEra.IOS26, catalog))
+        assertEquals("ios18_clock", PreviewCatalog.forEra("ios18_clock_dynamic", PreviewEra.IOS18, catalog))
+    }
+
+    @Test
     fun labelsReadLikeAppNames() {
         assertEquals("Google Maps", PreviewCatalog.label("ios18_google_maps", PreviewEra.IOS18))
         assertEquals("Settings", PreviewCatalog.label("ios26_lg_settings", PreviewEra.IOS26))

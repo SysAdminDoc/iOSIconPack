@@ -15,6 +15,9 @@ Checks:
      @drawable/*_mono vector, and every package is one appfilter.xml maps.
  10. Every appfilter <calendar> prefix has all 31 day drawables, keeps its
      static <item> fallback, and its day art stays out of drawable.xml.
+ 11. Every appfilter <dynamic-clock> names an adaptive icon whose foreground
+     and monochrome layer indexes are <rotate> hands turning at Lawnchair's
+     rate from the tag's default time, and some <item> uses it.
 
 Exit 0 on success, 1 on any failure.
 """
@@ -497,6 +500,98 @@ def check_dynamic_icons(
     return errors, count
 
 
+# Lawnchair's level scale: the hour layer turns once per 720 levels, the minute
+# layer once per 60 and the second layer once per 600, out of 10000.
+CLOCK_HANDS = {
+    "hour": {"span": 5000.0, "unit": 30.0, "units": 12},
+    "minute": {"span": 60000.0, "unit": 6.0, "units": 60},
+    "second": {"span": 6000.0, "unit": 6.0, "units": 60},
+}
+
+
+def _clock_layers(root: ET.Element, slot: str) -> list[ET.Element] | None:
+    holder = root.find(slot)
+    layers = holder.find("layer-list") if holder is not None else None
+    return layers.findall("item") if layers is not None else None
+
+
+def _clock_hand_errors(label: str, items: list[ET.Element], clock: ET.Element) -> list[str]:
+    errors: list[str] = []
+    for hand, spec in CLOCK_HANDS.items():
+        index = clock.get(f"{hand}LayerIndex", "")
+        default = clock.get(f"default{hand.title()}", "")
+        if not index.isdigit() or not default.isdigit():
+            errors.append(f"  CLOCK  {label}: {hand}LayerIndex and default{hand.title()} must be numbers")
+            continue
+        if int(index) >= len(items):
+            errors.append(f"  CLOCK  {label}: {hand}LayerIndex {index} is past the last layer")
+            continue
+        rotate = items[int(index)].find("rotate")
+        if rotate is None:
+            errors.append(f"  CLOCK  {label}: layer {index} ({hand}) is not a <rotate>")
+            continue
+        start = float(rotate.get(f"{_ANDROID_NS}fromDegrees", "0"))
+        span = float(rotate.get(f"{_ANDROID_NS}toDegrees", "0")) - start
+        if span != spec["span"]:
+            errors.append(f"  CLOCK  {label}: {hand} layer turns {span:g} degrees, needs {spec['span']:g}")
+        if round(start / spec["unit"]) % spec["units"] != int(default) or start % spec["unit"]:
+            errors.append(
+                f"  CLOCK  {label}: {hand} fromDegrees {start:g} does not show default{hand.title()} {default}"
+            )
+        for pivot in ("pivotX", "pivotY"):
+            if rotate.get(f"{_ANDROID_NS}{pivot}") != "50%":
+                errors.append(f"  CLOCK  {label}: {hand} layer needs android:{pivot}=\"50%\"")
+    return errors
+
+
+def check_dynamic_clocks(
+    appfilter_path: Path = APPFILTER_XML,
+    drawable_xml_path: Path = DRAWABLE_XML,
+    vec_dir: Path = VEC_DIR,
+) -> tuple[list[str], int]:
+    """appfilter's <dynamic-clock> tags: Lawnchair and Kvaesitso tick the hands
+    of an adaptive icon whose foreground (and monochrome) layer-list holds a
+    <rotate> per hand at the tag's layer indexes, and only for components whose
+    <item> uses that drawable. The live clock stays out of drawable.xml."""
+    try:
+        root = ET.parse(appfilter_path).getroot()
+        listed = {
+            item.get("drawable") or ""
+            for item in ET.parse(drawable_xml_path).getroot().iter("item")
+        }
+    except ET.ParseError as exc:
+        return [f"  MALFORMED XML  {exc}"], 0
+
+    mapped = {item.get("drawable") or "" for item in root.iter("item")}
+    errors: list[str] = []
+    count = 0
+    for clock in root.iter("dynamic-clock"):
+        count += 1
+        drawable = clock.get("drawable") or ""
+        path = vec_dir / f"{drawable}.xml"
+        if not path.exists():
+            errors.append(f"  CLOCK  <dynamic-clock> drawable {drawable!r} has no {path.name}")
+            continue
+        if drawable not in mapped:
+            errors.append(f"  CLOCK  {drawable}: no <item> uses it, so no app gets the live clock")
+        if drawable in listed:
+            errors.append(f"  CLOCK  {drawable}: live clock listed in drawable.xml")
+        try:
+            icon = ET.parse(path).getroot()
+        except ET.ParseError as exc:
+            errors.append(f"  CLOCK  {path.name}: {exc}")
+            continue
+        foreground = _clock_layers(icon, "foreground")
+        if icon.tag != "adaptive-icon" or foreground is None:
+            errors.append(f"  CLOCK  {path.name}: needs an <adaptive-icon> with a <layer-list> foreground")
+            continue
+        errors.extend(_clock_hand_errors(path.name, foreground, clock))
+        monochrome = _clock_layers(icon, "monochrome")
+        if monochrome is not None:
+            errors.extend(_clock_hand_errors(f"{path.name} monochrome", monochrome, clock))
+    return errors, count
+
+
 def _resource_name(value: str) -> str:
     return value.strip().removeprefix("@").split("/")[-1]
 
@@ -754,6 +849,7 @@ def main() -> int:
     glyph_errors, glyph_count = check_glyph_variants()
     themed_map_errors, themed_map_count = check_grayscale_icon_map()
     dynamic_errors, calendar_count = check_dynamic_icons()
+    clock_errors, clock_count = check_dynamic_clocks()
     wallpaper_errors = check_wallpaper_assets()
     launcher_errors = check_launcher_resources()
     liquid_glass_errors = check_liquid_glass_masks()
@@ -763,6 +859,7 @@ def main() -> int:
     vec_count = sum(
         1 for f in VEC_DIR.glob("*.xml")
         if not any(f.stem.startswith(p) for p in _VEC_SKIP_PREFIXES)
+        and not f.stem.endswith("_dynamic")  # live clocks, counted below
     )
     mono_count = sum(1 for _ in VEC_DIR.glob("*_mono.xml"))
     themed_count = sum(1 for _ in VEC_DIR.glob("*_themed.xml"))
@@ -778,6 +875,7 @@ def main() -> int:
     all_errors.extend(glyph_errors)
     all_errors.extend(themed_map_errors)
     all_errors.extend(dynamic_errors)
+    all_errors.extend(clock_errors)
     all_errors.extend(wallpaper_errors)
     all_errors.extend(launcher_errors)
     all_errors.extend(liquid_glass_errors)
@@ -800,6 +898,7 @@ def main() -> int:
         f"{themed_background_count} era background(s), "
         f"{themed_map_count} Lawnchair themed-map package(s), "
         f"{calendar_count} dynamic calendar component(s), "
+        f"{clock_count} dynamic clock(s), "
         f"{provenance_count} provenance record(s))"
     )
     if squircle_warnings:

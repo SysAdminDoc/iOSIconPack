@@ -29,7 +29,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DRAWABLE_DIR = REPO_ROOT / "app" / "src" / "main" / "res" / "drawable"
 PACK_DIR = REPO_ROOT / "app" / "src" / "main" / "res" / "drawable-xxxhdpi"
 # Calendar day art and dynamic clocks (see icontool.DYNAMIC_VARIANT_RE).
-DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic$")
+DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic(?:_face)?$")
 
 MONO_TEMPLATE = """\
 <?xml version="1.0" encoding="utf-8"?>

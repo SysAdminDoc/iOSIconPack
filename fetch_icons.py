@@ -29,6 +29,7 @@ Usage:
     python3 fetch_icons.py --write-provenance     # refresh icon provenance JSON
     python3 fetch_icons.py --provenance-check     # verify provenance JSON
     python3 fetch_icons.py --calendar-days        # redraw ios18_calendar_1..31
+    python3 fetch_icons.py --clock-face           # redraw ios18_clock_dynamic_face
     python3 fetch_icons.py --convert-png          # turn PNGs dropped into
                                                   # drawable-xxxhdpi into
                                                   # pixel-identical lossless WebP
@@ -54,7 +55,9 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 try:
-    from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
+    from PIL import (
+        Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageMath, ImageOps,
+    )
 except ImportError:
     sys.stderr.write(
         "fetch_icons.py: Pillow is required. Install with:\n"
@@ -812,6 +815,172 @@ def _render_calendar_days(raw: Path, dry_run: bool = False) -> int:
     return written
 
 
+# --- Dynamic clock ------------------------------------------------------
+#
+# Lawnchair and Kvaesitso turn `<dynamic-clock drawable="ios18_clock_dynamic" .../>`
+# into a ticking clock. res/drawable/ios18_clock_dynamic.xml is an adaptive icon
+# whose foreground layers are <rotate> vector hands; its background is the App
+# Store Clock face with the hands painted out, drawn here.
+
+CLOCK_FACE_ERA = "ios18"
+CLOCK_FACE_NAME = "clock_dynamic_face"
+CLOCK_FACE_DRAWABLE = f"{CLOCK_FACE_ERA}_{CLOCK_FACE_NAME}"
+# On the 1024px Apple Clock art the hands pivot on the center of pixel 511.5,
+# the cap covers 46px around it and the numerals sit inside a 345px radius.
+CLOCK_CAP_RADIUS = 46
+CLOCK_NUMERAL_RADIUS = 345
+# The black hands cast a soft shadow up to about 80px out; it goes with them.
+CLOCK_SHADOW_BLUR = 28
+# Columns sampled for each row's background, clear of the squircle rim.
+CLOCK_ROW_SPAN = (120, 904)
+# The second hand hides the middle of the 6, which is redrawn from the 9
+# turned upside down; these are the 9's box and the corners tried for the 6.
+CLOCK_NINE_BOX = (181, 460, 258, 563)
+CLOCK_SIX_CORNERS = [(x, y) for x in range(463, 484) for y in range(722, 748)]
+# Mirror and rotations of the square face, tried in order for each hidden pixel.
+CLOCK_SYMMETRIES = (
+    Image.Transpose.FLIP_LEFT_RIGHT,
+    Image.Transpose.ROTATE_90,
+    Image.Transpose.ROTATE_270,
+    Image.Transpose.TRANSPOSE,
+    Image.Transpose.TRANSVERSE,
+    Image.Transpose.FLIP_TOP_BOTTOM,
+    Image.Transpose.ROTATE_180,
+)
+
+
+def _mask(band: Image.Image, test) -> Image.Image:
+    return band.point(lambda v: 255 if test(v) else 0)
+
+
+def _disc_mask(radius: float, size: int = 1024) -> Image.Image:
+    disc = Image.new("L", (size, size), 0)
+    c = size / 2
+    ImageDraw.Draw(disc).ellipse((c - radius, c - radius, c + radius, c + radius), fill=255)
+    return disc
+
+
+def _clock_hand_masks(img: Image.Image) -> tuple[Image.Image, Image.Image]:
+    """(hands, shadow): the hands and cap with their soft edges, and the wider
+    zone where the black hands' soft shadow darkens the face."""
+    r, g, b, _ = img.split()
+    brightest = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    black = _mask(brightest, lambda v: v < 60)
+    orange = ImageChops.multiply(_mask(ImageChops.subtract(r, b), lambda v: v > 110),
+                                 _mask(r, lambda v: v > 180))
+    hands = ImageChops.lighter(black.filter(ImageFilter.MaxFilter(13)),
+                               orange.filter(ImageFilter.MaxFilter(21)))
+    hands = ImageChops.lighter(hands, _disc_mask(CLOCK_CAP_RADIUS))
+    shadow = _mask(black.filter(ImageFilter.GaussianBlur(CLOCK_SHADOW_BLUR)), lambda v: v > 0)
+    return hands, ImageChops.lighter(hands, shadow)
+
+
+def _clock_row_shading(img: Image.Image, clean: Image.Image) -> list[Image.Image]:
+    """Face shading per RGB band. The face is a plain top-to-bottom gradient, so
+    each row's background is the median of its clean pixels away from the rim."""
+    width, height = img.size
+    mask = clean.get_flattened_data()
+    left, right = CLOCK_ROW_SPAN
+    shading = []
+    for band in img.convert("RGB").split():
+        data = band.get_flattened_data()
+        rows: list[int | None] = []
+        for y in range(height):
+            start = y * width
+            values = sorted(data[start + x] for x in range(left, right) if mask[start + x])
+            rows.append(values[len(values) // 2] if values else None)
+        known = [y for y, value in enumerate(rows) if value is not None]
+        filled = [rows[min(known, key=lambda k: abs(k - y))] for y in range(height)]
+        column = Image.new("L", (1, height))
+        column.putdata(filled)
+        shading.append(column.resize((width, height), Image.Resampling.NEAREST))
+    return shading
+
+
+def _shifted(src: Image.Image, src_shading: list[Image.Image],
+             shading: list[Image.Image]) -> Image.Image:
+    """*src* moved onto the shading of the spot it fills: src - its shading + the target's."""
+    bands = [
+        ImageMath.lambda_eval(lambda e: e["s"] - e["a"] + e["b"],
+                              s=band, a=from_shade, b=to_shade).convert("L")
+        for band, from_shade, to_shade in zip(src.convert("RGB").split(), src_shading, shading)
+    ]
+    return Image.merge("RGB", bands)
+
+
+def _render_clock_face(base: Image.Image) -> Image.Image:
+    """The Clock art with its hands and their shadow removed and the 6 completed,
+    as an opaque 1024px face."""
+    img = base.convert("RGBA").resize((1024, 1024), Image.Resampling.LANCZOS)
+    hands, shadow = _clock_hand_masks(img)
+    r, g, b, alpha = img.split()
+    brightest = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    ink = _mask(brightest, lambda v: v < 215)
+    inside = _mask(alpha, lambda v: v == 255)
+    numerals = ImageChops.multiply(ImageChops.multiply(ink, _disc_mask(CLOCK_NUMERAL_RADIUS)),
+                                   ImageChops.invert(hands)).filter(ImageFilter.MaxFilter(25))
+    clean = ImageChops.multiply(
+        ImageChops.invert(ImageChops.lighter(ink.filter(ImageFilter.MaxFilter(9)), shadow)), inside)
+    shading = _clock_row_shading(img, clean)
+    background = Image.merge("RGB", shading)
+    unusable = ImageChops.lighter(ImageChops.lighter(shadow, numerals), ImageChops.invert(inside))
+
+    # Pixels under the hands: the same spot on the face's mirror or a rotation.
+    face = img.convert("RGB")
+    original = face.copy()
+    need = hands
+    for op in CLOCK_SYMMETRIES:
+        take = ImageChops.multiply(need, ImageChops.invert(unusable.transpose(op)))
+        moved = _shifted(original.transpose(op), [s.transpose(op) for s in shading], shading)
+        face.paste(moved, mask=take)
+        need = ImageChops.subtract(need, take)
+    face.paste(background, mask=need)
+
+    # The shadow: plain face everywhere it fell, apart from tick and numeral ink.
+    r, g, b = face.split()
+    ink = _mask(ImageChops.lighter(ImageChops.lighter(r, g), b), lambda v: v < 228)
+    plain = ImageChops.multiply(shadow, ImageChops.invert(ink.filter(ImageFilter.MaxFilter(5))))
+    face.paste(background, mask=plain)
+
+    # The 6: its visible halves pick where the upside-down 9 lines up.
+    gray = img.convert("L")
+    nine = gray.crop(CLOCK_NINE_BOX).rotate(180)
+    w, h = nine.size
+
+    def mismatch(corner: tuple[int, int]) -> float:
+        box = (corner[0], corner[1], corner[0] + w, corner[1] + h)
+        seen = ImageChops.invert(hands.crop(box))
+        diff = ImageChops.multiply(ImageChops.difference(gray.crop(box), nine), seen)
+        count = sum(v // 255 for v in seen.get_flattened_data())
+        return sum(diff.get_flattened_data()) / max(1, count)
+
+    corner = min(CLOCK_SIX_CORNERS, key=mismatch)
+    six_box = (corner[0], corner[1], corner[0] + w, corner[1] + h)
+    nine_rgb = original.crop(CLOCK_NINE_BOX).rotate(180)
+    nine_shading = [s.crop(CLOCK_NINE_BOX).rotate(180) for s in shading]
+    six_shading = [s.crop(six_box) for s in shading]
+    face.paste(_shifted(nine_rgb, nine_shading, six_shading), six_box, mask=hands.crop(six_box))
+
+    # Apple's art is an opaque square, so the face is full bleed and launchers
+    # cut it to their own icon shape.
+    return face.convert("RGBA")
+
+
+def _render_clock_face_icon(raw: Path, dry_run: bool = False) -> int:
+    """Write `ios18_clock_dynamic_face` from the Clock raw art."""
+    if dry_run:
+        print(f"    [dry-run] would write {CLOCK_FACE_DRAWABLE}")
+        return 1
+    with Image.open(raw) as src:
+        base = src.convert("RGBA")
+    face_raw = RAW_DIR / _raw_name(CLOCK_FACE_NAME, CLOCK_FACE_ERA)
+    _render_clock_face(base).save(face_raw, "PNG")
+    if not _resize(face_raw, PACK_DIR / f"{CLOCK_FACE_DRAWABLE}{ICON_SUFFIX}", era=CLOCK_FACE_ERA):
+        return 0
+    print(f"    clock face: wrote {CLOCK_FACE_DRAWABLE}")
+    return 1
+
+
 def _resize(src: Path, dst: Path, size: int = 192, era: str = "tp") -> bool:
     try:
         img = Image.open(src).convert("RGBA")
@@ -844,6 +1013,8 @@ def _source_role(name: str, era: str) -> str:
         return "third_party_exact"
     if _calendar_day(name):
         return "calendar_day_variant"
+    if name == CLOCK_FACE_NAME:
+        return "dynamic_clock_face"
     if name in GENERATED_ICONS:
         return "generated_era_variant"
     if name in APPLE_APP_IDS:
@@ -870,6 +1041,11 @@ def _transform_record(era: str, name: str = "") -> dict[str, object]:
     if day:
         record["calendar_day"] = day
         record["calendar_render"] = "weekday erased, day drawn in Pillow's bundled Aileron"
+    if name == CLOCK_FACE_NAME:
+        record["clock_render"] = (
+            "hands and their shadow painted out from the face's mirror and rotations, "
+            "6 completed from the 9"
+        )
     return record
 
 
@@ -877,6 +1053,8 @@ def _raw_name(name: str, era: str) -> str:
     day = _calendar_day(name)
     if day:
         return f"calendar_day_{day}_1024.png"
+    if name == CLOCK_FACE_NAME:
+        return f"{CLOCK_FACE_NAME}_1024.png"
     if era == "tp":
         return f"tp_{name}_1024.png"
     if era == "ios26_lg" and name in GENERATED_ICONS:
@@ -889,8 +1067,8 @@ def _provenance_entry(path: Path) -> dict[str, object]:
     era, name = _split_drawable_name(drawable)
     rel_path = path.relative_to(SCRIPT_DIR).as_posix()
     raw_path = (RAW_DIR / _raw_name(name, era)).relative_to(SCRIPT_DIR).as_posix()
-    # Calendar day variants are drawn from the Calendar art, so they cite it.
-    source = "calendar" if _calendar_day(name) else name
+    # Calendar days and the clock face are drawn from Apple's art, so they cite it.
+    source = "calendar" if _calendar_day(name) else "clock" if name == CLOCK_FACE_NAME else name
     return {
         "file": rel_path,
         "sha256": _sha256_file(path),
@@ -1037,6 +1215,9 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--calendar-days", action="store_true",
                         help="Redraw ios18_calendar_1..31 from icons_raw/calendar_1024.png, "
                              "refresh provenance and exit")
+    parser.add_argument("--clock-face", action="store_true",
+                        help="Redraw ios18_clock_dynamic_face from icons_raw/clock_1024.png, "
+                             "refresh provenance and exit")
     parser.add_argument("--convert-png", action="store_true",
                         help="Convert PNGs in drawable-xxxhdpi to pixel-identical lossless WebP, "
                              "refresh provenance and exit")
@@ -1064,6 +1245,11 @@ def main(argv: list[str] | None = None) -> int:
         written = _render_calendar_days(RAW_DIR / "calendar_1024.png")
         _write_provenance_manifest()
         return 0 if written == len(CALENDAR_DAYS) else 1
+
+    if args.clock_face:
+        written = _render_clock_face_icon(RAW_DIR / "clock_1024.png")
+        _write_provenance_manifest()
+        return 0 if written else 1
 
     if args.convert_png:
         status = _convert_pngs()
@@ -1108,6 +1294,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             if name == "calendar" and CALENDAR_DAY_ERA in eras:
                 success += _render_calendar_days(RAW_DIR / "calendar_1024.png", args.dry_run)
+            if name == "clock" and CLOCK_FACE_ERA in eras:
+                success += _render_clock_face_icon(RAW_DIR / "clock_1024.png", args.dry_run)
             time.sleep(0.3)
 
         for name in GENERATED_ICONS:

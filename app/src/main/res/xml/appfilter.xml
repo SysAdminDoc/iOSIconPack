@@ -84,11 +84,11 @@
     <item component="ComponentInfo{com.mapbox.mapboxgl.testapp/com.mapbox.mapboxgl.testapp.activity.FeatureOverviewActivity}" drawable="ios18_maps" />
 
     <!-- ==================== CLOCK / ALARM ==================== -->
-    <item component="ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.samsung.android.app.clockpack/com.sec.android.app.clockpackage.ClockPackage}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.android.deskclock/com.android.deskclock.DeskClock}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.ClockPackage}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.asus.deskclock/com.asus.deskclock.DeskClock}" drawable="ios18_clock" />
+    <item component="ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.samsung.android.app.clockpack/com.sec.android.app.clockpackage.ClockPackage}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.android.deskclock/com.android.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.ClockPackage}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.asus.deskclock/com.asus.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
 
     <!-- ==================== WEATHER ==================== -->
     <item component="ComponentInfo{com.google.android.apps.weather/com.google.android.apps.weather.WeatherActivity}" drawable="ios18_weather" />
@@ -392,9 +392,9 @@
     <item component="ComponentInfo{com.skype.m2/com.skype.raider.Main}" drawable="ios18_facetime" />
     <item component="ComponentInfo{com.microsoft.skype.teams.ipphone/com.skype.raider.Main}" drawable="ios18_facetime" />
     <item component="ComponentInfo{com.webex.meetings/com.cisco.webex.meetings.act.HomeActivity}" drawable="ios18_facetime" />
-    <item component="ComponentInfo{com.samsung.android.alarmclocknew/com.samsung.android.alarmclocknew.AlarmClockNew}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.htc.android.worldclock/com.htc.android.worldclock.WorldClockTabControl}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.oneplus.clock/com.oneplus.clock.MainFragmentActivity}" drawable="ios18_clock" />
+    <item component="ComponentInfo{com.samsung.android.alarmclocknew/com.samsung.android.alarmclocknew.AlarmClockNew}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.htc.android.worldclock/com.htc.android.worldclock.WorldClockTabControl}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.oneplus.clock/com.oneplus.clock.MainFragmentActivity}" drawable="ios18_clock_dynamic" />
     <item component="ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}" drawable="ios18_google_drive" />
     <item component="ComponentInfo{com.dropbox.android/com.dropbox.android.activity.GetStarted}" drawable="ios18_files" />
     <item component="ComponentInfo{com.box.android/com.box.android.activities.SplashActivity}" drawable="ios18_files" />
@@ -480,10 +480,10 @@
     <item component="ComponentInfo{com.motorola.phone/com.android.dialer.DialtactsActivity}" drawable="ios18_phone" />
     <item component="ComponentInfo{com.lge.dialer/com.android.dialer.DialtactsActivity}" drawable="ios18_phone" />
     <item component="ComponentInfo{com.htc.contacts/com.htc.contacts.HtcContactsActivity}" drawable="ios18_phone" />
-    <item component="ComponentInfo{com.oneplus.clock/com.oneplus.deskclock.DeskClock}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.miui.clock/com.android.deskclock.DeskClock}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.huawei.deskclock/com.android.deskclock.DeskClock}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.lge.clock/com.android.deskclock.DeskClock}" drawable="ios18_clock" />
+    <item component="ComponentInfo{com.oneplus.clock/com.oneplus.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.miui.clock/com.android.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.huawei.deskclock/com.android.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.lge.clock/com.android.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
     <item component="ComponentInfo{com.google.android.GoogleCamera/com.google.android.GoogleCamera.app.GCamMainActivity}" drawable="ios18_camera" />
     <item component="ComponentInfo{com.sec.android.app.camera/com.sec.android.app.camera.Camera}" drawable="ios18_camera" />
     <item component="ComponentInfo{com.miui.camera/com.android.camera.CameraLauncher}" drawable="ios18_camera" />
@@ -609,7 +609,7 @@
     <item component="ComponentInfo{com.coloros.gallery3d/com.coloros.gallery3d.app.GalleryActivity}" drawable="ios18_photos" />
     <item component="ComponentInfo{com.coloros.note/com.coloros.note.MainActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{com.coloros.weather2/com.coloros.weather2.MainActivity}" drawable="ios18_weather" />
-    <item component="ComponentInfo{com.coloros.alarmclock/com.coloros.alarmclock.AlarmClock}" drawable="ios18_clock" />
+    <item component="ComponentInfo{com.coloros.alarmclock/com.coloros.alarmclock.AlarmClock}" drawable="ios18_clock_dynamic" />
     <item component="ComponentInfo{com.coloros.phonemanager/com.coloros.phonemanager.MainActivity}" drawable="ios18_settings" />
 
     <!-- Vivo / iQOO OEM variants -->
@@ -621,7 +621,7 @@
     <item component="ComponentInfo{com.vivo.gallery/com.vivo.gallery.activity.MainTabActivity}" drawable="ios18_photos" />
     <item component="ComponentInfo{com.vivo.note/com.vivo.note.MainActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{com.vivo.weather/com.vivo.weather.MainActivity}" drawable="ios18_weather" />
-    <item component="ComponentInfo{com.vivo.alarm/com.vivo.alarm.MainActivity}" drawable="ios18_clock" />
+    <item component="ComponentInfo{com.vivo.alarm/com.vivo.alarm.MainActivity}" drawable="ios18_clock_dynamic" />
     <item component="ComponentInfo{com.vivo.email/com.vivo.email.activity.Welcome}" drawable="ios18_mail" />
 
     <!-- Nothing OS variants -->
@@ -793,7 +793,7 @@
 
     <!-- ==================== SAMSUNG SYSTEM APPS ==================== -->
     <item component="ComponentInfo{com.sec.android.app.myfiles/com.sec.android.app.myfiles.MainTabActivity}" drawable="ios18_files" />
-    <item component="ComponentInfo{com.sec.android.app.clock/com.sec.android.app.clock.ClockPackage}" drawable="ios18_clock" />
+    <item component="ComponentInfo{com.sec.android.app.clock/com.sec.android.app.clock.ClockPackage}" drawable="ios18_clock_dynamic" />
     <item component="ComponentInfo{com.sec.android.calendar/com.android.calendar.AllInOneActivity}" drawable="ios18_calendar" />
     <item component="ComponentInfo{com.samsung.android.sm/com.samsung.android.sm.ui.dashboard.SmartManagerDashBoardActivity}" drawable="ios18_settings" />
     <item component="ComponentInfo{com.samsung.android.lool/com.samsung.android.sm.battery.ui.BatterySettingActivity}" drawable="ios18_settings" />
@@ -848,14 +848,14 @@
     <item component="ComponentInfo{com.oneplus.gallery/com.coloros.gallery3d.app.MainActivity}" drawable="ios18_photos" />
     <item component="ComponentInfo{com.oneplus.gallery/com.oneplus.gallery.OPGalleryActivity}" drawable="ios18_photos" />
     <item component="ComponentInfo{com.vivo.gallery/com.android.gallery3d.vivo.GalleryTabActivity}" drawable="ios18_photos" />
-    <item component="ComponentInfo{com.android.deskclock/com.android.deskclock.DeskClockTabActivity}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.android.deskclock/com.android.deskclock.AlarmsMainActivity}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.hihonor.deskclock/com.android.deskclock.AlarmsMainActivity}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.coloros.alarmclock/com.oplus.alarmclock.AlarmClock}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.oneplus.deskclock/com.oneplus.deskclock.DeskClock}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.oneplus.deskclock/com.oplus.alarmclock.AlarmClock}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.android.BBKClock/com.android.BBKClock.Timer}" drawable="ios18_clock" />
-    <item component="ComponentInfo{com.transsion.deskclock/com.transsion.deskclock.DeskClock}" drawable="ios18_clock" />
+    <item component="ComponentInfo{com.android.deskclock/com.android.deskclock.DeskClockTabActivity}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.android.deskclock/com.android.deskclock.AlarmsMainActivity}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.hihonor.deskclock/com.android.deskclock.AlarmsMainActivity}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.coloros.alarmclock/com.oplus.alarmclock.AlarmClock}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.oneplus.deskclock/com.oneplus.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.oneplus.deskclock/com.oplus.alarmclock.AlarmClock}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.android.BBKClock/com.android.BBKClock.Timer}" drawable="ios18_clock_dynamic" />
+    <item component="ComponentInfo{com.transsion.deskclock/com.transsion.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
     <item component="ComponentInfo{com.miui.calculator/com.miui.calculator.cal.NormalCalculatorActivity}" drawable="ios18_calculator" />
     <item component="ComponentInfo{com.coloros.calculator/com.android.calculator2.Calculator}" drawable="ios18_calculator" />
     <item component="ComponentInfo{com.oneplus.calculator/com.android.calculator2.Calculator}" drawable="ios18_calculator" />
@@ -893,6 +893,7 @@
     <item component="ComponentInfo{com.hihonor.email/com.android.email.activity.Welcome}" drawable="ios18_mail" />
     <item component="ComponentInfo{com.motorola.email/com.android.email.activity.Welcome}" drawable="ios18_mail" />
     <!-- ==================== DYNAMIC ICONS (generated by icontool.py; do not edit) ==================== -->
+    <dynamic-clock drawable="ios18_clock_dynamic" defaultHour="10" defaultMinute="9" defaultSecond="30" hourLayerIndex="0" minuteLayerIndex="1" secondLayerIndex="2" />
     <calendar component="ComponentInfo{com.samsung.android.calendar/com.samsung.android.calendar.AllInOneActivity}" prefix="ios18_calendar_" />
     <calendar component="ComponentInfo{ws.xsoh.etar/ws.xsoh.etar.CalendarActivity}" prefix="ios18_calendar_" />
     <calendar component="ComponentInfo{com.todoist/com.todoist.MainActivity}" prefix="ios18_calendar_" />

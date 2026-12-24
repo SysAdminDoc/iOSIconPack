@@ -25,7 +25,7 @@ PNG_DIR = REPO_ROOT / "app/src/main/res/drawable-xxxhdpi"
 # Rainmeter skins expect it, so sources are decoded and re-saved on export.
 SOURCE_SUFFIX = ".webp"
 # Calendar day art and dynamic clocks stay out of the catalog (see icontool).
-DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic$")
+DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic(?:_face)?$")
 VERSION_FILE = REPO_ROOT / "buildSrc/src/main/java/MyApp.kt"
 DEFAULT_OUTPUT = REPO_ROOT / "build/widget-catalog/iOSIconPack-widget-catalog.zip"
 

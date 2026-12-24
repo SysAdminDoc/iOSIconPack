@@ -72,5 +72,53 @@ class DynamicCalendarTest(unittest.TestCase):
                 self.assertEqual(count, 1)
 
 
+CLOCK_ITEM = '<item component="ComponentInfo{com.android.deskclock/com.android.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />'
+SHIPPED_CLOCK = REPO_ROOT / "app/src/main/res/drawable/ios18_clock_dynamic.xml"
+
+
+class DynamicClockTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.validator = load_script("validate_drawables")
+        cls.icontool = load_script("icontool")
+
+    def test_tag_is_read_from_the_shipped_drawable(self) -> None:
+        # Apple's art shows 10:09:30; Lawnchair's CustomIconPack reads these names.
+        self.assertEqual(
+            self.icontool._clock_metadata("ios18_clock_dynamic"),
+            {"hourLayerIndex": 0, "minuteLayerIndex": 1, "secondLayerIndex": 2,
+             "defaultHour": 10, "defaultMinute": 9, "defaultSecond": 30},
+        )
+        lines = self.icontool._dynamic_clock_lines(f"<resources>{CLOCK_ITEM}</resources>")
+        self.assertEqual(lines, [
+            '    <dynamic-clock drawable="ios18_clock_dynamic" defaultHour="10" defaultMinute="9" '
+            'defaultSecond="30" hourLayerIndex="0" minuteLayerIndex="1" secondLayerIndex="2" />'
+        ])
+
+    def test_validator_rejects_a_tag_the_drawable_cannot_tick(self) -> None:
+        good = ('<dynamic-clock drawable="ios18_clock_dynamic" defaultHour="10" defaultMinute="9" '
+                'defaultSecond="30" hourLayerIndex="0" minuteLayerIndex="1" secondLayerIndex="2" />')
+        cases = {
+            "good": (CLOCK_ITEM + good, SHIPPED_CLOCK.read_text(encoding="utf-8"), 0),
+            "no item uses it": (good, SHIPPED_CLOCK.read_text(encoding="utf-8"), 1),
+            "layers swapped": (CLOCK_ITEM + good.replace('hourLayerIndex="0" minuteLayerIndex="1"',
+                                                         'hourLayerIndex="1" minuteLayerIndex="0"'),
+                               SHIPPED_CLOCK.read_text(encoding="utf-8"), 8),
+            "minute turns hourly rate": (CLOCK_ITEM + good, SHIPPED_CLOCK.read_text(encoding="utf-8")
+                                         .replace('android:toDegrees="60054"', 'android:toDegrees="5054"'), 2),
+        }
+        for label, (body, drawable, expected) in cases.items():
+            with self.subTest(label), tempfile.TemporaryDirectory() as raw:
+                tmp = Path(raw)
+                (tmp / "drawable").mkdir()
+                (tmp / "drawable" / "ios18_clock_dynamic.xml").write_text(drawable, encoding="utf-8")
+                (tmp / "appfilter.xml").write_text(f"<resources>{body}</resources>", encoding="utf-8")
+                (tmp / "drawable.xml").write_text("<resources />", encoding="utf-8")
+                errors, count = self.validator.check_dynamic_clocks(
+                    tmp / "appfilter.xml", tmp / "drawable.xml", tmp / "drawable")
+                self.assertEqual(len(errors), expected, errors)
+                self.assertEqual(count, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

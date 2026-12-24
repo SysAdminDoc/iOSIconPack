@@ -5914,6 +5914,29 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18_clock_dynamic_face": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_clock_dynamic_face.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/clock_dynamic_face_1024.png",
+      "sha256": "b64f82db23cb7d02b4b9ab7a4eb064f18bb439f0832c8d6f25bc395f5582ea28",
+      "source_name": "clock",
+      "source_query": "1584215688",
+      "source_role": "dynamic_clock_face",
+      "source_url": "https://itunes.apple.com/lookup?id=1584215688&country=us",
+      "transform": {
+        "clock_render": "hands and their shadow painted out from the face's mirror and rotations, 6 completed from the 9",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18_compass": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18_compass.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -8819,7 +8842,7 @@
       }
     }
   },
-  "entry_count": 398,
+  "entry_count": 399,
   "project": "iOSIconPack",
   "schema_version": 1
 }

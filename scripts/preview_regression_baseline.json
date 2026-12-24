@@ -3990,6 +3990,21 @@
       },
       "source_sha256": "2bd29627ec7ae64136fa1d49a5c1e5cf0730ba355d4867b7df16b3ab30cad8b0"
     },
+    "ios18_clock_dynamic_face": {
+      "alpha_bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "renders": {
+        "circle": "99ad37c2b814f65d8d82a27112950000dcec62644c7aff9829d998fa710e0729",
+        "full-square": "34c23cb2df8b8d26828ade9b5588f5704c13d1b38f6514b298159d9cdfb44bae",
+        "rounded-square": "b0264d112da71005e53eca0514720dcdb57d708c4afdcf8f779316f362fd501e",
+        "squircle": "03bb8bdbc3c6cce2940368c39d55a4cfd2ea54cefc7ce0cc2d28ab4512f9ebaa"
+      },
+      "source_sha256": "b64f82db23cb7d02b4b9ab7a4eb064f18bb439f0832c8d6f25bc395f5582ea28"
+    },
     "ios18_compass": {
       "alpha_bounds": [
         0,
@@ -5971,7 +5986,7 @@
       "source_sha256": "d1e3209d0d5401db28043fc93bb726626ea4d0a906b7ee6932c9cabe01e61d02"
     }
   },
-  "entry_count": 398,
+  "entry_count": 399,
   "icon_size": 192,
   "masks": [
     "full-square",
