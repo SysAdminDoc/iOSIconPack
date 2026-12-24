@@ -9,6 +9,7 @@
     <string-array name="home_list_titles">
         <item>Browse 367 Icons</item>
         <item>Preview Icon Shapes</item>
+        <item>Compare With Your Apps</item>
         <item>Download the Latest Release</item>
         <item>Request an Icon</item>
         <item>Nova Launcher</item>
@@ -25,6 +26,7 @@
     <string-array name="home_list_descriptions">
         <item>See every era and compare styles in the live gallery</item>
         <item>Check the icons as circles, squircles and teardrops</item>
+        <item>See your current icons next to the ones in this pack</item>
         <item>Get the signed APK from GitHub Releases</item>
         <item>Send the app name and package details on GitHub</item>
         <item>Apply this pack through Nova Launcher</item>
@@ -41,6 +43,7 @@
     <string-array name="home_list_icons" translatable="false">
         <item>ios18_photos</item>
         <item>ios18_settings</item>
+        <item>ios18_files</item>
         <item>ios18_appstore</item>
         <item>ios18_messages</item>
         <item>ic_na_launcher</item>
@@ -57,6 +60,7 @@
     <string-array name="home_list_links" translatable="false">
         <item>https://sysadmindoc.github.io/iOSIconPack/</item>
         <item>iosiconpack://preview/shapes</item>
+        <item>iosiconpack://preview/apps</item>
         <item>https://github.com/SysAdminDoc/iOSIconPack/releases/latest</item>
         <item>https://github.com/SysAdminDoc/iOSIconPack/issues/new?template=icon-request.yml&amp;labels=icon-request</item>
         <item>iosiconpack://apply/nova</item>

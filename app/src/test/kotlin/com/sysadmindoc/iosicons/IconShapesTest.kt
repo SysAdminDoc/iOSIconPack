@@ -62,6 +62,19 @@ class IconShapesTest {
     }
 
     @Test
+    fun comparedAppsUseTheChosenEraWhenThePackHasIt() {
+        assertEquals("a.b/a.b.Main", PreviewCatalog.component("ComponentInfo{a.b/a.b.Main}"))
+        assertNull(PreviewCatalog.component(":CALCULATOR"))
+        assertNull(PreviewCatalog.component(null))
+
+        val catalog = setOf("ios18_gmail", "ios26_lg_gmail", "ios26_lg_spotify", "tp_spotify", "tp_duolingo")
+        fun lg(drawable: String) = PreviewCatalog.forEra(drawable, PreviewEra.IOS26, catalog)
+        assertEquals("ios26_lg_gmail", lg("ios18_gmail"))
+        assertEquals("ios26_lg_spotify", lg("tp_spotify"))
+        assertEquals("tp_duolingo", lg("tp_duolingo"))
+    }
+
+    @Test
     fun labelsReadLikeAppNames() {
         assertEquals("Google Maps", PreviewCatalog.label("ios18_google_maps", PreviewEra.IOS18))
         assertEquals("Settings", PreviewCatalog.label("ios26_lg_settings", PreviewEra.IOS26))

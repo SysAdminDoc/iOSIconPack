@@ -16,4 +16,9 @@
     <string name="shape_preview_rounded">Rounded square</string>
     <string name="shape_preview_square">Square</string>
     <string name="shape_preview_teardrop">Teardrop</string>
+    <string name="compare_title">Compare With Your Apps</string>
+    <string name="compare_loading">Checking your installed apps</string>
+    <string name="compare_subtitle">%1$d of your %2$d apps have an icon in this pack. Your current icon is on the left.</string>
+    <string name="compare_current_icon">%1$s, current icon</string>
+    <string name="compare_pack_icon">%1$s, icon from this pack</string>
 </resources>

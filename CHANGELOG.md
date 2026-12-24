@@ -6,6 +6,7 @@ All notable changes to iOSIconPack will be documented in this file.
 
 ### Added
 - A Preview Icon Shapes card on the home screen. It shows any era cropped to a squircle, circle, rounded square, square or teardrop, so you can see how the pack will look before picking a launcher shape.
+- A Compare With Your Apps card. It puts the icons you have now next to the pack's, in any era and shape, and tells you how many of your apps are covered. Nothing leaves your phone.
 
 ### Fixed
 - Tapping a launcher card on the home screen (Nova, Lawnchair, Samsung One UI and the rest) opened a browser picker instead of applying the pack. The cards go straight to the launcher now.

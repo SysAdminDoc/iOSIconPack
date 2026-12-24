@@ -1,7 +1,9 @@
 package com.sysadmindoc.iosicons
 
 import android.annotation.SuppressLint
+import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
@@ -12,6 +14,7 @@ import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.os.Bundle
@@ -23,6 +26,7 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.GridView
 import android.widget.HorizontalScrollView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
@@ -30,18 +34,25 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.xmlpull.v1.XmlPullParser
+import kotlin.concurrent.thread
 import kotlin.math.min
 
 /**
  * Shows the pack's icons under the masks launchers apply (squircle, circle,
  * rounded square, square, teardrop), one era at a time. Opened from the
  * dashboard home card through iosiconpack://preview.
+ *
+ * iosiconpack://preview/apps shows the installed apps the pack covers instead,
+ * each with its current icon beside the pack's.
  */
 class ShapePreviewActivity : ComponentActivity() {
 
     private var shape = IconShape.SQUIRCLE
     private var era = PreviewEra.entries.first()
-    private var catalog: List<String> = emptyList()
+    private var catalog: Set<String> = emptySet()
+    private var compare = false
+    private var installedApps: List<PreviewIcon> = emptyList()
+    private lateinit var subtitle: TextView
     private val drawableIds = HashMap<String, Int>()
     private val shapeChips = LinkedHashMap<IconShape, TextView>()
     private val eraChips = LinkedHashMap<PreviewEra, TextView>()
@@ -57,9 +68,12 @@ class ShapePreviewActivity : ComponentActivity() {
         savedInstanceState?.getString(KEY_ERA)
             ?.let { saved -> PreviewEra.entries.firstOrNull { it.name == saved } }
             ?.let { era = it }
-        catalog = readCatalog()
+        catalog = readItems(R.xml.drawable) { getAttributeValue(null, "drawable") }.toSet()
+        compare = intent?.data?.lastPathSegment == COMPARE_PATH
+        if (compare) setTitle(R.string.compare_title)
         setContentView(buildContent())
         render()
+        if (compare) thread(name = "installed-apps") { loadInstalledApps() }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -68,22 +82,43 @@ class ShapePreviewActivity : ComponentActivity() {
         outState.putString(KEY_ERA, era.name)
     }
 
-    /** Drawable names from res/xml/drawable.xml, the same catalog the dashboard shows. */
-    private fun readCatalog(): List<String> {
-        val names = mutableListOf<String>()
-        val parser = resources.getXml(R.xml.drawable)
+    /** Reads each <item> of one of the pack's own XML files (drawable.xml, appfilter.xml). */
+    private fun <T : Any> readItems(xml: Int, read: XmlPullParser.() -> T?): List<T> {
+        val items = mutableListOf<T>()
+        val parser = resources.getXml(xml)
         try {
             var event = parser.eventType
             while (event != XmlPullParser.END_DOCUMENT) {
                 if (event == XmlPullParser.START_TAG && parser.name == "item") {
-                    parser.getAttributeValue(null, "drawable")?.let(names::add)
+                    parser.read()?.let(items::add)
                 }
                 event = parser.next()
             }
         } finally {
             parser.close()
         }
-        return names
+        return items
+    }
+
+    /** Matches launcher apps to appfilter.xml by exact component, the way launchers do. */
+    private fun loadInstalledApps() {
+        val mapped = readItems(R.xml.appfilter) {
+            PreviewCatalog.component(getAttributeValue(null, "component"))
+                ?.let(ComponentName::unflattenFromString)
+                ?.let { component -> getAttributeValue(null, "drawable")?.let { component to it } }
+        }.toMap()
+        val launcherIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val installed = packageManager.queryIntentActivities(launcherIntent, 0)
+        val covered = installed.mapNotNull { app ->
+            mapped[ComponentName(app.activityInfo.packageName, app.activityInfo.name)]?.let { drawable ->
+                PreviewIcon(drawable, app.loadLabel(packageManager).toString(), app.loadIcon(packageManager))
+            }
+        }.sortedBy { it.label.lowercase() }
+        runOnUiThread {
+            installedApps = covered
+            subtitle.text = getString(R.string.compare_subtitle, covered.size, installed.size)
+            render()
+        }
     }
 
     @SuppressLint("DiscouragedApi")
@@ -96,22 +131,27 @@ class ShapePreviewActivity : ComponentActivity() {
             setBackgroundColor(BACKGROUND)
         }
         root.addView(
-            label(getString(R.string.shape_preview_title), 24f, PRIMARY_TEXT).apply {
+            label(
+                getString(if (compare) R.string.compare_title else R.string.shape_preview_title),
+                24f,
+                PRIMARY_TEXT,
+            ).apply {
                 paint.isFakeBoldText = true
                 setPadding(dp(20), dp(16), dp(20), dp(4))
             },
         )
-        root.addView(
-            label(getString(R.string.shape_preview_subtitle), 14f, SECONDARY_TEXT).apply {
-                setPadding(dp(20), 0, dp(20), dp(12))
-            },
-        )
+        subtitle = label(
+            getString(if (compare) R.string.compare_loading else R.string.shape_preview_subtitle),
+            14f,
+            SECONDARY_TEXT,
+        ).apply { setPadding(dp(20), 0, dp(20), dp(12)) }
+        root.addView(subtitle)
         root.addView(chipRow(IconShape.entries, shapeChips, ::shapeName) { shape = it; render() })
         root.addView(chipRow(PreviewEra.entries, eraChips, { it.label }) { era = it; render() })
 
         val grid = GridView(this).apply {
             numColumns = GridView.AUTO_FIT
-            columnWidth = dp(84)
+            columnWidth = dp(if (compare) 148 else 84)
             stretchMode = GridView.STRETCH_COLUMN_WIDTH
             verticalSpacing = dp(16)
             clipToPadding = false
@@ -168,7 +208,13 @@ class ShapePreviewActivity : ComponentActivity() {
     private fun render() {
         shapeChips.forEach { (option, chip) -> styleChip(chip, option == shape) }
         eraChips.forEach { (option, chip) -> styleChip(chip, option == era) }
-        adapter.show(PreviewCatalog.iconsFor(era, catalog))
+        adapter.show(
+            if (compare) {
+                installedApps.map { it.copy(drawable = PreviewCatalog.forEra(it.drawable, era, catalog)) }
+            } else {
+                PreviewCatalog.iconsFor(era, catalog).map { PreviewIcon(it, PreviewCatalog.label(it, era)) }
+            },
+        )
     }
 
     private fun styleChip(chip: TextView, selected: Boolean) {
@@ -199,30 +245,37 @@ class ShapePreviewActivity : ComponentActivity() {
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
 
-    private inner class IconAdapter : BaseAdapter() {
-        private var icons: List<String> = emptyList()
+    /** One grid cell. [original] is the app's own icon, set only when comparing. */
+    private data class PreviewIcon(
+        val drawable: String,
+        val label: String,
+        val original: Drawable? = null,
+    )
 
-        fun show(next: List<String>) {
+    private inner class IconAdapter : BaseAdapter() {
+        private var icons: List<PreviewIcon> = emptyList()
+
+        fun show(next: List<PreviewIcon>) {
             icons = next
             notifyDataSetChanged()
         }
 
         override fun getCount(): Int = icons.size
 
-        override fun getItem(position: Int): String = icons[position]
+        override fun getItem(position: Int): PreviewIcon = icons[position]
 
         override fun getItemId(position: Int): Long = position.toLong()
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val cell = convertView as? IconCell ?: IconCell(this@ShapePreviewActivity)
-            val name = icons[position]
-            cell.bind(drawableId(name), PreviewCatalog.label(name, era), shape)
+            cell.bind(icons[position])
             return cell
         }
     }
 
     private inner class IconCell(context: Context) : LinearLayout(context) {
         private val icon = MaskedIconView(context)
+        private val original = ImageView(context)
         private val caption = label("", 12f, SECONDARY_TEXT).apply {
             gravity = Gravity.CENTER
             maxLines = 1
@@ -232,7 +285,12 @@ class ShapePreviewActivity : ComponentActivity() {
         init {
             orientation = VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            addView(icon, LayoutParams(dp(60), dp(60)))
+            val pair = LinearLayout(context)
+            if (compare) {
+                pair.addView(original, LayoutParams(dp(60), dp(60)).apply { marginEnd = dp(10) })
+            }
+            pair.addView(icon, LayoutParams(dp(60), dp(60)))
+            addView(pair, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
             addView(
                 caption,
                 LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
@@ -241,14 +299,18 @@ class ShapePreviewActivity : ComponentActivity() {
             )
         }
 
-        fun bind(resId: Int, name: String, shape: IconShape) {
-            icon.show(resId, shape)
-            icon.contentDescription = name
-            caption.text = name
+        fun bind(item: PreviewIcon) {
+            icon.show(drawableId(item.drawable), shape)
+            icon.contentDescription =
+                if (compare) getString(R.string.compare_pack_icon, item.label) else item.label
+            original.setImageDrawable(item.original)
+            original.contentDescription = getString(R.string.compare_current_icon, item.label)
+            caption.text = item.label
         }
     }
 
     private companion object {
+        const val COMPARE_PATH = "apps"
         const val KEY_SHAPE = "shape"
         const val KEY_ERA = "era"
         const val BACKGROUND = 0xFF000000.toInt()

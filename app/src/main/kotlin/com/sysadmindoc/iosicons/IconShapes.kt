@@ -62,8 +62,20 @@ object ShapeGeometry {
 
 object PreviewCatalog {
     /** Drawables of [era] in catalog order, without repeats. */
-    fun iconsFor(era: PreviewEra, drawables: List<String>): List<String> =
+    fun iconsFor(era: PreviewEra, drawables: Collection<String>): List<String> =
         drawables.filter { it.startsWith(era.prefix) }.distinct()
+
+    /** "ComponentInfo{pkg/cls}" from appfilter.xml -> "pkg/cls"; null for anything else. */
+    fun component(entry: String?): String? =
+        entry?.removeSurrounding("ComponentInfo{", "}")?.takeIf { it != entry && '/' in it }
+
+    /** The [era] version of an appfilter [drawable] when the pack ships one, else the drawable itself. */
+    fun forEra(drawable: String, era: PreviewEra, catalog: Set<String>): String {
+        val prefix = (PreviewEra.entries.map { it.prefix } + "tp_").firstOrNull(drawable::startsWith)
+            ?: return drawable
+        val variant = era.prefix + drawable.removePrefix(prefix)
+        return if (variant in catalog) variant else drawable
+    }
 
     /** "ios18_google_maps" -> "Google Maps". */
     fun label(drawable: String, era: PreviewEra): String =

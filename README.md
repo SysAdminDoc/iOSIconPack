@@ -52,6 +52,7 @@
 - **Broad app coverage.** 671 component mappings connect the artwork to common Android apps and system tools.
 - **Android themed icons.** Every catalog icon includes a monochrome vector and a transparent glyph variant.
 - **Shape preview.** The Preview Icon Shapes card shows every era cropped the way launchers crop icons, from squircle and circle to teardrop.
+- **Side by side with your apps.** Compare With Your Apps puts your current icons next to the pack's, in any era, and counts how many of your apps are covered. It all happens on your phone.
 - **Six original wallpapers.** Each included background was designed for this pack and works offline.
 - **No ads or tracking.** There are no analytics SDKs, in-app purchases, or license checks.
 
