@@ -17,12 +17,3 @@ Evidence for every item is in RESEARCH.md (2026-12-24).
   - `python -m pytest tests` and `icontool.py check` pass unchanged.
   Complexity: L
 
-- [ ] P3 — Add iOS 26 Clear and Tinted appearance sets
-  Why: the HIG lists six iOS 26 appearances (default, dark, clear light, clear dark, tinted light, tinted dark), and the pack ships only default. WWDC25 says a single "mono" master drives clear and tinted, and the pack already has a `*_mono` vector for every icon.
-  Evidence: HIG app icons spec table; WWDC25 sessions 220 and 361.
-  Touches: `scripts/gen_appearances.py` (add the two sets to its `RENDERERS` and to `fetch_icons.APPEARANCE_SETS`); the era tables the iOS 18 sets were added to; both `drawable.xml` copies; `icon_pack.xml`; the gallery; provenance; the preview baseline.
-  Acceptance:
-  - "iOS 26 Clear" and "iOS 26 Tinted" categories with 57 icons each appear in the dashboard and gallery.
-  - `preflight` passes within budget.
-  Complexity: L
-  State: the iOS 26 renderers (`render_ios26_clear`, `render_ios26_tinted`, `_glass_rim`) are in the prototype at `.claude/pending/appearance-sets-gen_appearances.py`; `scripts/gen_appearances.py` already has the vector rasterizer they use. Measure the APK after adding them against the 13 MiB cap.

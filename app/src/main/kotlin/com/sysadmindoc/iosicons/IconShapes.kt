@@ -20,6 +20,8 @@ enum class PreviewEra(val prefix: String, val label: String) {
     IOS15("ios15_", "iOS 15"),
     IOS14("ios14_", "iOS 14"),
     IOS26("ios26_lg_", "iOS 26"),
+    IOS26_CLEAR("ios26clear_", "iOS 26 Clear"),
+    IOS26_TINTED("ios26tint_", "iOS 26 Tinted"),
     IOS27("ios27_", "iOS 27"),
 }
 

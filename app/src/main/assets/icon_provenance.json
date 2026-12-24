@@ -11198,6 +11198,2913 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26clear_amazon": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_amazon.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/amazon_1024.png",
+      "sha256": "e16bcc079efb4b3d186e394d61979fb836b4f673a42b0c348dba83976dc046dc",
+      "source_name": "amazon",
+      "source_query": "com.amazon.Amazon",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.amazon.Amazon&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_amazon_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_appstore": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_appstore.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/appstore_1024.png",
+      "sha256": "e10a67b14d9c3427c8e3b790a148bd828404cffbb331135fd8fe62050d95091f",
+      "source_name": "appstore",
+      "source_query": "1108187803",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187803&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_appstore_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_calculator": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_calculator.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calculator_1024.png",
+      "sha256": "d71d0ba340bcce0e8f78c860dfbfec4727834284b83150e79ae250fa89f9df27",
+      "source_name": "calculator",
+      "source_query": "1069511488",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069511488&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_calculator_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_calendar": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_calendar.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_1024.png",
+      "sha256": "860a8b62c505d3b86023f0d12918ccd37a85c22e0f533b96684022214d02bfec",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_calendar_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_camera": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_camera.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/camera_1024.png",
+      "sha256": "fd15e77c21141df09a759c43901fa2d5b9305bce76797472edf7f974c5ba1721",
+      "source_name": "camera",
+      "source_query": "1584216193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584216193&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_camera_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_chrome": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_chrome.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/chrome_1024.png",
+      "sha256": "bcd19b77954aa5a754702ffb3b009e9032e332fa5405d3b758bb2a87ba4ba393",
+      "source_name": "chrome",
+      "source_query": "com.google.chrome.ios",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.chrome.ios&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_chrome_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_clock": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_clock.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/clock_1024.png",
+      "sha256": "79af49e21a9a051276495cd1ccdaf52f9afecd14a289459a9b6ae827a0f0ba83",
+      "source_name": "clock",
+      "source_query": "1584215688",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584215688&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_clock_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_compass": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_compass.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/compass_1024.png",
+      "sha256": "3be14b1863aa93449f17e4316af73bc282b7097e9b073dd4bdde94b2856d80c7",
+      "source_name": "compass",
+      "source_query": "1067456176",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1067456176&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_compass_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_discord": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_discord.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/discord_1024.png",
+      "sha256": "7c1f077f4aa780cf15b5a4a4134915c1053717dec11fdf23cd4193369c88dc46",
+      "source_name": "discord",
+      "source_query": "com.hammerandchisel.discord",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.hammerandchisel.discord&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_discord_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_facebook": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_facebook.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/facebook_1024.png",
+      "sha256": "dedcaadd6c108ed456bc1dd1e244d6aa28aec29feba8c1e51c32ab28f589139b",
+      "source_name": "facebook",
+      "source_query": "com.facebook.Facebook",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.facebook.Facebook&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_facebook_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_facetime": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_facetime.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/facetime_1024.png",
+      "sha256": "f6aa3822b541c712736888088da7e560b12a1ab6273655d515dd68c3cbbc8b8e",
+      "source_name": "facetime",
+      "source_query": "1110145091",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145091&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_facetime_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_files": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_files.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/files_1024.png",
+      "sha256": "d2810cd51b60fbbf2eb8ec3b0157cede0831f9180585ee0689cc70d8dda88628",
+      "source_name": "files",
+      "source_query": "1232058109",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_files_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_gmail": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_gmail.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/gmail_1024.png",
+      "sha256": "86f24329a17dc9d7c628aa95b849f2855d58bdc2fc0e2570b6fa738cf052e581",
+      "source_name": "gmail",
+      "source_query": "com.google.Gmail",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Gmail&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_gmail_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_calendar": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_calendar.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_calendar_1024.png",
+      "sha256": "860a8b62c505d3b86023f0d12918ccd37a85c22e0f533b96684022214d02bfec",
+      "source_name": "google_calendar",
+      "source_query": "com.google.calendar",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.calendar&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_calendar_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_classroom": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_classroom.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_classroom_1024.png",
+      "sha256": "429cefe74dc0213ca56bf3ab6a8f1068ed496b175ffcbba19edaaf49575f8331",
+      "source_name": "google_classroom",
+      "source_query": "com.google.Classroom",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Classroom&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_classroom_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_docs": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_docs.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_docs_1024.png",
+      "sha256": "3e8274f06af6e64a74034e8662f9db482f4abd37342c1e7031f8fe0b1ef6ee2a",
+      "source_name": "google_docs",
+      "source_query": "com.google.Docs",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Docs&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_docs_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_drive": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_drive.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_drive_1024.png",
+      "sha256": "6a7de6e1e1d94c277a77533ca4e9c7409982c7b47b79b2f3c49bcca3376e0a7c",
+      "source_name": "google_drive",
+      "source_query": "com.google.Drive",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Drive&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_drive_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_keep": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_keep.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_keep_1024.png",
+      "sha256": "c27436400316c5a382f47abad7a0d278f79e6345ed515f8832a24bc21a418b38",
+      "source_name": "google_keep",
+      "source_query": "com.google.Keep",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Keep&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_keep_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_maps": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_maps.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_maps_1024.png",
+      "sha256": "570051d17ad552a5096ab1d1ba058693d72be38f154646ae70a602bc4cbbf3df",
+      "source_name": "google_maps",
+      "source_query": "com.google.Maps",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Maps&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_maps_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_meet": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_meet.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_meet_1024.png",
+      "sha256": "f6aa3822b541c712736888088da7e560b12a1ab6273655d515dd68c3cbbc8b8e",
+      "source_name": "google_meet",
+      "source_query": "com.google.Tachyon",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Tachyon&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_meet_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_one": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_one.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_one_1024.png",
+      "sha256": "1960d15055835aab06ddfb28df331f8820ec8f6eca6910a5296532dc69520fc4",
+      "source_name": "google_one",
+      "source_query": "com.google.one",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.one&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_one_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_photos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_photos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_photos_1024.png",
+      "sha256": "cfae0a5fe160a9fa720f6c4e0fcb2dd9926b4bd1b5392303a36a261c06dbbcce",
+      "source_name": "google_photos",
+      "source_query": "com.google.photos",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.photos&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_photos_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_search": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_search.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_search_1024.png",
+      "sha256": "3faf9c01ea4f5ddada7f4b80ef2f10981b3b1015fb06cd281cddd046e19daec3",
+      "source_name": "google_search",
+      "source_query": "com.google.GoogleMobile",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.GoogleMobile&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_search_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_sheets": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_sheets.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_sheets_1024.png",
+      "sha256": "2fb712624786f32035c2486b25d35ebf29204e87565e6652803a3b832b6bbd1e",
+      "source_name": "google_sheets",
+      "source_query": "com.google.Sheets",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Sheets&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_sheets_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_slides": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_slides.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_slides_1024.png",
+      "sha256": "474e1d8f17144265dbbcc96ed53c25d4b2d6c255b9e961e2a00a98de724ff4a6",
+      "source_name": "google_slides",
+      "source_query": "com.google.Slides",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Slides&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_slides_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_google_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_google_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_translate_1024.png",
+      "sha256": "c0ac3634ff6e88f47377d394607b93425b4908ff61cb09c5a3870a4b2188db3f",
+      "source_name": "google_translate",
+      "source_query": "com.google.Translate",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Translate&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_translate_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_health": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_health.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/health_1024.png",
+      "sha256": "3505fb7a3c2ad2fc7288caee101161f249c1e83f9ed2917288b36b05396dec9d",
+      "source_name": "health",
+      "source_query": "1242545199",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1242545199&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_health_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_instagram": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_instagram.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/instagram_1024.png",
+      "sha256": "50830919118918b8fd09dc8c22461597cb3070f54126b15cf2ca198cb0e952bb",
+      "source_name": "instagram",
+      "source_query": "com.burbn.instagram",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.burbn.instagram&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_instagram_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_mail": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_mail.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/mail_1024.png",
+      "sha256": "ba857e437a7f12dd70af276e3ec800145b32f73ed3455b902e34f49c53dd359b",
+      "source_name": "mail",
+      "source_query": "1108187098",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187098&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_mail_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_maps": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_maps.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/maps_1024.png",
+      "sha256": "11a880ab654d183d7dd0ef106703f4a3b265aac4c3cc427f399ee2b2220605fb",
+      "source_name": "maps",
+      "source_query": "915056765",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=915056765&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_maps_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_messages": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_messages.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/messages_1024.png",
+      "sha256": "cf3f989c6aa3179657c2d5678b8d6e7903c6b7bb79d780dabdbe6d1e902011fc",
+      "source_name": "messages",
+      "source_query": "1146560473",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146560473&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_messages_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_music": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_music.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/music_1024.png",
+      "sha256": "fbf6b6b5fef08ebb4f737084eabce228d59250d5c11b42a6159fb789f27b1c10",
+      "source_name": "music",
+      "source_query": "1108187390",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187390&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_music_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_netflix": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_netflix.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/netflix_1024.png",
+      "sha256": "a8d98fa2eabc4035dd276acde9f41736da63fc6d340595572b7b40099bd3cffc",
+      "source_name": "netflix",
+      "source_query": "com.netflix.Netflix",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.netflix.Netflix&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_netflix_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_notes": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_notes.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/notes_1024.png",
+      "sha256": "0bd7feaede865a2c0b1c7ec8e1b02c0ebc16b60670835a0414d03663a6a909bc",
+      "source_name": "notes",
+      "source_query": "1110145109",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145109&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_notes_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_paypal": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_paypal.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/paypal_1024.png",
+      "sha256": "9f500f1954815d056b8dd577e6f8fe6de827d0a1658b3a928c3e19da6ba136bf",
+      "source_name": "paypal",
+      "source_query": "com.yourcompany.PPClient",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.yourcompany.PPClient&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_paypal_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_phone": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_phone.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/phone_1024.png",
+      "sha256": "2e826423389b3c7c099a5f5398784bfd2e7a017697d0849ffa828bcdf66db19d",
+      "source_name": "phone",
+      "source_query": "1146562108",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146562108&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_phone_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_photos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_photos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/photos_1024.png",
+      "sha256": "cfae0a5fe160a9fa720f6c4e0fcb2dd9926b4bd1b5392303a36a261c06dbbcce",
+      "source_name": "photos",
+      "source_query": "1584215428",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584215428&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_photos_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_pinterest": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_pinterest.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/pinterest_1024.png",
+      "sha256": "0168aabc15fae29553db1f053efedd3e6c4ccf51fda4aea223a2618af14ab2bd",
+      "source_name": "pinterest",
+      "source_query": "pinterest",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=pinterest&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_pinterest_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_reddit": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_reddit.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reddit_1024.png",
+      "sha256": "161d4f79f6296153fc1bfd3d8d143fbd939e1a23885c44024811acedadc904cc",
+      "source_name": "reddit",
+      "source_query": "com.reddit.Reddit",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_reddit_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_robinhood": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_robinhood.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/robinhood_1024.png",
+      "sha256": "4e8609314cfc331fee22188b32955ae1f1611789d6a87be0133acd5b4839917a",
+      "source_name": "robinhood",
+      "source_query": "com.robinhood.release.Robinhood",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.robinhood.release.Robinhood&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_robinhood_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_safari": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_safari.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/safari_1024.png",
+      "sha256": "40410ef4ea2aad0d7829e571ff07ab7b5124915c8e583b10c114a3a20bd04775",
+      "source_name": "safari",
+      "source_query": "1146562112",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146562112&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_safari_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_settings": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_settings.webp",
+      "license_note": "Original artwork drawn by fetch_icons.py and released under the repository's MIT license.",
+      "provider": "fetch_icons.py generated art",
+      "raw_artifact": "icons_raw/settings_1024.png",
+      "sha256": "231509ecfc9a16ded619f56752fd8bdb978108f89e4708ef2fdd2bc521d48b5d",
+      "source_name": "settings",
+      "source_query": "generated:settings",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/SysAdminDoc/iOSIconPack/blob/main/fetch_icons.py",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_settings_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_shazam": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_shazam.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/shazam_1024.png",
+      "sha256": "800b12a190c94b7cd0d7caa8266da43356d106e4f0eb4f495a539465f9794004",
+      "source_name": "shazam",
+      "source_query": "com.shazam.Shazam",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.shazam.Shazam&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_shazam_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_slack": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_slack.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/slack_1024.png",
+      "sha256": "9fb8682b0ea80e44df9008e1786d6ef083c351c1c567078fe5019b1cb8746c23",
+      "source_name": "slack",
+      "source_query": "com.tinyspeck.chatlyio",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.tinyspeck.chatlyio&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_slack_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_snapchat": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_snapchat.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/snapchat_1024.png",
+      "sha256": "7cf35dba077495ac5b938d0e6f0eb9102fa7719f1b4044bf04d3b2f8fb6adb1a",
+      "source_name": "snapchat",
+      "source_query": "com.toyopagroup.picaboo",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.toyopagroup.picaboo&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_snapchat_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_spotify": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_spotify.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/spotify_1024.png",
+      "sha256": "4f6b645acc583d7e2fe684759b3c0a6a740a7a2ea057fa21ee0cd2d8d545bbb2",
+      "source_name": "spotify",
+      "source_query": "com.spotify.client",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.spotify.client&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_spotify_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_strava": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_strava.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/strava_1024.png",
+      "sha256": "ec0916cbdac9763f31ff5cc2d2e02b88bc4b90e473567ad9ec8c5b03946f6a51",
+      "source_name": "strava",
+      "source_query": "com.strava.stravaride",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.strava.stravaride&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_strava_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_telegram": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_telegram.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/telegram_1024.png",
+      "sha256": "d7fae37720876c30be9cade8ae903fd316189c51200079da66b8a7cb0241431e",
+      "source_name": "telegram",
+      "source_query": "ph.telegra.Telegraph",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=ph.telegra.Telegraph&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_telegram_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_tiktok": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_tiktok.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tiktok_1024.png",
+      "sha256": "acce03c664a09e086143cc73babaca5cb1bf803b2c341538d2b1457e46382e6e",
+      "source_name": "tiktok",
+      "source_query": "com.zhiliaoapp.musically",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.zhiliaoapp.musically&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_tiktok_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_twitter": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_twitter.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/twitter_1024.png",
+      "sha256": "423cac841b55ecdf7aab1fa56e8c60b89fdc02e43d6414aa726dca892c724014",
+      "source_name": "twitter",
+      "source_query": "com.atebits.Tweetie2",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.atebits.Tweetie2&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_twitter_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_uber": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_uber.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/uber_1024.png",
+      "sha256": "faed3e1950796437ef5e0d145e209952ced6144a001dc9c45084a6d6a4a275c6",
+      "source_name": "uber",
+      "source_query": "com.ubercab.UberClient",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.ubercab.UberClient&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_uber_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_venmo": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_venmo.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/venmo_1024.png",
+      "sha256": "bf7a15787920850ef43bcb72a798eeb083596bdddd1b7dc61fed8357de8bd4f0",
+      "source_name": "venmo",
+      "source_query": "net.kortina.labs.Venmo",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_venmo_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_wallet": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_wallet.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/wallet_1024.png",
+      "sha256": "1afad4243f99562f17bc97adb1e761db5264a0c1a4948f8a9599117eb5173632",
+      "source_name": "wallet",
+      "source_query": "1160481993",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1160481993&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_wallet_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_weather": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_weather.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/weather_1024.png",
+      "sha256": "864d2f7122b1fa90eda54481f7b22ed8d1b8b1d6e08abe6ac1dceade5a1496f1",
+      "source_name": "weather",
+      "source_query": "1069513131",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069513131&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_weather_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_whatsapp": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_whatsapp.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/whatsapp_1024.png",
+      "sha256": "d8cf6ea3fc15ec229653ae7730e9c5ce44f123902fd5f11363fad2c88dad8e46",
+      "source_name": "whatsapp",
+      "source_query": "net.whatsapp.WhatsApp",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=net.whatsapp.WhatsApp&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_whatsapp_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_youtube": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_youtube.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/youtube_1024.png",
+      "sha256": "ec7a22af93ffe3cd5b274ddc6e71ac3a0f37284d07268bf7ca504350a1ddd4c6",
+      "source_name": "youtube",
+      "source_query": "com.google.ios.youtube",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.ios.youtube&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_youtube_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_zoom": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_zoom.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/zoom_1024.png",
+      "sha256": "f6aa3822b541c712736888088da7e560b12a1ab6273655d515dd68c3cbbc8b8e",
+      "source_name": "zoom",
+      "source_query": "us.zoom.videomeetings",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=us.zoom.videomeetings&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_zoom_mono.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26tint_amazon": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_amazon.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/amazon_1024.png",
+      "sha256": "e26e5cec15220bfd34d11d85e9475ca531ff0147db73d65e04d07f807168400a",
+      "source_name": "amazon",
+      "source_query": "com.amazon.Amazon",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.amazon.Amazon&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_amazon_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_appstore": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_appstore.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/appstore_1024.png",
+      "sha256": "0e21730c1245d0ed73995f98ebf98deff306d2ba912a08287c1ba183f3695edf",
+      "source_name": "appstore",
+      "source_query": "1108187803",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187803&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_appstore_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_calculator": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_calculator.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calculator_1024.png",
+      "sha256": "62ce875ff8949516260e04651c31b6c7d3b4dcd4029b84666fa05d09e9847456",
+      "source_name": "calculator",
+      "source_query": "1069511488",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069511488&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_calculator_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_calendar": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_calendar.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/calendar_1024.png",
+      "sha256": "e8872ed88a3f77749f0c09a3d5175b865363b54a3d15651865e2b8001981e758",
+      "source_name": "calendar",
+      "source_query": "1108185179",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108185179&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_calendar_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_camera": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_camera.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/camera_1024.png",
+      "sha256": "264eb64e161aa6a75cd8a2cb355216bb8ebacbf681ab9b9bd5cdb2e35c8b26d6",
+      "source_name": "camera",
+      "source_query": "1584216193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584216193&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_camera_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_chrome": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_chrome.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/chrome_1024.png",
+      "sha256": "9d387ed35b1e7fc1de1d539a5d0f3e845122d685053c35b8102cb29dc047ce59",
+      "source_name": "chrome",
+      "source_query": "com.google.chrome.ios",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.chrome.ios&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_chrome_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_clock": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_clock.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/clock_1024.png",
+      "sha256": "f405e5be561008be9bd604f0f93a63e4e3c70097dd31120fcba2ef109ed6f162",
+      "source_name": "clock",
+      "source_query": "1584215688",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584215688&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_clock_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_compass": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_compass.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/compass_1024.png",
+      "sha256": "3e149293ef58122f376559f95bab110c27dda7cd01300f0956732704124619cc",
+      "source_name": "compass",
+      "source_query": "1067456176",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1067456176&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_compass_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_discord": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_discord.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/discord_1024.png",
+      "sha256": "54afb1bb2fbae90ba68c4f3835dafe5c26ebe4ea40cb661abe967c662f28274d",
+      "source_name": "discord",
+      "source_query": "com.hammerandchisel.discord",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.hammerandchisel.discord&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_discord_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_facebook": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_facebook.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/facebook_1024.png",
+      "sha256": "6ca3cfa58d5224144ae328288dfbd7ccdab0982a4b85f55dbaa02c4541555e37",
+      "source_name": "facebook",
+      "source_query": "com.facebook.Facebook",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.facebook.Facebook&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_facebook_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_facetime": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_facetime.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/facetime_1024.png",
+      "sha256": "c58746ee7e408ce4eaa5f8ed69c390a0efc781fa8728a10e895003128304f840",
+      "source_name": "facetime",
+      "source_query": "1110145091",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145091&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_facetime_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_files": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_files.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/files_1024.png",
+      "sha256": "5fde9fc2b233ae8f267ae6835ae630de4a4b1f410a2d9705acd75e152ba820ff",
+      "source_name": "files",
+      "source_query": "1232058109",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_files_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_gmail": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_gmail.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/gmail_1024.png",
+      "sha256": "f2ba0f5c6834e8482c457519c689fede2a2f32fb9d631ea8af66364a8f142f13",
+      "source_name": "gmail",
+      "source_query": "com.google.Gmail",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Gmail&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_gmail_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_calendar": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_calendar.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_calendar_1024.png",
+      "sha256": "e8872ed88a3f77749f0c09a3d5175b865363b54a3d15651865e2b8001981e758",
+      "source_name": "google_calendar",
+      "source_query": "com.google.calendar",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.calendar&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_calendar_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_classroom": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_classroom.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_classroom_1024.png",
+      "sha256": "711b5451073e91a82743f9565961526a90bcb8bdca08f3723332ff6a3a0fb8a8",
+      "source_name": "google_classroom",
+      "source_query": "com.google.Classroom",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Classroom&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_classroom_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_docs": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_docs.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_docs_1024.png",
+      "sha256": "1dacc40e7831915068a7cda621391f1c5227cb5ab3edc220ae85a0fa1692e7d1",
+      "source_name": "google_docs",
+      "source_query": "com.google.Docs",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Docs&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_docs_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_drive": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_drive.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_drive_1024.png",
+      "sha256": "a54dcd8ae5d116e57ead50cff189b95f0841f3fecc0f6f9d308b64f0fa61b53f",
+      "source_name": "google_drive",
+      "source_query": "com.google.Drive",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Drive&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_drive_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_keep": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_keep.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_keep_1024.png",
+      "sha256": "8a3cecd99ea1488757ee71c0026d3862c7d0c757469b7da1b727e75b438bcb5f",
+      "source_name": "google_keep",
+      "source_query": "com.google.Keep",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Keep&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_keep_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_maps": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_maps.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_maps_1024.png",
+      "sha256": "2326820ece778f90aacc115216d612dd0357087562f102ef8d441b9d3edd266a",
+      "source_name": "google_maps",
+      "source_query": "com.google.Maps",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Maps&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_maps_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_meet": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_meet.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_meet_1024.png",
+      "sha256": "c58746ee7e408ce4eaa5f8ed69c390a0efc781fa8728a10e895003128304f840",
+      "source_name": "google_meet",
+      "source_query": "com.google.Tachyon",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Tachyon&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_meet_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_one": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_one.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_one_1024.png",
+      "sha256": "4b8bb2d6ee2645ba63951106c16b249515fa2c1dd5b744e3005016bb719646f1",
+      "source_name": "google_one",
+      "source_query": "com.google.one",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.one&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_one_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_photos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_photos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_photos_1024.png",
+      "sha256": "81fc43abcc66a3016e822630dbd998eb419c4d2a0dfdad1d6874f13b6182722a",
+      "source_name": "google_photos",
+      "source_query": "com.google.photos",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.photos&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_photos_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_search": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_search.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_search_1024.png",
+      "sha256": "2e30c4ca1aa704d13f990bbe29213fb28265548964aabac04cbc56f318df9aff",
+      "source_name": "google_search",
+      "source_query": "com.google.GoogleMobile",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.GoogleMobile&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_search_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_sheets": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_sheets.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_sheets_1024.png",
+      "sha256": "a45cac4f5e9118d3965162d7dc67331e5e984d397b64022f2ac6c36d49cd9475",
+      "source_name": "google_sheets",
+      "source_query": "com.google.Sheets",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Sheets&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_sheets_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_slides": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_slides.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_slides_1024.png",
+      "sha256": "197a61fc3d365be3af694b4c8ef4bc7670af76643508f0010482709ea41c31ee",
+      "source_name": "google_slides",
+      "source_query": "com.google.Slides",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Slides&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_slides_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_google_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_google_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/google_translate_1024.png",
+      "sha256": "69998d65a176f45b2986f37d87279eb23a57df32069e4eb6cdfe60e5971182e5",
+      "source_name": "google_translate",
+      "source_query": "com.google.Translate",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Translate&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_translate_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_health": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_health.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/health_1024.png",
+      "sha256": "9de709a8417df97aa52f44ae1f8f8b8199d6a64060cdee37f2e204cefdd553ae",
+      "source_name": "health",
+      "source_query": "1242545199",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1242545199&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_health_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_instagram": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_instagram.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/instagram_1024.png",
+      "sha256": "0b28a7357a8e05db08ca57c71270e48d71ea8f9a29a445587ba0f7dedfc1b086",
+      "source_name": "instagram",
+      "source_query": "com.burbn.instagram",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.burbn.instagram&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_instagram_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_mail": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_mail.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/mail_1024.png",
+      "sha256": "eab401a79ef1cae9de792bceccb59afa90ac49591cfc3d8c23a7ce195e635bcb",
+      "source_name": "mail",
+      "source_query": "1108187098",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187098&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_mail_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_maps": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_maps.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/maps_1024.png",
+      "sha256": "5a371f36ac3490f3b41bef5529f09a0c388ba8309aa0d053fe5f51a0f29b69b7",
+      "source_name": "maps",
+      "source_query": "915056765",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=915056765&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_maps_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_messages": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_messages.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/messages_1024.png",
+      "sha256": "69b9cd50e3fe8f317c33e135db292ee1fff2643c8a8d9db324603dcd4777f77e",
+      "source_name": "messages",
+      "source_query": "1146560473",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146560473&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_messages_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_music": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_music.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/music_1024.png",
+      "sha256": "942f8d7c63714c866a464dc60a5caaf5d4b396ac406d8581fd6fda13bdd2f854",
+      "source_name": "music",
+      "source_query": "1108187390",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187390&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_music_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_netflix": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_netflix.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/netflix_1024.png",
+      "sha256": "caa91959ab7eb3bfde2283002e2777381294b679ae200504705e82a7583d2c36",
+      "source_name": "netflix",
+      "source_query": "com.netflix.Netflix",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.netflix.Netflix&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_netflix_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_notes": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_notes.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/notes_1024.png",
+      "sha256": "2aed1461e33c34b8fb73a6409ed0efd05cb9c904be92b79b153d9dfcb5d94ac9",
+      "source_name": "notes",
+      "source_query": "1110145109",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145109&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_notes_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_paypal": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_paypal.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/paypal_1024.png",
+      "sha256": "81f3684df7f20f7d8a09529c1774a1c7399ec739eeab2258e07d8123187e16c7",
+      "source_name": "paypal",
+      "source_query": "com.yourcompany.PPClient",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.yourcompany.PPClient&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_paypal_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_phone": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_phone.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/phone_1024.png",
+      "sha256": "7117889206f2a4ded4ae81a949c6cfd9d8c960ff96e0f3092ebfcff0bd251b49",
+      "source_name": "phone",
+      "source_query": "1146562108",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146562108&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_phone_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_photos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_photos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/photos_1024.png",
+      "sha256": "81fc43abcc66a3016e822630dbd998eb419c4d2a0dfdad1d6874f13b6182722a",
+      "source_name": "photos",
+      "source_query": "1584215428",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1584215428&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_photos_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_pinterest": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_pinterest.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/pinterest_1024.png",
+      "sha256": "b915e852807b9b17f03d2b40ee936a6d242b55feb31b3e4022346380efdffd85",
+      "source_name": "pinterest",
+      "source_query": "pinterest",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=pinterest&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_pinterest_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_reddit": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_reddit.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reddit_1024.png",
+      "sha256": "286fedb8ca5c309043e142a076526594de39ba9ce82ebad9840704dffcd88a60",
+      "source_name": "reddit",
+      "source_query": "com.reddit.Reddit",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_reddit_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_robinhood": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_robinhood.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/robinhood_1024.png",
+      "sha256": "3ecfc352ca5317b0a0e007eadbc29a40f75153d6efaa039f271305fc2ce96b09",
+      "source_name": "robinhood",
+      "source_query": "com.robinhood.release.Robinhood",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.robinhood.release.Robinhood&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_robinhood_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_safari": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_safari.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/safari_1024.png",
+      "sha256": "6e7ca34af30af0f5b88e9be94c60fa966d4f5827f4d250855231107f321bbada",
+      "source_name": "safari",
+      "source_query": "1146562112",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1146562112&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_safari_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_settings": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_settings.webp",
+      "license_note": "Original artwork drawn by fetch_icons.py and released under the repository's MIT license.",
+      "provider": "fetch_icons.py generated art",
+      "raw_artifact": "icons_raw/settings_1024.png",
+      "sha256": "207b3a668358bc457421fe59f5fad9a280ee837a89e98499e01a9dabe5a782ff",
+      "source_name": "settings",
+      "source_query": "generated:settings",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/SysAdminDoc/iOSIconPack/blob/main/fetch_icons.py",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_settings_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_shazam": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_shazam.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/shazam_1024.png",
+      "sha256": "94aa57e6678385a99612c83d864bff02aaad506c512a024f5ddcce57729c1ddf",
+      "source_name": "shazam",
+      "source_query": "com.shazam.Shazam",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.shazam.Shazam&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_shazam_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_slack": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_slack.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/slack_1024.png",
+      "sha256": "b9f7d21ecd688e4d5e6e902f16c8bb2f707775b42261302867d704e2150d836b",
+      "source_name": "slack",
+      "source_query": "com.tinyspeck.chatlyio",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.tinyspeck.chatlyio&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_slack_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_snapchat": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_snapchat.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/snapchat_1024.png",
+      "sha256": "a3e0b6e2b08ac145a7a64d246899d46d2df158cd172241f7082a69ca2d7b99f8",
+      "source_name": "snapchat",
+      "source_query": "com.toyopagroup.picaboo",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.toyopagroup.picaboo&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_snapchat_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_spotify": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_spotify.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/spotify_1024.png",
+      "sha256": "2b0a03dd724a59af9d991ec45533df47bf6ed5215248340744d235c7d378c0f9",
+      "source_name": "spotify",
+      "source_query": "com.spotify.client",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.spotify.client&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_spotify_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_strava": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_strava.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/strava_1024.png",
+      "sha256": "ffb472abda70a7245e652114d5397fa68381111ec4470c27e06c9538ff8bb298",
+      "source_name": "strava",
+      "source_query": "com.strava.stravaride",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.strava.stravaride&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_strava_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_telegram": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_telegram.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/telegram_1024.png",
+      "sha256": "57efa0f35ce139971f53839840776f8e9302d2886c3eb6bf0facf8ee3f834c1f",
+      "source_name": "telegram",
+      "source_query": "ph.telegra.Telegraph",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=ph.telegra.Telegraph&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_telegram_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_tiktok": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_tiktok.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tiktok_1024.png",
+      "sha256": "6768c78ebf0fdf6fc362d694c5fd9d424a1085ad7dc56c5036055a29703e4ecb",
+      "source_name": "tiktok",
+      "source_query": "com.zhiliaoapp.musically",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.zhiliaoapp.musically&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_tiktok_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_twitter": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_twitter.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/twitter_1024.png",
+      "sha256": "b5f56de8a7f2cccccf0f6bbef9ea887085d3a8af33fd0f1c64b1cca24a895266",
+      "source_name": "twitter",
+      "source_query": "com.atebits.Tweetie2",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.atebits.Tweetie2&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_twitter_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_uber": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_uber.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/uber_1024.png",
+      "sha256": "7dfc6d4a461540a9b93d805dfeb2380bb60c52e8cff329669a4f7aabaa3c6968",
+      "source_name": "uber",
+      "source_query": "com.ubercab.UberClient",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.ubercab.UberClient&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_uber_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_venmo": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_venmo.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/venmo_1024.png",
+      "sha256": "36a4a97ea100c258dcb280e352fbe7e2e63014936347c5c543ebfa7c7c1d5ddc",
+      "source_name": "venmo",
+      "source_query": "net.kortina.labs.Venmo",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_venmo_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_wallet": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_wallet.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/wallet_1024.png",
+      "sha256": "00716ee206cbc23891b1131ce8a4e45f7ec7e0720fc1dcdf530062fc218eb836",
+      "source_name": "wallet",
+      "source_query": "1160481993",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1160481993&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_wallet_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_weather": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_weather.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/weather_1024.png",
+      "sha256": "42048ca9afc19c06a6b9ac98e5712d73548de5eb0cc7e366f3f1cead9e3e9a0f",
+      "source_name": "weather",
+      "source_query": "1069513131",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069513131&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_weather_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_whatsapp": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_whatsapp.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/whatsapp_1024.png",
+      "sha256": "63e4ce8b21a9620639a6439dacb917d2c624a474f39ceaba3c3dfebc71c858f6",
+      "source_name": "whatsapp",
+      "source_query": "net.whatsapp.WhatsApp",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=net.whatsapp.WhatsApp&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_whatsapp_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_youtube": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_youtube.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/youtube_1024.png",
+      "sha256": "6174ef4e2512885c5cc9b0034cc46c03d25e2bd2c6b29b4e7c90842d15704a0d",
+      "source_name": "youtube",
+      "source_query": "com.google.ios.youtube",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.ios.youtube&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_youtube_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_zoom": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_zoom.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/zoom_1024.png",
+      "sha256": "c58746ee7e408ce4eaa5f8ed69c390a0efc781fa8728a10e895003128304f840",
+      "source_name": "zoom",
+      "source_query": "us.zoom.videomeetings",
+      "source_role": "third_party_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?bundleId=us.zoom.videomeetings&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/ios26_lg_zoom_mono.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios27_amazon": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios27_amazon.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -13060,7 +15967,7 @@
       }
     }
   },
-  "entry_count": 570,
+  "entry_count": 684,
   "project": "iOSIconPack",
   "schema_version": 1
 }

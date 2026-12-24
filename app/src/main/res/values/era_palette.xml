@@ -22,6 +22,8 @@
     <color name="ios18dark_themed_icon_background">@color/appearance_dark_backdrop</color>
     <color name="ios18tint_themed_icon_background">@color/appearance_dark_backdrop</color>
     <color name="ios26_liquid_glass_themed_icon_background">@color/era_tint_ios26_liquid_glass</color>
+    <color name="ios26clear_themed_icon_background">@color/era_tint_ios26_liquid_glass</color>
+    <color name="ios26tint_themed_icon_background">@color/appearance_dark_backdrop</color>
     <color name="ios27_themed_icon_background">@color/era_tint_ios26_liquid_glass</color>
     <color name="third_party_themed_icon_background">@color/era_tint_third_party</color>
 

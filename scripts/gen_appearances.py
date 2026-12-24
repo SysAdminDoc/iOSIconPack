@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the iOS 18 Dark and iOS 18 Tinted icon sets.
+"""Render the iOS 18 Dark and Tinted and iOS 26 Clear and Tinted icon sets.
 
 Apple draws every home-screen icon in several appearances. These sets are
 drawn from art the pack already ships:
@@ -9,6 +9,11 @@ drawn from art the pack already ships:
   tile's colors, the way Apple's own dark icons do.
 - iOS 18 Tinted (`ios18tint_`): the app's monochrome glyph
   (`drawable/ios18_<app>_mono.xml`) in the tint color on a dark squircle.
+- iOS 26 Clear (`ios26clear_`): the iOS 26 glyph
+  (`drawable/ios26_lg_<app>_mono.xml`) as white glass on a translucent
+  frosted squircle, so the wallpaper shows through.
+- iOS 26 Tinted (`ios26tint_`): the iOS 26 glyph in the tint color on dark,
+  tinted glass.
 
 Run it after `fetch_icons.py` (which writes the iOS 18 art) and
 `scripts/gen_monochrome.py` (which writes the glyphs), then run
@@ -342,6 +347,22 @@ def _tile_model(rgb: Image.Image, mask: Image.Image) -> tuple[Image.Image, tuple
     return tile, median  # type: ignore[return-value]
 
 
+def _glass_rim() -> Image.Image:
+    """The Liquid Glass set's diagonal gloss at half strength plus a bright rim."""
+    mask = fetch_icons._squircle_mask(SIZE)
+    layer = fetch_icons._diagonal_gloss(SIZE)
+    layer.putalpha(ImageChops.multiply(layer.getchannel("A"), mask).point(lambda v: v // 2))
+    rim = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    ImageDraw.Draw(rim).rounded_rectangle(
+        (1, 1, SIZE - 2, SIZE - 2),
+        radius=int(SIZE * 0.235),
+        outline=(255, 255, 255, 170),
+        width=2,
+    )
+    layer.alpha_composite(rim)
+    return layer
+
+
 def _saturation(color: tuple[float, ...]) -> float:
     return (max(color) - min(color)) / max(1.0, max(color))
 
@@ -407,9 +428,37 @@ def render_ios18_tinted(app: str) -> Image.Image:
     return out
 
 
+def render_ios26_clear(app: str) -> Image.Image:
+    mask = fetch_icons._squircle_mask(SIZE)
+    out = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    glass = _gradient((236, 240, 246), (196, 204, 216))
+    glass.putalpha(fetch_icons._alpha_scaled(mask, 0.42))
+    out.alpha_composite(glass)
+    ink = _gradient((255, 255, 255), (232, 238, 246))
+    ink.putalpha(vector_coverage(DRAWABLE_DIR / f"ios26_lg_{app}_mono.xml").point(lambda v: int(v * 0.92)))
+    out.alpha_composite(ink)
+    out.alpha_composite(_glass_rim())
+    return out
+
+
+def render_ios26_tinted(app: str) -> Image.Image:
+    mask = fetch_icons._squircle_mask(SIZE)
+    out = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    glass = _gradient((70, 58, 36), (26, 22, 16))
+    glass.putalpha(fetch_icons._alpha_scaled(mask, 0.78))
+    out.alpha_composite(glass)
+    ink = _gradient(_lighten(TINT, 1.1, 20), TINT)
+    ink.putalpha(vector_coverage(DRAWABLE_DIR / f"ios26_lg_{app}_mono.xml"))
+    out.alpha_composite(ink)
+    out.alpha_composite(_glass_rim())
+    return out
+
+
 RENDERERS: dict[str, Callable[[str], Image.Image]] = {
     "ios18dark": render_ios18_dark,
     "ios18tint": render_ios18_tinted,
+    "ios26clear": render_ios26_clear,
+    "ios26tint": render_ios26_tinted,
 }
 assert set(RENDERERS) == set(fetch_icons.APPEARANCE_SETS), "keep RENDERERS and APPEARANCE_SETS in step"
 

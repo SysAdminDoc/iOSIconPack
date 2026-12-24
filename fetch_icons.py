@@ -166,6 +166,8 @@ GLASS_ERAS = ("ios26_lg", "ios27")
 APPEARANCE_SETS: dict[str, str] = {
     "ios18dark": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
     "ios18tint": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+    "ios26clear": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+    "ios26tint": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
 }
 # Apple lets people pick the tint; the pack draws its tinted sets in this amber.
 APPEARANCE_TINT = (255, 204, 112)
@@ -1179,13 +1181,15 @@ def _transform_record(era: str, name: str = "") -> dict[str, object]:
     if era == "ios27":
         record["glass_variant"] = "iOS 27: darkened edge, brighter specular rim, stronger diffusion"
     if era in APPEARANCE_SETS:
-        # Drawn from the shipped iOS 18 icon, which carries the iOS 18 grade.
-        record["color_grade"] = dict(zip(("saturation", "contrast", "brightness"), ERA_GRADES["ios18"]))
+        # Drawn from a shipped icon or glyph, which carries its era's grade.
+        base_era = "ios26_lg" if era.startswith("ios26") else "ios18"
+        record["color_grade"] = dict(zip(("saturation", "contrast", "brightness"), ERA_GRADES[base_era]))
         record["appearance"] = APPEARANCE_SETS[era]
         record["drawn_by"] = "scripts/gen_appearances.py"
         source = f"app/src/main/res/drawable-xxxhdpi/ios18_{name}{ICON_SUFFIX}"
-        if era == "ios18tint":
-            source = f"app/src/main/res/drawable/ios18_{name}_mono.xml"
+        if era != "ios18dark":
+            source = f"app/src/main/res/drawable/{base_era}_{name}_mono.xml"
+        if era.endswith("tint"):
             record["tint"] = "#{:02X}{:02X}{:02X}".format(*APPEARANCE_TINT)
         record["drawn_from"] = source
     day = _calendar_day(name)

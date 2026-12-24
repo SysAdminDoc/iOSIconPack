@@ -143,7 +143,7 @@ TINT_WALLPAPER_SIMULATIONS: tuple[tuple[str, str, str, str, str], ...] = (
     ("dark-neutral", "dark", "neutral", "#C4C6CF", "#2F3037"),
 )
 ICON_QUALITY_ERAS: tuple[str, ...] = (
-    "ios14", "ios15", "ios16", "ios17", "ios18", "ios18dark", "ios18tint", "ios26_lg", "ios27",
+    "ios14", "ios15", "ios16", "ios17", "ios18", "ios18dark", "ios18tint", "ios26_lg", "ios26clear", "ios26tint", "ios27",
 )
 ICON_QUALITY_SOURCE_MIN_PX = 512
 ICON_QUALITY_WEAK_CONTRAST_RATIO = 1.35
@@ -385,6 +385,8 @@ COVERAGE_GAP_PUBLIC_SOURCES: tuple[dict[str, str], ...] = (
 ERA_PREFIXES: tuple[str, ...] = (
     "ios27_",
     "ios26_lg_",
+    "ios26clear_",
+    "ios26tint_",
     "ios18dark_",
     "ios18tint_",
     "ios18_",
@@ -404,6 +406,8 @@ ERA_CATEGORY: dict[str, str] = {
     "ios15_": "iOS 15",
     "ios14_": "iOS 14",
     "ios26_lg_": "iOS 26 Liquid Glass",
+    "ios26clear_": "iOS 26 Clear",
+    "ios26tint_": "iOS 26 Tinted",
     "ios27_": "iOS 27",
     "tp_": "Third Party",
 }
@@ -418,6 +422,8 @@ CATEGORY_ORDER: list[str] = [
     "iOS 15",
     "iOS 14",
     "iOS 26 Liquid Glass",
+    "iOS 26 Clear",
+    "iOS 26 Tinted",
     "iOS 27",
     "Third Party",
     "Glyph",
@@ -458,6 +464,8 @@ ERA_ARRAY_NAMES: dict[str, str] = {
     "iOS 15": "ios15",
     "iOS 14": "ios14",
     "iOS 26 Liquid Glass": "ios26_liquid_glass",
+    "iOS 26 Clear": "ios26_clear",
+    "iOS 26 Tinted": "ios26_tinted",
     "iOS 27": "ios27",
     "Glyph": "glyph",
 }
@@ -1198,7 +1206,7 @@ def _sync_icon_pack_xml(drawable_content: str) -> None:
 
     filter_names = [
         "all", "ios18", "ios18_dark", "ios18_tinted", "ios17", "ios16", "ios15", "ios14",
-        "ios26_liquid_glass", "ios27", "glyph", "system", "google", "social",
+        "ios26_liquid_glass", "ios26_clear", "ios26_tinted", "ios27", "glyph", "system", "google", "social",
         "media", "productivity",
     ]
     filter_arrays: list[tuple[str, list[str]]] = [("all", all_items)]
@@ -6424,6 +6432,8 @@ def cmd_stats(args: argparse.Namespace) -> int:  # noqa: ARG001
         "ios18dark_": "iOS 18 Dark",
         "ios18tint_": "iOS 18 Tinted",
         "ios26_lg_": "iOS 26 Liquid Glass",
+        "ios26clear_": "iOS 26 Clear",
+        "ios26tint_": "iOS 26 Tinted",
         "ios27_": "iOS 27",
         "tp_":       "Third Party",
     }

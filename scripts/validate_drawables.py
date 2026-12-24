@@ -69,6 +69,8 @@ _GLYPH_SOURCE_PREFIXES = (
     "ios18dark_",
     "ios18tint_",
     "ios26_lg_",
+    "ios26clear_",
+    "ios26tint_",
     "ios27_",
     "tp_",
 )
@@ -81,6 +83,8 @@ _THEMED_BACKGROUND_BY_PREFIX = {
     "ios18dark_": "@color/ios18dark_themed_icon_background",
     "ios18tint_": "@color/ios18tint_themed_icon_background",
     "ios26_lg_": "@color/ios26_liquid_glass_themed_icon_background",
+    "ios26clear_": "@color/ios26clear_themed_icon_background",
+    "ios26tint_": "@color/ios26tint_themed_icon_background",
     "ios27_": "@color/ios27_themed_icon_background",
     "tp_": "@color/third_party_themed_icon_background",
 }
@@ -154,7 +158,7 @@ def _sha256_file(path: Path) -> str:
 
 # Eras and icon sets by drawable prefix (`<era>_<app>`).
 _PNG_SET_ERAS = (
-    "ios27", "ios26_lg", "tp", "ios18dark", "ios18tint", "ios18", "ios17", "ios16", "ios15", "ios14",
+    "ios27", "ios26_lg", "ios26clear", "ios26tint", "tp", "ios18dark", "ios18tint", "ios18", "ios17", "ios16", "ios15", "ios14",
 )
 # Sets drawn with the Liquid Glass material (fetch_icons.GLASS_ERAS).
 _GLASS_ERAS = ("ios26_lg", "ios27")

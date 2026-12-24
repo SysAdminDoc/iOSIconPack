@@ -21,6 +21,9 @@ changes, open a Feature request issue first so we can agree on scope.
   `scripts/gen_glyph_variants.py`, `scripts/icontool.py rebuild` and
   `python3 fetch_icons.py --write-provenance`. `icontool.py check` fails while
   either set is out of date.
+- **iOS 26 Clear and Tinted**: `ios26clear_{app}.webp` and `ios26tint_{app}.webp`
+  come from the same script, drawn from the `ios26_lg_{app}_mono.xml` glyph on a
+  glass tile. Rerun it and the same steps after you change a Liquid Glass glyph.
 - **Third-party apps without an era assignment**: `tp_{app}.webp`.
 - **Calendar day art**: `ios18_calendar_1.webp` to `ios18_calendar_31.webp` are
   drawn from the Calendar icon by `python3 fetch_icons.py --calendar-days`.

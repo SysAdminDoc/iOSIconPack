@@ -52,6 +52,8 @@ ERA_COLOURS: dict[str, str] = {
     "iOS 15":                 "#FBBF24",
     "iOS 14":                 "#F87171",
     "iOS 26 Liquid Glass":    "#67E8F9",
+    "iOS 26 Clear":           "#CBD5E1",
+    "iOS 26 Tinted":          "#F5B83D",
     "iOS 27":                 "#7DD3FC",
     "Third Party":            "#9CA3AF",
 }
@@ -65,6 +67,8 @@ ERA_SHORT: dict[str, str] = {
     "iOS 15":                "15",
     "iOS 14":                "14",
     "iOS 26 Liquid Glass":   "26",
+    "iOS 26 Clear":          "26C",
+    "iOS 26 Tinted":         "26T",
     "iOS 27":                "27",
     "Third Party":           "TP",
 }
@@ -79,6 +83,8 @@ PREFIX_TO_ERA: dict[str, str] = {
     "ios15_":    "iOS 15",
     "ios14_":    "iOS 14",
     "ios26_lg_": "iOS 26 Liquid Glass",
+    "ios26clear_": "iOS 26 Clear",
+    "ios26tint_": "iOS 26 Tinted",
     "ios27_": "iOS 27",
 }
 COMPARE_ERAS: list[tuple[str, str]] = [
@@ -90,6 +96,8 @@ COMPARE_ERAS: list[tuple[str, str]] = [
     ("ios18dark_", "iOS 18 Dark"),
     ("ios18tint_", "iOS 18 Tinted"),
     ("ios26_lg_", "iOS 26"),
+    ("ios26clear_", "iOS 26 Clear"),
+    ("ios26tint_", "iOS 26 Tinted"),
     ("ios27_", "iOS 27"),
 ]
 
@@ -811,7 +819,7 @@ def _card_html(
     img_url = f"{RAW_BASE}/{name}{ICON_SUFFIX}"
     label  = (name
               .replace("ios14_", "").replace("ios15_", "").replace("ios16_", "")
-              .replace("ios17_", "").replace("ios18dark_", "").replace("ios18tint_", "").replace("ios18_", "").replace("ios26_lg_", "").replace("ios27_", "")
+              .replace("ios17_", "").replace("ios18dark_", "").replace("ios18tint_", "").replace("ios18_", "").replace("ios26_lg_", "").replace("ios26clear_", "").replace("ios26tint_", "").replace("ios27_", "")
               .replace("tp_", ""))
     era_slug = era.replace(" ", "-").replace(".", "").replace("/", "").replace("--", "-").lower()
     comp_str = f"×{comp_count}" if comp_count else ""
@@ -881,7 +889,7 @@ def _comparison_html() -> str:
     rows_html = "\n".join(rows)
     return f"""\
 <section id="compare-view" role="tabpanel" aria-labelledby="tab-compare" hidden>
-  <p class="compare-note">Every app with era variants, side by side. iOS 18 uses each app's current App Store art and iOS 14 to 17 are color variations of it, so they differ in tone more than shape. iOS 18 Dark and Tinted are the looks iOS 18 added to the home screen, and iOS 26 Liquid Glass adds a frosted glass finish.</p>
+  <p class="compare-note">Every app with era variants, side by side. iOS 18 uses each app's current App Store art and iOS 14 to 17 are color variations of it, so they differ in tone more than shape. iOS 18 Dark and Tinted are the looks iOS 18 added to the home screen. iOS 26 Liquid Glass adds a frosted glass finish, and its Clear and Tinted sets draw the glyph on see-through or tinted glass.</p>
   <div class="cmp-scroll">
     <table class="cmp-table">
       <caption class="sr-only">Icon artwork comparison by iOS era</caption>
