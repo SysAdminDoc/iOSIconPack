@@ -47,7 +47,7 @@
 
 ## What you get
 
-- **Six iOS eras.** Browse iOS 14, 15, 16, 17, 18, and the iOS 26 Liquid Glass look. Each era includes 57 matching icons.
+- **Six iOS eras.** Each era includes 57 matching icons. iOS 18 uses each app's current App Store art, and iOS 14 to 17 are color variations of it, from the warm, rich iOS 14 tones to the flatter iOS 17 look. iOS 26 Liquid Glass adds a frosted glass finish and stands furthest apart.
 - **367 raster icons.** The catalog combines 342 era variants with 25 exact icons for popular third-party apps.
 - **Broad app coverage.** 687 component mappings connect the artwork to common Android apps and system tools.
 - **Android themed icons.** Every catalog icon includes a monochrome vector and a transparent glyph variant.

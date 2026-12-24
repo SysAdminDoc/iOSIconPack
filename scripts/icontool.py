@@ -4272,6 +4272,68 @@ def cmd_launcher_compat_check(args: argparse.Namespace) -> int:  # noqa: ARG001
     return 0
 
 
+ERA_DELTA_ORDER: tuple[str, ...] = tuple(
+    prefix for prefix in reversed(ERA_PREFIXES) if prefix != TP_PREFIX
+)
+
+
+def _era_delta_report(drawable_dir: Path = DRAWABLE_HDPI) -> list[dict[str, object]]:
+    """Mean per-pixel RGB difference between every pair of eras.
+
+    Each icon is flattened onto black (so clipped corners count as a visible
+    difference), then compared with the same app in the other era. The result
+    is the mean absolute channel difference over all shared apps, in percent
+    of full scale.
+    """
+    Image, ImageChops, _ = _preview_pillow_modules()
+    from PIL import ImageStat  # type: ignore
+
+    images: dict[str, dict[str, object]] = {prefix: {} for prefix in ERA_DELTA_ORDER}
+    for path in sorted(drawable_dir.glob("*.png")):
+        prefix = next((p for p in ERA_DELTA_ORDER if path.stem.startswith(p)), "")
+        if not prefix:
+            continue
+        with Image.open(path) as raw:
+            icon = raw.convert("RGBA")
+        flat = Image.new("RGB", icon.size, (0, 0, 0))
+        flat.paste(icon, mask=icon.getchannel("A"))
+        images[prefix][path.stem.removeprefix(prefix)] = flat
+
+    report: list[dict[str, object]] = []
+    for index, left in enumerate(ERA_DELTA_ORDER):
+        for right in ERA_DELTA_ORDER[index + 1:]:
+            shared = sorted(set(images[left]) & set(images[right]))
+            if not shared:
+                continue
+            total = 0.0
+            for app in shared:
+                a = images[left][app]
+                b = images[right][app]
+                if a.size != b.size:
+                    b = b.resize(a.size)
+                means = ImageStat.Stat(ImageChops.difference(a, b)).mean
+                total += sum(means) / len(means)
+            report.append(
+                {
+                    "left": left.rstrip("_"),
+                    "right": right.rstrip("_"),
+                    "apps": len(shared),
+                    "mean_delta_pct": round(total / len(shared) / 255 * 100, 2),
+                }
+            )
+    return report
+
+
+def _print_era_delta_report(report: list[dict[str, object]]) -> None:
+    if not report:
+        print("era delta: no era pairs share an app")
+        return
+    apps = max(int(row["apps"]) for row in report)
+    print(f"era delta (mean per-pixel RGB difference, up to {apps} shared apps per pair):")
+    for row in report:
+        print(f"  {row['left']:<9} vs {row['right']:<9} {float(row['mean_delta_pct']):>6.2f}%")
+
+
 def cmd_preview_regression(args: argparse.Namespace) -> int:
     baseline = _repo_relative_path(
         getattr(args, "baseline", None) or str(PREVIEW_REGRESSION_BASELINE)
@@ -4347,6 +4409,18 @@ def cmd_preview_regression(args: argparse.Namespace) -> int:
             f"{tint_audit['simulation_count']} wallpaper/theme simulations; "
             f"min {tint_audit['min_observed_contrast_ratio']}:1)"
         )
+
+    era_delta = _era_delta_report()
+    _print_era_delta_report(era_delta)
+    min_era_delta = getattr(args, "min_era_delta", None)
+    if min_era_delta is not None:
+        too_close = [row for row in era_delta if float(row["mean_delta_pct"]) < float(min_era_delta)]
+        if too_close:
+            print(f"era delta check: FAIL ({len(too_close)} pair(s) under {float(min_era_delta):.2f}%)", file=sys.stderr)
+            for row in too_close:
+                print(f"  - {row['left']} vs {row['right']}: {float(row['mean_delta_pct']):.2f}%", file=sys.stderr)
+            return 1
+        print(f"era delta check: OK (every pair at least {float(min_era_delta):.2f}%)")
     return 0
 
 
@@ -6185,6 +6259,14 @@ def _build_parser() -> argparse.ArgumentParser:
         "--skip-tint-contrast",
         action="store_true",
         help="Skip Android themed-icon tint contrast/readability checks.",
+    )
+    preview_p.add_argument(
+        "--min-era-delta",
+        type=float,
+        default=None,
+        metavar="PCT",
+        help="Fail when any era pair's mean per-pixel difference is under PCT percent "
+        "(the per-pair report always prints).",
     )
     preview_p.set_defaults(func=cmd_preview_regression)
 

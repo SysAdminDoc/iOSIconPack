@@ -43,6 +43,26 @@ class PreviewRegressionTest(unittest.TestCase):
         self.assertEqual(set(entry["renders"]), set(self.icontool.PREVIEW_MASKS))
         self.assertEqual(entry["alpha_bounds"], [18, 18, 175, 175])
 
+    def test_era_delta_report_measures_each_era_pair(self) -> None:
+        Image, _, _ = self.icontool._preview_pillow_modules()
+        with tempfile.TemporaryDirectory() as tmp:
+            Image.new("RGBA", (8, 8), (100, 100, 100, 255)).save(Path(tmp) / "ios14_app.png")
+            Image.new("RGBA", (8, 8), (100, 100, 100, 255)).save(Path(tmp) / "ios15_app.png")
+            # Red channel 51 higher: (51 + 0 + 0) / 3 = 17 of 255 = 6.67%.
+            Image.new("RGBA", (8, 8), (151, 100, 100, 255)).save(Path(tmp) / "ios18_app.png")
+            # Fully transparent flattens to black: 100 of 255 = 39.22% from ios14.
+            Image.new("RGBA", (8, 8), (100, 100, 100, 0)).save(Path(tmp) / "ios26_lg_app.png")
+            Image.new("RGBA", (8, 8), (1, 2, 3, 255)).save(Path(tmp) / "tp_app.png")
+
+            report = self.icontool._era_delta_report(Path(tmp))
+
+        deltas = {(row["left"], row["right"]): row["mean_delta_pct"] for row in report}
+        self.assertEqual(deltas[("ios14", "ios15")], 0.0)
+        self.assertEqual(deltas[("ios14", "ios18")], 6.67)
+        self.assertEqual(deltas[("ios14", "ios26_lg")], 39.22)
+        self.assertEqual(len(deltas), 6)
+        self.assertFalse(any("tp" in pair for pair in map("".join, deltas)))
+
     def test_diff_reports_source_and_mask_changes(self) -> None:
         base_renders = {mask: "same" for mask in self.icontool.PREVIEW_MASKS}
         expected = {

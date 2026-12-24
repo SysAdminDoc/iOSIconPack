@@ -862,7 +862,7 @@ def _comparison_html() -> str:
     rows_html = "\n".join(rows)
     return f"""\
 <section id="compare-view" role="tabpanel" aria-labelledby="tab-compare" hidden>
-  <p class="compare-note">Icons with era variants shown across all 6 design eras.</p>
+  <p class="compare-note">Every app with era variants, side by side. iOS 18 uses each app's current App Store art and iOS 14 to 17 are color variations of it, so they differ in tone more than shape. iOS 26 Liquid Glass adds a frosted glass finish.</p>
   <div class="cmp-scroll">
     <table class="cmp-table">
       <caption class="sr-only">Icon artwork comparison by iOS era</caption>

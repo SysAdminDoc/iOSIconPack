@@ -13,9 +13,11 @@ Summary: Six eras of iOS-inspired icons and original wallpapers for Android
 
 Description: |-
   iOS Icon Pack gives supported Android launchers an iOS-inspired look across
-  six visual eras: iOS 14 through iOS 18, plus iOS 26 Liquid Glass. Browse every
-  style in the app, use the iOS 18 mapping by default, or choose individual
-  alternatives through a launcher's icon picker.
+  six visual eras: iOS 14 through iOS 18, plus iOS 26 Liquid Glass. iOS 18 uses
+  each app's current App Store art, and iOS 14 to 17 are color variations of it.
+  iOS 26 adds a frosted Liquid Glass finish on top. Browse every style in the
+  app, use the iOS 18 mapping by default, or choose individual alternatives
+  through a launcher's icon picker.
 
   Features:
   * 342 era variants and 25 exact icons for popular third-party apps
