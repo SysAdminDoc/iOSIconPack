@@ -1084,9 +1084,11 @@ def _dw_insert(content: str, drawable: str) -> str:
             later_pat = re.compile(r'<category title="' + re.escape(later) + r'"[^/]*/>')
             lm = later_pat.search(content)
             if lm:
-                # Insert before the next existing category (with preceding blank line).
-                before = content[:lm.start()].rstrip("\n")
-                return before + block + "\n\n" + content[lm.start():]
+                # Insert before the next existing category, a blank line on each
+                # side, cutting at the start of its line so its indent stays put.
+                line_start = content.rfind("\n", 0, lm.start()) + 1
+                before = content[:line_start].rstrip()
+                return before + "\n" + block + "\n\n" + content[line_start:]
         # No later category found — append before </resources>.
         return _insert_before_close(content, "</resources>", block)
 

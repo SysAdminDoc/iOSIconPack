@@ -361,7 +361,6 @@
     <item drawable="ios26_lg_youtube" />
     <item drawable="ios26_lg_zoom" />
 
-    
     <category title="iOS 27" />
     <item drawable="ios27_amazon" />
     <item drawable="ios27_appstore" />
@@ -421,7 +420,7 @@
     <item drawable="ios27_youtube" />
     <item drawable="ios27_zoom" />
 
-<category title="Glyph" />
+    <category title="Glyph" />
     <item drawable="glyph_ios14_amazon" />
     <item drawable="glyph_ios14_appstore" />
     <item drawable="glyph_ios14_calculator" />
