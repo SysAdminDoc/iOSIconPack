@@ -56,4 +56,13 @@
     <color name="amoledThemeSnackbarBackgroundColor">#f2f2f7</color>
     <color name="amoledThemeSnackbarTextColor">#de000000</color>
     <color name="amoledThemeSnackbarButtonColor">#0A84FF</color>
+
+    <!-- Shape preview and compare screen, light. values-night holds the dark set. -->
+    <color name="preview_background">#f2f2f7</color>
+    <color name="preview_chip">#e5e5ea</color>
+    <color name="preview_accent">#007AFF</color>
+    <color name="preview_on_accent">#ffffff</color>
+    <color name="preview_ripple">#1f000000</color>
+    <color name="preview_primary_text">#1c1c1e</color>
+    <color name="preview_secondary_text">#6c6c70</color>
 </resources>

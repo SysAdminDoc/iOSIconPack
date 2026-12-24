@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shape preview and compare screen, dark. Matches the AMOLED dashboard. -->
+    <color name="preview_background">#000000</color>
+    <color name="preview_chip">#1c1c1e</color>
+    <color name="preview_accent">#0A84FF</color>
+    <color name="preview_on_accent">#ffffff</color>
+    <color name="preview_ripple">#33ffffff</color>
+    <color name="preview_primary_text">#ebebf5</color>
+    <color name="preview_secondary_text">#98989f</color>
+</resources>

@@ -175,7 +175,7 @@
             android:name=".ShapePreviewActivity"
             android:exported="true"
             android:label="@string/shape_preview_title"
-            android:theme="@android:style/Theme.Material.NoActionBar">
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 

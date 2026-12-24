@@ -24,15 +24,20 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
+import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.GridView
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import org.xmlpull.v1.XmlPullParser
 import kotlin.concurrent.thread
 import kotlin.math.min
@@ -44,8 +49,12 @@ import kotlin.math.min
  *
  * iosiconpack://preview/apps shows the installed apps the pack covers instead,
  * each with its current icon beside the pack's.
+ *
+ * It's an AppCompat DayNight activity so it follows the light or dark theme
+ * picked in the dashboard (Frames sets the app-wide night mode), or the system
+ * theme when the dashboard hasn't set one.
  */
-class ShapePreviewActivity : ComponentActivity() {
+class ShapePreviewActivity : AppCompatActivity() {
 
     private var shape = IconShape.SQUIRCLE
     private var era = PreviewEra.entries.first()
@@ -53,6 +62,8 @@ class ShapePreviewActivity : ComponentActivity() {
     private var compare = false
     private var installedApps: List<PreviewIcon> = emptyList()
     private lateinit var subtitle: TextView
+    private lateinit var grid: GridView
+    private lateinit var emptyText: TextView
     private val drawableIds = HashMap<String, Int>()
     private val shapeChips = LinkedHashMap<IconShape, TextView>()
     private val eraChips = LinkedHashMap<PreviewEra, TextView>()
@@ -61,7 +72,7 @@ class ShapePreviewActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        window.setBackgroundDrawable(ColorDrawable(BACKGROUND))
+        window.setBackgroundDrawable(ColorDrawable(color(R.color.preview_background)))
         savedInstanceState?.getString(KEY_SHAPE)
             ?.let { saved -> IconShape.entries.firstOrNull { it.name == saved } }
             ?.let { shape = it }
@@ -115,11 +126,16 @@ class ShapePreviewActivity : ComponentActivity() {
             }
         }.sortedBy { it.label.lowercase() }
         runOnUiThread {
+            if (isDestroyed) return@runOnUiThread
             installedApps = covered
             subtitle.text = getString(R.string.compare_subtitle, covered.size, installed.size)
+            // Set only now, so the message doesn't flash while the apps are still loading.
+            grid.emptyView = emptyText
             render()
         }
     }
+
+    private fun color(id: Int): Int = ContextCompat.getColor(this, id)
 
     @SuppressLint("DiscouragedApi")
     private fun drawableId(name: String): Int =
@@ -128,28 +144,32 @@ class ShapePreviewActivity : ComponentActivity() {
     private fun buildContent(): View {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(BACKGROUND)
+            setBackgroundColor(color(R.color.preview_background))
         }
         root.addView(
             label(
                 getString(if (compare) R.string.compare_title else R.string.shape_preview_title),
                 24f,
-                PRIMARY_TEXT,
+                color(R.color.preview_primary_text),
             ).apply {
                 paint.isFakeBoldText = true
                 setPadding(dp(20), dp(16), dp(20), dp(4))
+                ViewCompat.setAccessibilityHeading(this, true)
             },
         )
         subtitle = label(
             getString(if (compare) R.string.compare_loading else R.string.shape_preview_subtitle),
             14f,
-            SECONDARY_TEXT,
-        ).apply { setPadding(dp(20), 0, dp(20), dp(12)) }
+            color(R.color.preview_secondary_text),
+        ).apply {
+            setPadding(dp(20), 0, dp(20), dp(12))
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        }
         root.addView(subtitle)
         root.addView(chipRow(IconShape.entries, shapeChips, ::shapeName) { shape = it; render() })
         root.addView(chipRow(PreviewEra.entries, eraChips, { it.label }) { era = it; render() })
 
-        val grid = GridView(this).apply {
+        grid = GridView(this).apply {
             numColumns = GridView.AUTO_FIT
             columnWidth = dp(if (compare) 148 else 84)
             stretchMode = GridView.STRETCH_COLUMN_WIDTH
@@ -158,7 +178,18 @@ class ShapePreviewActivity : ComponentActivity() {
             selector = ColorDrawable(Color.TRANSPARENT)
             adapter = this@ShapePreviewActivity.adapter
         }
-        root.addView(grid, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        emptyText = label(getString(R.string.compare_empty), 16f, color(R.color.preview_secondary_text)).apply {
+            gravity = Gravity.CENTER
+            visibility = View.GONE
+        }
+        val body = FrameLayout(this).apply {
+            addView(grid, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            addView(
+                emptyText,
+                FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER),
+            )
+        }
+        root.addView(body, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
 
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
             val bars = insets.getInsets(
@@ -166,6 +197,7 @@ class ShapePreviewActivity : ComponentActivity() {
             )
             view.setPadding(bars.left, bars.top, bars.right, 0)
             grid.setPadding(dp(12), dp(16), dp(12), dp(16) + bars.bottom)
+            emptyText.setPadding(dp(32), 0, dp(32), bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
         return root
@@ -182,13 +214,14 @@ class ShapePreviewActivity : ComponentActivity() {
             setPadding(dp(16), dp(4), dp(8), dp(4))
         }
         options.forEach { option ->
-            val chip = label(name(option), 14f, PRIMARY_TEXT).apply {
+            val chip = label(name(option), 14f, color(R.color.preview_primary_text)).apply {
                 gravity = Gravity.CENTER
                 minHeight = dp(44)
                 setPadding(dp(16), 0, dp(16), 0)
                 isClickable = true
                 isFocusable = true
                 setOnClickListener { onPick(option) }
+                ViewCompat.setAccessibilityDelegate(this, ChipAccessibility)
             }
             chips[option] = chip
             row.addView(
@@ -219,12 +252,13 @@ class ShapePreviewActivity : ComponentActivity() {
 
     private fun styleChip(chip: TextView, selected: Boolean) {
         chip.isSelected = selected
+        ViewCompat.setStateDescription(chip, if (selected) getString(R.string.shape_preview_chip_selected) else null)
         val pill = GradientDrawable().apply {
             cornerRadius = dp(22).toFloat()
-            setColor(if (selected) ACCENT else CHIP)
+            setColor(color(if (selected) R.color.preview_accent else R.color.preview_chip))
         }
-        chip.background = RippleDrawable(ColorStateList.valueOf(RIPPLE), pill, null)
-        chip.setTextColor(if (selected) Color.WHITE else PRIMARY_TEXT)
+        chip.background = RippleDrawable(ColorStateList.valueOf(color(R.color.preview_ripple)), pill, null)
+        chip.setTextColor(color(if (selected) R.color.preview_on_accent else R.color.preview_primary_text))
     }
 
     private fun shapeName(option: IconShape): String = getString(
@@ -276,7 +310,7 @@ class ShapePreviewActivity : ComponentActivity() {
     private inner class IconCell(context: Context) : LinearLayout(context) {
         private val icon = MaskedIconView(context)
         private val original = ImageView(context)
-        private val caption = label("", 12f, SECONDARY_TEXT).apply {
+        private val caption = label("", 12f, color(R.color.preview_secondary_text)).apply {
             gravity = Gravity.CENTER
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
@@ -309,16 +343,19 @@ class ShapePreviewActivity : ComponentActivity() {
         }
     }
 
+    /** Lets TalkBack read each chip as a button; its state description says which one is picked. */
+    private object ChipAccessibility : AccessibilityDelegateCompat() {
+        override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+            super.onInitializeAccessibilityNodeInfo(host, info)
+            info.className = Button::class.java.name
+            info.isSelected = host.isSelected
+        }
+    }
+
     private companion object {
         const val COMPARE_PATH = "apps"
         const val KEY_SHAPE = "shape"
         const val KEY_ERA = "era"
-        const val BACKGROUND = 0xFF000000.toInt()
-        const val CHIP = 0xFF1C1C1E.toInt()
-        const val ACCENT = 0xFF0A84FF.toInt()
-        const val RIPPLE = 0x33FFFFFF
-        const val PRIMARY_TEXT = 0xFFEBEBF5.toInt()
-        const val SECONDARY_TEXT = 0xFF98989F.toInt()
     }
 }
 

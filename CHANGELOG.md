@@ -10,6 +10,7 @@ All notable changes to iOSIconPack will be documented in this file.
 
 ### Changed
 - Lawnchair is the first launcher card on the home screen now, and Nova moved down the list. The Samsung note also reminds you to apply the pack in Theme Park again after each update so new icons show up.
+- The shape preview and compare screens follow the light or dark theme you picked in the dashboard instead of always being black. TalkBack reads their filter chips as buttons and says which one is selected, and the compare screen explains what to do when none of your apps are in the pack yet.
 
 ### Fixed
 - Tapping a launcher card on the home screen (Nova, Lawnchair, Samsung One UI and the rest) opened a browser picker instead of applying the pack. The cards go straight to the launcher now.

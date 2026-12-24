@@ -21,4 +21,6 @@
     <string name="compare_subtitle">%1$d of your %2$d apps have an icon in this pack. Your current icon is on the left.</string>
     <string name="compare_current_icon">%1$s, current icon</string>
     <string name="compare_pack_icon">%1$s, icon from this pack</string>
+    <string name="compare_empty">None of the apps on this phone have an icon in the pack yet. You can ask for them with Request an Icon on the home screen.</string>
+    <string name="shape_preview_chip_selected">Selected</string>
 </resources>
