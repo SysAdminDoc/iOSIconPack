@@ -39,12 +39,3 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Touches: app/proguard-rules.pro (only if it reproduces)
   Acceptance: A release build on an API 33 emulator opens two categories in a row without crashing. If it crashes, a keep rule fixes it and the finding goes to the upstream issue.
   Complexity: S
-
-### P3
-
-- [ ] P3 — List the apps the pack doesn't cover in Compare
-  Why: Compare counts uncovered apps but doesn't name them, so people can't tell what to request.
-  Evidence: On an emulator, Compare showed "15 of your 21 apps" and listed only the covered ones (`ShapePreviewActivity`).
-  Touches: app/src/main/kotlin/com/sysadmindoc/iosicons/ShapePreviewActivity.kt, app/src/main/res/values/strings.xml
-  Acceptance: Compare lists uncovered launcher apps by label, with an action that starts an icon request for them. It works offline.
-  Complexity: M
