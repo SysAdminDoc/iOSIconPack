@@ -33,13 +33,6 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Acceptance: Tile pixels outside the squircle have alpha 0. Kvaesitso's fallback rendering on an emulator is unchanged. The preview regression baseline is updated.
   Complexity: S
 
-- [ ] P2 — Add Nova keyword components for phone makers' system apps
-  Why: One row per keyword themes each phone maker's own dialer, messages, camera, browser and other system apps.
-  Evidence: The teslacoil/Example_NovaTheme README lists `:BROWSER`, `:CALCULATOR`, `:CALENDAR`, `:CAMERA`, `:CLOCK`, `:CONTACTS`, `:EMAIL`, `:GALLERY`, `:PHONE` and `:SMS`. The Arcticons appfilter uses 12 keywords, and this pack uses 0. HomeTint applies keyword icons in Pixel Launcher.
-  Touches: app/src/main/res/xml/appfilter.xml, app/src/main/assets/appfilter.xml, scripts/validate_appfilter.py, scripts/icontool_lib/appfilter.py, tests/test_validate_appfilter.py
-  Acceptance: The appfilter maps each keyword to existing iOS 18 art. The validator accepts the known keywords, rejects unknown ones and leaves them out of the grayscale map and coverage counts. Checked in a launcher that reads keywords (Needs live validation).
-  Complexity: S
-
 - [ ] P2 — Reproduce Blueprint #340 on Android 13
   Why: An upstream report says Blueprint 2.6.0, the dashboard this pack ships, crashes in R8 builds when a second icon category is opened.
   Evidence: Blueprint #340 (2026-11-17, open, no maintainer reply) shows an NPE in `IconsCategoryActivity` `getParcelableExtra` on Android 13. Not reproduced with a minified release build on an API 36 emulator.
