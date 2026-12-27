@@ -48,6 +48,8 @@ from .common import (
 
 RES_VALUES = REPO_ROOT / "app/src/main/res/values"
 HOME_SETUP_XML = REPO_ROOT / "app/src/main/res/values/home_setup.xml"
+ABOUT_SETUP_XML = REPO_ROOT / "app/src/main/res/values/about_setup.xml"
+ABOUT_CREDIT_ARRAYS = ("credits_titles", "credits_descriptions", "credits_photos", "credits_buttons", "credits_links")
 LAUNCHER_APPLY_KT = REPO_ROOT / "app/src/main/kotlin/com/sysadmindoc/iosicons/LauncherApplyActivity.kt"
 STRINGS_XML = REPO_ROOT / "app/src/main/res/values/strings.xml"
 BUG_REPORT_TEMPLATE = REPO_ROOT / ".github/ISSUE_TEMPLATE/bug-report.yml"
@@ -1322,6 +1324,18 @@ def _home_apply_card_errors() -> list[str]:
     return errors
 
 
+def _about_credits_errors() -> list[str]:
+    """Frames 3.8.0's AboutActivity shows no pack credit unless the five arrays line up."""
+    try:
+        root = ET.parse(ABOUT_SETUP_XML).getroot()
+    except (OSError, ET.ParseError) as exc:
+        return [f"cannot read {_display_path(ABOUT_SETUP_XML)}: {exc}"]
+    lengths = {name: len(_values_string_array(root, name)) for name in ABOUT_CREDIT_ARRAYS}
+    if len(set(lengths.values())) != 1:
+        return [f"about credits arrays must have equal lengths, or Frames hides every credit: {lengths}"]
+    return []
+
+
 def _launcher_apply_deep_link_errors() -> list[str]:
     manifest = REPO_ROOT / "app/src/main/AndroidManifest.xml"
     try:
@@ -1416,6 +1430,7 @@ def cmd_launcher_compat_check(args: argparse.Namespace) -> int:  # noqa: ARG001
     if core_missing:
         errors.extend(f"launcher core resource missing: {item}" for item in core_missing)
     errors.extend(_home_apply_card_errors())
+    errors.extend(_about_credits_errors())
     errors.extend(_launcher_apply_deep_link_errors())
     errors.extend(_launcher_apply_diagnostic_errors())
 

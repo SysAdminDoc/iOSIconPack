@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Frames shows none of these unless all five arrays have the same length. -->
     <string-array name="credits_photos" translatable="false">
+        <item>android.resource://com.sysadmindoc.iosicons/mipmap/ic_launcher</item>
+        <!-- The photo Frames' own credits already load, so About reaches no new host. -->
+        <item>https://jahir.dev/static/images/jahir/jahir.jpg</item>
     </string-array>
     <string-array name="credits_titles" translatable="false">
         <item>SysAdminDoc</item>
@@ -9,6 +13,10 @@
     <string-array name="credits_descriptions">
         <item>Icon pack creator and maintainer</item>
         <item>Open-source dashboard framework by Jahir Fiquitiva</item>
+    </string-array>
+    <string-array name="credits_buttons" translatable="false">
+        <item>GitHub</item>
+        <item>GitHub</item>
     </string-array>
     <string-array name="credits_links" translatable="false">
         <item>https://github.com/SysAdminDoc</item>
