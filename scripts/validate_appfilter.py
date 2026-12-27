@@ -15,6 +15,8 @@ Checks enforced:
   6. The fallback tags for unmapped apps (`<iconback>`, `<iconmask>`,
      `<iconupon>`) name drawables that exist, and `<scale factor>` is a number
      above 0 and at most 1.
+  7. A keyword component (`:PHONE` and the like, which Nova matches to each
+     phone maker's own system app) is one of NOVA_KEYWORD_COMPONENTS.
 
 Exit code is non-zero on any failure; run this locally before release.
 """
@@ -173,6 +175,11 @@ def _validate_appfilter(path: Path, drawables: set[str], errors: list[str]) -> N
                 f"{label}: missing drawable '{drawable}' "
                 f"for component {component}"
             )
+        if component.startswith(":") and component not in NOVA_KEYWORD_COMPONENTS:
+            errors.append(
+                f"{label}: unknown keyword component {component} "
+                f"(known: {', '.join(sorted(NOVA_KEYWORD_COMPONENTS))})"
+            )
         if component in components:
             # A repeat inflates every published mapping count even when it
             # points at the same drawable, so any repeat fails.
@@ -202,6 +209,13 @@ def _validate_appfilter(path: Path, drawables: set[str], errors: list[str]) -> N
 
 
 FALLBACK_IMAGE_TAGS = ("iconback", "iconmask", "iconupon")
+
+# The system-app keywords Nova documents (teslacoil/Example_NovaTheme). Other
+# launchers ignore them, and the mapping counts leave them out.
+NOVA_KEYWORD_COMPONENTS = frozenset({
+    ":BROWSER", ":CALCULATOR", ":CALENDAR", ":CAMERA", ":CLOCK",
+    ":CONTACTS", ":EMAIL", ":GALLERY", ":PHONE", ":SMS",
+})
 
 
 def _validate_fallback_tags(root: ET.Element, label: str, drawables: set[str], errors: list[str]) -> None:

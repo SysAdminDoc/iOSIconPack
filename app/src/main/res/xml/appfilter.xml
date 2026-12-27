@@ -16,6 +16,21 @@
     <iconmask img1="iconmask_squircle" />
     <scale factor="0.75" />
 
+    <!-- ==================== SYSTEM-APP KEYWORDS (NOVA) ==================== -->
+    <!-- Nova matches each keyword to the phone maker's own app, so one line themes
+         dialers, cameras and the like on phones the rows below don't list. Other
+         launchers ignore them. scripts/validate_appfilter.py lists the known keywords. -->
+    <item component=":BROWSER" drawable="ios18_safari" />
+    <item component=":CALCULATOR" drawable="ios18_calculator" />
+    <item component=":CALENDAR" drawable="ios18_calendar" />
+    <item component=":CAMERA" drawable="ios18_camera" />
+    <item component=":CLOCK" drawable="ios18_clock_dynamic" />
+    <item component=":CONTACTS" drawable="ios18_phone" />
+    <item component=":EMAIL" drawable="ios18_mail" />
+    <item component=":GALLERY" drawable="ios18_photos" />
+    <item component=":PHONE" drawable="ios18_phone" />
+    <item component=":SMS" drawable="ios18_messages" />
+
     <!-- ==================== PHONE / DIALER ==================== -->
     <item component="ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}" drawable="ios18_phone" />
     <item component="ComponentInfo{com.android.dialer/com.android.dialer.DialtactsActivity}" drawable="ios18_phone" />

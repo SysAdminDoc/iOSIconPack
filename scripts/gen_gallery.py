@@ -153,7 +153,11 @@ def _parse_drawables() -> list[tuple[str, list[str]]]:
 def _parse_component_counts() -> dict[str, int]:
     """Return {drawable_name: unique component count}."""
     text = APPFILTER_XML.read_text(encoding="utf-8")
-    by_component = dict(re.findall(r'<item\s+component="([^"]+)"\s+drawable="([^"]+)"', text))
+    by_component = {
+        component: drawable
+        for component, drawable in re.findall(r'<item\s+component="([^"]+)"\s+drawable="([^"]+)"', text)
+        if not component.startswith(":")  # Nova's :PHONE-style keywords aren't app mappings
+    }
     counts: dict[str, int] = defaultdict(int)
     for drawable in by_component.values():
         # A live clock's components count toward the static icon the gallery shows.

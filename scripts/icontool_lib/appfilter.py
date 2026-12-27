@@ -107,6 +107,8 @@ def _calendar_prefixes(appfilter_text: str) -> dict[str, str]:
     for component, drawable in re.findall(
         r'<item\s+component="([^"]+)"\s+drawable="([^"]+)"', appfilter_text
     ):
+        if component.startswith(KEYWORD_COMPONENT_PREFIX):
+            continue  # Nova's :CALENDAR keyword names no component a <calendar> tag could use
         if drawable not in has_days:
             has_days[drawable] = drawable.endswith("calendar") and all(
                 _drawable_exists(f"{drawable}_{day}") for day in CALENDAR_DAYS
@@ -227,6 +229,8 @@ def _insert_before_close(content: str, close_tag: str, new_line: str) -> str:
 # ---------------------------------------------------------------------------
 
 _COMPONENT_INFO_RE = re.compile(r"ComponentInfo\{([^/]+)/([^}]+)\}")
+# Nova's system-app keywords (`:PHONE`, `:SMS`, ...); validate_appfilter.py lists the known ones.
+KEYWORD_COMPONENT_PREFIX = ":"
 
 
 def _parse_component(raw: str) -> tuple[str, str]:
@@ -379,6 +383,8 @@ def _af_component_index(content: str) -> tuple[dict[str, str], dict[str, list[tu
     by_package: dict[str, list[tuple[str, str]]] = {}
     item_re = re.compile(r'<item\s+component="([^"]+)"\s+drawable="([^"]+)"')
     for component, drawable in item_re.findall(content):
+        if component.startswith(KEYWORD_COMPONENT_PREFIX):
+            continue  # Nova keywords stand for a system app, not one more mapping
         by_component[component] = drawable
         try:
             package, _ = _parse_component(component)

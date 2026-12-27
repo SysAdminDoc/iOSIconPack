@@ -11,6 +11,7 @@ All notable changes to iOSIconPack will be documented in this file.
 - Apps the pack has no icon for now sit at three-quarter size on a light tile in Kvaesitso, cropped to a squircle, so they line up with the pack's icons instead of showing as bare circles. Lawnchair ignores the tile and shows them as before.
 - An instrumented test taps the Preview Icon Shapes, Compare With Your Apps and Lawnchair cards the way you do, and fails if one opens a browser or app picker. Run it on an emulator with `./gradlew connectedDebugAndroidTest`, or add `--device` to `icontool.py preflight`.
 - The README has setup steps for Samsung and Oppo phones. Samsung users are told to leave Theme Park's Shape unmodified and set Effects to None, since its effects can skip icons and wash out their colours, with a guide for phones that don't offer Good Lock. Oppo users get the System Launcher cache fix for shuffled icons.
+- Nova's system-app keywords (`:PHONE`, `:SMS`, `:CAMERA`, `:BROWSER`, `:CALENDAR`, `:CLOCK`, `:CALCULATOR`, `:CONTACTS`, `:EMAIL` and `:GALLERY`), so Nova themes each phone maker's own dialer, messages, camera and other system apps with iOS 18 icons even where the appfilter doesn't list them. `validate_appfilter.py` rejects unknown keywords, and the published mapping counts leave keywords out.
 
 ### Fixed
 - The Lawnchair card now tells you to force-stop Lawnchair after you update the pack. Lawnchair keeps the icon list it read before the update until it restarts, even if you pick the pack again, so new icons and the live Clock didn't show.
