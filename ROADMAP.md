@@ -112,20 +112,6 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Acceptance: With the GitHub app installed, the card opens the form, or a Markdown-prefilled issue if the form doesn't load. The result is recorded in CONTRIBUTING's device tests.
   Complexity: S
 
-- [ ] P3 — Prepare for AGP 9.6
-  Why: AGP 9.6 needs build-tools 37.0.0, and the build pins 36.0.0.
-  Evidence: AGP 9.6.0-rc01 (2026-12-15) release notes require Gradle 9.9.3 and build-tools 37.0.0. The build has AGP 9.5.3 and build-tools 36.0.0.
-  Touches: buildSrc/src/main/java/Versions.kt, gradle/verification-metadata.xml, scripts/icontool_lib/release.py
-  Acceptance: Once 9.6.0 stable ships, the build moves to it with build-tools 37.0.0 and regenerated verification metadata, and `preflight` passes.
-  Complexity: S
-
-- [ ] P3 — Raise the Pillow floor to 13.1.0 when it ships
-  Why: 13.1.0 should carry the fix for the one open Pillow advisory.
-  Evidence: GHSA-rr9w-vmjp-9cg9 has no patched version (13.0.0 is the latest). The draft 13.1.0 notes have a Security section. `release.py` keeps the advisory in `UNREACHABLE_ADVISORIES`.
-  Touches: requirements.txt, scripts/icontool_lib/release.py, tests/test_dependency_audit.py
-  Acceptance: `requirements.txt` requires `Pillow>=13.1.0`, the advisory's unreachable entry is gone, and `dependency-audit` passes.
-  Complexity: S
-
 - [ ] P3 — Ask Blueprint to support display names for icons and categories
   Why: Labels read "Ios18dark Amazon" and "IOS 18" because Blueprint formats drawable names and category titles itself.
   Evidence: Emulator labels; Blueprint's `blueprintFormat()` string extension runs on both.
