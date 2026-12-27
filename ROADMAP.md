@@ -61,13 +61,6 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Acceptance: The merged release manifest carries the action. `adb shell cmd package query-activities -a com.motorola.launcher.ACTION_ICON_PACK` lists the pack on an emulator.
   Complexity: S
 
-- [ ] P2 — Unit-test the other nine apply targets
-  Why: Only Lawnchair's intent building has tests. Niagara, Smart, Action, OnePlus, Projectivy, ADW, Apex, Nova and Samsung have none.
-  Evidence: `LauncherApplyActivity.APPLY_TARGETS` is a private companion map, and `LauncherIntentsTest` covers Lawnchair only.
-  Touches: app/src/main/kotlin/com/sysadmindoc/iosicons/LauncherApplyActivity.kt, app/src/test/kotlin/com/sysadmindoc/iosicons/
-  Acceptance: A JVM test checks each target's action, package, extras and fallback.
-  Complexity: S
-
 - [ ] P2 — Send users without Lawnchair to Lawnchair's releases page
   Why: The fallback opens `market://details?id=app.lawnchair`, which is the package of Lawnchair's GitHub build.
   Evidence: In `LauncherApplyActivity`, the Lawnchair target sets `fallbackPackage = "app.lawnchair"`. In Lawnchair's build.gradle, the github flavor uses `app.lawnchair` and the other flavors use `.play` and `.nightly`. `LauncherIntents.LAWNCHAIR_PACKAGES` already detects all three when Lawnchair is installed.

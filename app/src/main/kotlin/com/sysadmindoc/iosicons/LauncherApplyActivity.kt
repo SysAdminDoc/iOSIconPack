@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -30,7 +29,7 @@ class LauncherApplyActivity : Activity() {
 
     private fun route(sourceIntent: Intent?) {
         val slug = sourceIntent?.data?.lastPathSegment?.lowercase(Locale.US)
-        val target = APPLY_TARGETS[slug]
+        val target = LauncherIntents.TARGETS[slug]
         if (target == null) {
             copyDiagnostics(
                 ApplyFailureDiagnostic(
@@ -50,36 +49,41 @@ class LauncherApplyActivity : Activity() {
             Toast.makeText(this, message, Toast.LENGTH_LONG).show()
         }
 
-        val applyIntent = target.intentFactory(this)
+        val spec = target.apply(packageName) { pkg -> packageManager.getLaunchIntentForPackage(pkg) != null }
+        val applyIntent = spec.resolve(packageManager::getLaunchIntentForPackage)
+        if (applyIntent == null) {
+            handleApplyFailure(slug, target, spec.diagnosticSummary(), "not installed")
+            return
+        }
         try {
-            startActivity(applyIntent)
+            startActivity(applyIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (error: ActivityNotFoundException) {
-            handleApplyFailure(slug, target, applyIntent, error::class.java.simpleName)
+            handleApplyFailure(slug, target, applyIntent.diagnosticSummary(), error::class.java.simpleName)
         } catch (error: SecurityException) {
-            handleApplyFailure(slug, target, applyIntent, error::class.java.simpleName)
+            handleApplyFailure(slug, target, applyIntent.diagnosticSummary(), error::class.java.simpleName)
         }
     }
 
     private fun handleApplyFailure(
         slug: String?,
-        target: ApplyTarget,
-        applyIntent: Intent,
+        target: LauncherTarget,
+        applyIntentSummary: String,
         failure: String,
     ) {
         copyDiagnostics(
             ApplyFailureDiagnostic(
                 slug = slug ?: "missing",
                 targetLabel = target.label,
-                targetPackage = target.targetPackage ?: "unknown",
+                targetPackage = target.targetPackage,
                 resolvedFallback = target.fallbackDescription(),
                 failure = failure,
-                applyIntentSummary = applyIntent.diagnosticSummary(),
+                applyIntentSummary = applyIntentSummary,
             ),
         )
         openFallback(target, copiedDiagnostics = true)
     }
 
-    private fun openFallback(target: ApplyTarget, copiedDiagnostics: Boolean) {
+    private fun openFallback(target: LauncherTarget, copiedDiagnostics: Boolean) {
         Toast.makeText(
             this,
             getString(
@@ -114,15 +118,6 @@ class LauncherApplyActivity : Activity() {
             ),
         )
     }
-
-    private data class ApplyTarget(
-        val label: String,
-        val fallbackPackage: String? = null,
-        val fallbackUrl: String? = null,
-        val targetPackage: String? = fallbackPackage,
-        val noticeResId: Int? = null,
-        val intentFactory: (Context) -> Intent,
-    )
 
     private data class ApplyFailureDiagnostic(
         val slug: String,
@@ -159,131 +154,22 @@ class LauncherApplyActivity : Activity() {
         return parts.ifEmpty { listOf("empty intent") }.joinToString(", ")
     }
 
-    private fun ApplyTarget.fallbackDescription(): String = when {
-        fallbackPackage != null -> "market://details?id=$fallbackPackage; " +
-            "https://play.google.com/store/apps/details?id=$fallbackPackage"
-        fallbackUrl != null -> fallbackUrl
-        else -> "none"
+    private fun IntentSpec.diagnosticSummary(): String = "launch $packageName"
+
+    private fun LauncherTarget.fallbackDescription(): String = when (val fallback = fallback) {
+        is FallbackSpec.Store -> "market://details?id=${fallback.packageName}; " +
+            "https://play.google.com/store/apps/details?id=${fallback.packageName}"
+        is FallbackSpec.Web -> fallback.url
     }
 
-    private fun ApplyTarget.fallbackIntents(): List<Intent> = when {
-        fallbackPackage != null -> listOf(
-            Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$fallbackPackage")),
+    private fun LauncherTarget.fallbackIntents(): List<Intent> = when (val fallback = fallback) {
+        is FallbackSpec.Store -> listOf(
+            Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${fallback.packageName}")),
             Intent(
                 Intent.ACTION_VIEW,
-                Uri.parse("https://play.google.com/store/apps/details?id=$fallbackPackage"),
+                Uri.parse("https://play.google.com/store/apps/details?id=${fallback.packageName}"),
             ),
         )
-        fallbackUrl != null -> listOf(Intent(Intent.ACTION_VIEW, Uri.parse(fallbackUrl)))
-        else -> emptyList()
-    }
-
-    private companion object {
-        private const val SAMSUNG_THEME_PARK_URL =
-            "https://www.one4studio.com/blog/custom-packs-samsung-oneui"
-
-        private fun Intent.newTask(): Intent = addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-
-        private fun launchIntent(context: Context, packageName: String): Intent =
-            context.packageManager.getLaunchIntentForPackage(packageName)
-                ?: Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName"))
-
-        private val APPLY_TARGETS: Map<String, ApplyTarget> = mapOf(
-            "nova" to ApplyTarget(
-                label = "Nova Launcher",
-                fallbackPackage = "com.teslacoilsw.launcher",
-            ) { context ->
-                Intent("com.teslacoilsw.launcher.APPLY_ICON_THEME")
-                    .setPackage("com.teslacoilsw.launcher")
-                    .putExtra("com.teslacoilsw.launcher.extra.ICON_THEME_TYPE", "GO")
-                    .putExtra("com.teslacoilsw.launcher.extra.ICON_THEME_PACKAGE", context.packageName)
-                    .newTask()
-            },
-            "action" to ApplyTarget(
-                label = "Action Launcher",
-                fallbackPackage = "com.actionlauncher.playstore",
-            ) { context ->
-                launchIntent(context, "com.actionlauncher.playstore")
-                    .putExtra("apply_icon_pack", context.packageName)
-                    .newTask()
-            },
-            "smart" to ApplyTarget(
-                label = "Smart Launcher",
-                fallbackPackage = "ginlemon.flowerfree",
-            ) { context ->
-                Intent("ginlemon.smartlauncher.setGSLTHEME")
-                    .putExtra("package", context.packageName)
-                    .newTask()
-            },
-            "oneplus" to ApplyTarget(
-                label = "OnePlus Launcher",
-                fallbackPackage = "net.oneplus.launcher",
-            ) {
-                Intent()
-                    .setComponent(
-                        ComponentName(
-                            "net.oneplus.launcher",
-                            "net.oneplus.launcher.IconPackSelectorActivity",
-                        ),
-                    )
-                    .newTask()
-            },
-            "lawnchair" to ApplyTarget(
-                label = "Lawnchair",
-                fallbackPackage = "app.lawnchair",
-                // Lawnchair reads a pack's appfilter once per process and never drops it,
-                // even when the pack is updated or picked again.
-                noticeResId = R.string.launcher_apply_lawnchair_notice,
-            ) { context ->
-                LauncherIntents.lawnchair(context.packageName) { pkg ->
-                    context.packageManager.getLaunchIntentForPackage(pkg) != null
-                }.toIntent().newTask()
-            },
-            "niagara" to ApplyTarget(
-                label = "Niagara Launcher",
-                fallbackPackage = "bitpit.launcher",
-            ) { context ->
-                Intent("bitpit.launcher.APPLY_ICONS")
-                    .setPackage("bitpit.launcher")
-                    .putExtra("packageName", context.packageName)
-                    .newTask()
-            },
-            "projectivy" to ApplyTarget(
-                label = "Projectivy Launcher",
-                fallbackPackage = "com.spocky.projengmenu",
-            ) { context ->
-                Intent("com.spocky.projengmenu.APPLY_ICONPACK")
-                    .setPackage("com.spocky.projengmenu")
-                    .putExtra("com.spocky.projengmenu.extra.ICONPACK_PACKAGENAME", context.packageName)
-                    .newTask()
-            },
-            "adw" to ApplyTarget(
-                label = "ADW Launcher",
-                fallbackPackage = "org.adw.launcher",
-            ) { context ->
-                Intent("org.adw.launcher.SET_THEME")
-                    .putExtra("org.adw.launcher.theme.NAME", context.packageName)
-                    .newTask()
-            },
-            "apex" to ApplyTarget(
-                label = "Apex Launcher",
-                fallbackPackage = "com.anddoes.launcher",
-            ) { context ->
-                Intent("com.anddoes.launcher.SET_THEME")
-                    .putExtra("com.anddoes.launcher.THEME_PACKAGE_NAME", context.packageName)
-                    .newTask()
-            },
-            "samsung" to ApplyTarget(
-                label = "Samsung Theme Park",
-                fallbackUrl = SAMSUNG_THEME_PARK_URL,
-                targetPackage = "com.samsung.android.themedesigner or com.samsung.android.goodlock",
-                noticeResId = R.string.launcher_apply_samsung_notice,
-            ) { context ->
-                context.packageManager.getLaunchIntentForPackage("com.samsung.android.themedesigner")
-                    ?: context.packageManager.getLaunchIntentForPackage("com.samsung.android.goodlock")
-                    ?: Intent(Intent.ACTION_VIEW, Uri.parse(SAMSUNG_THEME_PARK_URL))
-                        .newTask()
-            },
-        )
+        is FallbackSpec.Web -> listOf(Intent(Intent.ACTION_VIEW, Uri.parse(fallback.url)))
     }
 }
