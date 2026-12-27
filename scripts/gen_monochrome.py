@@ -303,6 +303,44 @@ MONO_VECTOR_PATHS.update({
         '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:strokeLineJoin="round" android:pathData="M38,50 H112 V120 H38 Z M80,72 H144 V142 H80 Z" />',
         '<path android:fillColor="#FFFFFFFF" android:pathData="M58,66 H70 L88,108 H76 L73,98 H55 L52,108 H40 Z M58,88 H70 L64,72 Z M98,92 H130 V104 H118 C116,112 112,119 106,124 L128,136 H106 L96,130 L86,136 H70 L94,122 C88,116 84,110 82,104 H94 C96,109 99,113 104,116 C108,112 111,108 112,104 H98 Z" />',
     ),
+    "ios18_contacts": (
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:pathData="M96,36 C129.1,36 156,62.9 156,96 C156,129.1 129.1,156 96,156 C62.9,156 36,129.1 36,96 C36,62.9 62.9,36 96,36 Z" />',
+        '<path android:fillColor="#FFFFFFFF" android:pathData="M96,60 C107,60 116,69 116,80 C116,91 107,100 96,100 C85,100 76,91 76,80 C76,69 85,60 96,60 Z" />',
+        '<path android:fillColor="#FFFFFFFF" android:pathData="M60,138 C66,121 79,112 96,112 C113,112 126,121 132,138 C122,148 110,153 96,153 C82,153 70,148 60,138 Z" />',
+    ),
+    "ios18_reminders": (
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:pathData="M58,53 C63,53 67,57 67,62 C67,67 63,71 58,71 C53,71 49,67 49,62 C49,57 53,53 58,53 Z M58,87 C63,87 67,91 67,96 C67,101 63,105 58,105 C53,105 49,101 49,96 C49,91 53,87 58,87 Z M58,121 C63,121 67,125 67,130 C67,135 63,139 58,139 C53,139 49,135 49,130 C49,125 53,121 58,121 Z" />',
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="11" android:strokeLineCap="round" android:pathData="M84,62 H146 M84,96 H146 M84,130 H146" />',
+    ),
+    "ios18_voice_memos": (
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:strokeLineCap="round" android:pathData="M44,88 V104 M62,72 V120 M80,54 V138 M98,68 V124 M116,46 V146 M134,76 V116 M152,86 V106" />',
+    ),
+    "ios18_podcasts": (
+        '<path android:fillColor="#FFFFFFFF" android:pathData="M96,71 C104.3,71 111,77.7 111,86 C111,94.3 104.3,101 96,101 C87.7,101 81,94.3 81,86 C81,77.7 87.7,71 96,71 Z" />',
+        '<path android:fillColor="#FFFFFFFF" android:pathData="M89,112 C89,108 92,105 96,105 C100,105 103,108 103,112 L101,147 C101,150 99,152 96,152 C93,152 91,150 91,147 Z" />',
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:strokeLineCap="round" android:pathData="M75.4,110.5 C65.1,101.9 61.3,87.7 65.9,75.1 C70.5,62.4 82.5,54 96,54 C109.5,54 121.5,62.4 126.1,75.1 C130.7,87.7 126.9,101.9 116.6,110.5 M61.3,127.4 C43.9,112.8 37.5,88.9 45.3,67.5 C53,46.2 73.3,32 96,32 C118.7,32 139,46.2 146.7,67.5 C154.5,88.9 148.1,112.8 130.7,127.4" />',
+    ),
+    "ios18_books": (
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:strokeLineJoin="round" android:pathData="M96,60 C80,50 60,47 38,52 V140 C60,135 80,138 96,148 C112,138 132,135 154,140 V52 C132,47 112,50 96,60 Z M96,60 V148" />',
+    ),
+    "ios18_home": (
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="11" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M38,94 L96,44 L154,94" />',
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="11" android:strokeLineJoin="round" android:pathData="M56,82 V150 H136 V82" />',
+        '<path android:fillColor="#FFFFFFFF" android:pathData="M84,114 H108 V150 H84 Z" />',
+    ),
+    "ios18_find_my": (
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:pathData="M96,38 C128,38 154,64 154,96 C154,128 128,154 96,154 C64,154 38,128 38,96 C38,64 64,38 96,38 Z" />',
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="8" android:pathData="M96,62 C114.8,62 130,77.2 130,96 C130,114.8 114.8,130 96,130 C77.2,130 62,114.8 62,96 C62,77.2 77.2,62 96,62 Z" />',
+        '<path android:fillColor="#FFFFFFFF" android:pathData="M96,82 C103.7,82 110,88.3 110,96 C110,103.7 103.7,110 96,110 C88.3,110 82,103.7 82,96 C82,88.3 88.3,82 96,82 Z" />',
+    ),
+    "ios18_tv": (
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:strokeLineJoin="round" android:pathData="M48,50 H144 C150,50 154,54 154,60 V124 C154,130 150,134 144,134 H48 C42,134 38,130 38,124 V60 C38,54 42,50 48,50 Z" />',
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:strokeLineCap="round" android:pathData="M70,154 H122" />',
+        '<path android:fillColor="#FFFFFFFF" android:pathData="M84,74 L120,92 L84,110 Z" />',
+    ),
+    "ios18_fitness": (
+        '<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M96,36 C123.2,36 146.9,54.2 154,80.5 C161,106.7 149.5,134.4 126,148 C102.5,161.5 72.8,157.6 53.6,138.4 C34.4,119.2 30.5,89.5 44,66 M96,54 C117.3,54 135.2,70 137.7,91.1 C140.2,112.3 126.4,132 105.7,136.9 C85,141.8 63.8,130.4 56.5,110.4 M96,72 C105.6,72 114.2,77.7 118,86.5 C121.8,95.3 120,105.5 113.5,112.5 C106.9,119.4 96.8,121.8 87.8,118.6" />',
+    ),
 })
 
 MONO_VECTOR_ALIASES: dict[str, str] = {
@@ -328,6 +366,7 @@ MONO_VECTOR_ALIASES: dict[str, str] = {
     "ios18_strava": "tp_strava",
     "ios18_telegram": "tp_telegram",
     "ios18_tiktok": "tp_tiktok",
+    "ios18_translate": "ios18_google_translate",
     "ios18_twitter": "tp_twitter",
     "ios18_uber": "tp_uber",
     "ios18_venmo": "tp_venmo",

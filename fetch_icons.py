@@ -105,6 +105,16 @@ APPLE_APP_IDS = {
     "appstore": 1108187803,
     "phone": 1146562108,
     "camera": 1584216193,
+    "contacts": 1069512615,
+    "reminders": 1108187841,
+    "voice_memos": 1069512134,
+    "podcasts": 525463029,
+    "books": 364709193,
+    "home": 1110145103,
+    "find_my": 1514844621,
+    "tv": 1174078549,
+    "fitness": 1208224953,
+    "translate": 1514844618,
 }
 # Settings is not on the App Store, so its art is drawn by
 # `_render_settings_art` instead of downloaded.

@@ -530,14 +530,14 @@ def _sync_icon_pack_xml(drawable_content: str) -> None:
         "snapchat", "telegram", "tiktok", "twitter", "whatsapp",
     }
     media_names = {
-        "camera", "facetime", "google_meet", "google_photos", "music", "netflix",
-        "photos", "shazam", "spotify", "youtube",
+        "books", "camera", "facetime", "google_meet", "google_photos", "music",
+        "netflix", "photos", "podcasts", "shazam", "spotify", "tv", "youtube",
     }
     productivity_names = {
         "calendar", "chrome", "files", "gmail", "google_calendar",
         "google_classroom", "google_docs", "google_drive", "google_keep",
         "google_sheets", "google_slides", "google_translate", "mail", "notes",
-        "safari", "slack", "zoom",
+        "reminders", "safari", "slack", "zoom",
     }
 
     filter_names = [
@@ -552,8 +552,9 @@ def _sync_icon_pack_xml(drawable_content: str) -> None:
             filter_arrays.append((array_name, by_title.get(title, [])))
     filter_arrays.extend([
         ("system", _ios18_filter(ios18, {
-            "appstore", "calculator", "calendar", "clock", "compass", "files",
-            "health", "mail", "phone", "settings", "wallet", "weather",
+            "appstore", "calculator", "calendar", "clock", "compass", "contacts",
+            "files", "find_my", "fitness", "health", "home", "mail", "phone",
+            "settings", "translate", "voice_memos", "wallet", "weather",
         })),
         ("google", _ios18_filter(ios18, google_names)),
         ("social", _ios18_filter(ios18, social_names)),

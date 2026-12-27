@@ -40,12 +40,12 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Acceptance: A release build on an API 33 emulator opens two categories in a row without crashing. If it crashes, a keep rule fixes it and the finding goes to the upstream issue.
   Complexity: S
 
-- [ ] P2 — Add Apple stock-app icons for their Android counterparts
-  Why: Contacts, Reminders, Voice Memos, Podcasts, Books, Home, Find My, TV, Fitness and Translate have no art. On the emulator, Contacts showed the Phone icon.
-  Evidence: Compare on an emulator matched 15 of 21 apps, with Contacts mapped to `ios18_phone`. Apple's lookup API resolves each app by bundle ID (for example `com.apple.MobileAddressBook`, 1069512615). APK headroom is 0.76 MiB.
-  Touches: fetch_icons.py, icon provenance data, app/src/main/res/drawable-xxxhdpi/, app/src/main/res/xml/appfilter.xml, app/src/main/res/xml/drawable.xml, README.md counts
-  Acceptance: Each new app has art in all 11 sets with provenance entries and maps to the common Android equivalents. The APK stays under 13.0 MiB and `icontool check` passes. Comes after the vector merge.
-  Complexity: L
+- [ ] P2 — Win back APK headroom before adding more icons
+  Why: The release APK is 62 KiB under the 13 MiB preflight budget, so the next batch of icons will fail preflight.
+  Evidence: The ten Apple stock apps added 110 rasters and 1.49 MiB. The release APK is now 13,566,010 bytes (12.94 MiB). `_save_icon` in fetch_icons.py writes lossless WebP with `exact=True`, which keeps the RGB values under fully transparent corner pixels.
+  Touches: fetch_icons.py (`_save_icon`), scripts/gen_appearances.py, app/src/main/res/drawable-xxxhdpi/*.webp, scripts/preview_regression_baseline.json
+  Acceptance: The release APK has at least 0.5 MiB of headroom under 13 MiB and preview regression reports no changed renders, or Matt raises the budget.
+  Complexity: M
 
 ### P3
 

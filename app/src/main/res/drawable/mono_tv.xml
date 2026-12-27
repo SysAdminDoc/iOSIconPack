@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-crafted monochrome vector for the tv shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:strokeLineJoin="round" android:pathData="M48,50 H144 C150,50 154,54 154,60 V124 C154,130 150,134 144,134 H48 C42,134 38,130 38,124 V60 C38,54 42,50 48,50 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:strokeLineCap="round" android:pathData="M70,154 H122" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M84,74 L120,92 L84,110 Z" />
+</vector>

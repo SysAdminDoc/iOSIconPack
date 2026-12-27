@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-crafted monochrome vector for the reminders shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:pathData="M58,53 C63,53 67,57 67,62 C67,67 63,71 58,71 C53,71 49,67 49,62 C49,57 53,53 58,53 Z M58,87 C63,87 67,91 67,96 C67,101 63,105 58,105 C53,105 49,101 49,96 C49,91 53,87 58,87 Z M58,121 C63,121 67,125 67,130 C67,135 63,139 58,139 C53,139 49,135 49,130 C49,125 53,121 58,121 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="11" android:strokeLineCap="round" android:pathData="M84,62 H146 M84,96 H146 M84,130 H146" />
+</vector>

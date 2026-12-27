@@ -10,6 +10,7 @@
 <icons>
     <icon package="app.lawnchair" drawable="@drawable/ios18_settings_mono" />
     <icon package="app.revanced.android.youtube" drawable="@drawable/tp_youtube_mono" />
+    <icon package="au.com.shiftyjelly.pocketcasts" drawable="@drawable/ios18_podcasts_mono" />
     <icon package="ch.deletescape.lawnchair.ci" drawable="@drawable/ios18_settings_mono" />
     <icon package="ch.protonmail.android" drawable="@drawable/ios18_mail_mono" />
     <icon package="ch.threema.app" drawable="@drawable/tp_whatsapp_mono" />
@@ -26,7 +27,7 @@
     <icon package="com.amaze.filemanager" drawable="@drawable/ios18_files_mono" />
     <icon package="com.amazon.avod" drawable="@drawable/tp_amazon_mono" />
     <icon package="com.amazon.avod.thirdpartyclient" drawable="@drawable/ios18_facetime_mono" />
-    <icon package="com.amazon.kindle" drawable="@drawable/ios18_notes_mono" />
+    <icon package="com.amazon.kindle" drawable="@drawable/ios18_books_mono" />
     <icon package="com.amazon.mShop.android.shopping" drawable="@drawable/tp_amazon_mono" />
     <icon package="com.amazon.mp3" drawable="@drawable/ios18_music_mono" />
     <icon package="com.amazon.venezia" drawable="@drawable/ios18_appstore_mono" />
@@ -51,7 +52,7 @@
     <icon package="com.android.notes" drawable="@drawable/ios18_notes_mono" />
     <icon package="com.android.providers.downloads.ui" drawable="@drawable/ios18_files_mono" />
     <icon package="com.android.settings" drawable="@drawable/ios18_settings_mono" />
-    <icon package="com.android.soundrecorder" drawable="@drawable/ios18_music_mono" />
+    <icon package="com.android.soundrecorder" drawable="@drawable/ios18_voice_memos_mono" />
     <icon package="com.android.systemui" drawable="@drawable/ios18_settings_mono" />
     <icon package="com.android.vending" drawable="@drawable/ios18_appstore_mono" />
     <icon package="com.anthropic.claude" drawable="@drawable/ios18_settings_mono" />
@@ -68,7 +69,7 @@
     <icon package="com.automattic.simplenote" drawable="@drawable/ios18_notes_mono" />
     <icon package="com.azure.authenticator" drawable="@drawable/ios18_settings_mono" />
     <icon package="com.badoo.mobile" drawable="@drawable/ios18_messages_mono" />
-    <icon package="com.bambuna.podcastaddict" drawable="@drawable/ios18_music_mono" />
+    <icon package="com.bambuna.podcastaddict" drawable="@drawable/ios18_podcasts_mono" />
     <icon package="com.barclays.android.barclaysmobilebanking" drawable="@drawable/ios18_wallet_mono" />
     <icon package="com.bbk.calendar" drawable="@drawable/ios18_calendar_mono" />
     <icon package="com.bear.notes" drawable="@drawable/ios18_notes_mono" />
@@ -128,10 +129,11 @@
     <icon package="com.gn.android.compass" drawable="@drawable/ios18_compass_mono" />
     <icon package="com.google.android.GoogleCamera" drawable="@drawable/ios18_camera_mono" />
     <icon package="com.google.android.GoogleCameraEgo" drawable="@drawable/ios18_camera_mono" />
+    <icon package="com.google.android.apps.adm" drawable="@drawable/ios18_find_my_mono" />
     <icon package="com.google.android.apps.adwords" drawable="@drawable/tp_google_maps_mono" />
     <icon package="com.google.android.apps.authenticator2" drawable="@drawable/ios18_settings_mono" />
-    <icon package="com.google.android.apps.books" drawable="@drawable/ios18_notes_mono" />
-    <icon package="com.google.android.apps.chromecast.app" drawable="@drawable/ios18_settings_mono" />
+    <icon package="com.google.android.apps.books" drawable="@drawable/ios18_books_mono" />
+    <icon package="com.google.android.apps.chromecast.app" drawable="@drawable/ios18_home_mono" />
     <icon package="com.google.android.apps.classroom" drawable="@drawable/ios18_google_classroom_mono" />
     <icon package="com.google.android.apps.cloudconsole" drawable="@drawable/ios18_settings_mono" />
     <icon package="com.google.android.apps.docs" drawable="@drawable/ios18_google_drive_mono" />
@@ -139,7 +141,7 @@
     <icon package="com.google.android.apps.docs.editors.sheets" drawable="@drawable/ios18_google_sheets_mono" />
     <icon package="com.google.android.apps.docs.editors.slides" drawable="@drawable/ios18_google_slides_mono" />
     <icon package="com.google.android.apps.dynamite" drawable="@drawable/ios18_messages_mono" />
-    <icon package="com.google.android.apps.fitness" drawable="@drawable/ios18_health_mono" />
+    <icon package="com.google.android.apps.fitness" drawable="@drawable/ios18_fitness_mono" />
     <icon package="com.google.android.apps.googleassistant" drawable="@drawable/ios18_google_search_mono" />
     <icon package="com.google.android.apps.googlevoice" drawable="@drawable/ios18_phone_mono" />
     <icon package="com.google.android.apps.magazines" drawable="@drawable/ios18_safari_mono" />
@@ -152,12 +154,12 @@
     <icon package="com.google.android.apps.paidtasks" drawable="@drawable/ios18_wallet_mono" />
     <icon package="com.google.android.apps.photos" drawable="@drawable/ios18_google_photos_mono" />
     <icon package="com.google.android.apps.photosgo" drawable="@drawable/ios18_google_photos_mono" />
-    <icon package="com.google.android.apps.podcasts" drawable="@drawable/ios18_music_mono" />
-    <icon package="com.google.android.apps.recorder" drawable="@drawable/ios18_music_mono" />
+    <icon package="com.google.android.apps.podcasts" drawable="@drawable/ios18_podcasts_mono" />
+    <icon package="com.google.android.apps.recorder" drawable="@drawable/ios18_voice_memos_mono" />
     <icon package="com.google.android.apps.safetyhub" drawable="@drawable/ios18_health_mono" />
     <icon package="com.google.android.apps.subscriptions.red" drawable="@drawable/ios18_google_one_mono" />
     <icon package="com.google.android.apps.tachyon" drawable="@drawable/ios18_google_meet_mono" />
-    <icon package="com.google.android.apps.tasks" drawable="@drawable/ios18_notes_mono" />
+    <icon package="com.google.android.apps.tasks" drawable="@drawable/ios18_reminders_mono" />
     <icon package="com.google.android.apps.translate" drawable="@drawable/ios18_google_translate_mono" />
     <icon package="com.google.android.apps.walletnfcrel" drawable="@drawable/ios18_wallet_mono" />
     <icon package="com.google.android.apps.weather" drawable="@drawable/ios18_weather_mono" />
@@ -169,7 +171,7 @@
     <icon package="com.google.android.apps.youtube.unplugged" drawable="@drawable/ios18_youtube_mono" />
     <icon package="com.google.android.calculator" drawable="@drawable/ios18_calculator_mono" />
     <icon package="com.google.android.calendar" drawable="@drawable/ios18_google_calendar_mono" />
-    <icon package="com.google.android.contacts" drawable="@drawable/ios18_phone_mono" />
+    <icon package="com.google.android.contacts" drawable="@drawable/ios18_contacts_mono" />
     <icon package="com.google.android.deskclock" drawable="@drawable/ios18_clock_mono" />
     <icon package="com.google.android.dialer" drawable="@drawable/ios18_phone_mono" />
     <icon package="com.google.android.gm" drawable="@drawable/ios18_gmail_mono" />
@@ -177,6 +179,7 @@
     <icon package="com.google.android.inputmethod.latin" drawable="@drawable/ios18_settings_mono" />
     <icon package="com.google.android.keep" drawable="@drawable/ios18_google_keep_mono" />
     <icon package="com.google.android.projection.gearhead" drawable="@drawable/tp_google_maps_mono" />
+    <icon package="com.google.android.videos" drawable="@drawable/ios18_tv_mono" />
     <icon package="com.google.android.youtube" drawable="@drawable/ios18_youtube_mono" />
     <icon package="com.google.android.youtube.tv" drawable="@drawable/ios18_youtube_mono" />
     <icon package="com.google.android.youtube.tvkids" drawable="@drawable/ios18_youtube_mono" />
@@ -199,7 +202,7 @@
     <icon package="com.hihonor.photos" drawable="@drawable/ios18_photos_mono" />
     <icon package="com.htc.android.worldclock" drawable="@drawable/ios18_clock_mono" />
     <icon package="com.htc.calendar" drawable="@drawable/ios18_calendar_mono" />
-    <icon package="com.htc.contacts" drawable="@drawable/ios18_phone_mono" />
+    <icon package="com.htc.contacts" drawable="@drawable/ios18_contacts_mono" />
     <icon package="com.huawei.android.totemweather" drawable="@drawable/ios18_weather_mono" />
     <icon package="com.huawei.appmarket" drawable="@drawable/ios18_appstore_mono" />
     <icon package="com.huawei.calculator" drawable="@drawable/ios18_calculator_mono" />
@@ -254,6 +257,7 @@
     <icon package="com.microsoft.skype.teams.ipphone" drawable="@drawable/ios18_facetime_mono" />
     <icon package="com.microsoft.teams" drawable="@drawable/ios18_facetime_mono" />
     <icon package="com.microsoft.todos" drawable="@drawable/ios18_notes_mono" />
+    <icon package="com.microsoft.translator" drawable="@drawable/ios18_translate_mono" />
     <icon package="com.miui.calculator" drawable="@drawable/ios18_calculator_mono" />
     <icon package="com.miui.calendar" drawable="@drawable/ios18_calendar_mono" />
     <icon package="com.miui.camera" drawable="@drawable/ios18_camera_mono" />
@@ -281,7 +285,7 @@
     <icon package="com.nordvpn.android" drawable="@drawable/ios18_settings_mono" />
     <icon package="com.nothing.calculator" drawable="@drawable/ios18_calculator_mono" />
     <icon package="com.nothing.camera" drawable="@drawable/ios18_camera_mono" />
-    <icon package="com.nothing.recorder" drawable="@drawable/ios18_music_mono" />
+    <icon package="com.nothing.recorder" drawable="@drawable/ios18_voice_memos_mono" />
     <icon package="com.nothing.weather" drawable="@drawable/ios18_weather_mono" />
     <icon package="com.notion.android" drawable="@drawable/ios18_notes_mono" />
     <icon package="com.onepassword.android" drawable="@drawable/ios18_settings_mono" />
@@ -323,22 +327,23 @@
     <icon package="com.samsung.android.app.clockpack" drawable="@drawable/ios18_clock_mono" />
     <icon package="com.samsung.android.app.compass" drawable="@drawable/ios18_compass_mono" />
     <icon package="com.samsung.android.app.contacts" drawable="@drawable/ios18_phone_mono" />
+    <icon package="com.samsung.android.app.interpreter" drawable="@drawable/ios18_translate_mono" />
     <icon package="com.samsung.android.app.music" drawable="@drawable/ios18_music_mono" />
     <icon package="com.samsung.android.app.myfiles" drawable="@drawable/ios18_files_mono" />
     <icon package="com.samsung.android.app.notes" drawable="@drawable/ios18_notes_mono" />
-    <icon package="com.samsung.android.app.reminder" drawable="@drawable/ios18_notes_mono" />
+    <icon package="com.samsung.android.app.reminder" drawable="@drawable/ios18_reminders_mono" />
     <icon package="com.samsung.android.app.routines" drawable="@drawable/ios18_settings_mono" />
     <icon package="com.samsung.android.app.sbrowser" drawable="@drawable/ios18_safari_mono" />
     <icon package="com.samsung.android.app.settings" drawable="@drawable/ios18_settings_mono" />
     <icon package="com.samsung.android.app.smartcapture" drawable="@drawable/ios18_photos_mono" />
-    <icon package="com.samsung.android.app.soundrecorder" drawable="@drawable/ios18_music_mono" />
-    <icon package="com.samsung.android.app.sreminder" drawable="@drawable/ios18_notes_mono" />
+    <icon package="com.samsung.android.app.soundrecorder" drawable="@drawable/ios18_voice_memos_mono" />
+    <icon package="com.samsung.android.app.sreminder" drawable="@drawable/ios18_reminders_mono" />
     <icon package="com.samsung.android.app.weather" drawable="@drawable/ios18_weather_mono" />
     <icon package="com.samsung.android.bixby.agent" drawable="@drawable/ios18_safari_mono" />
     <icon package="com.samsung.android.calculator" drawable="@drawable/ios18_calculator_mono" />
     <icon package="com.samsung.android.calendar" drawable="@drawable/ios18_calendar_mono" />
     <icon package="com.samsung.android.camera" drawable="@drawable/ios18_camera_mono" />
-    <icon package="com.samsung.android.contacts" drawable="@drawable/ios18_phone_mono" />
+    <icon package="com.samsung.android.contacts" drawable="@drawable/ios18_contacts_mono" />
     <icon package="com.samsung.android.dialer" drawable="@drawable/ios18_phone_mono" />
     <icon package="com.samsung.android.email.provider" drawable="@drawable/ios18_mail_mono" />
     <icon package="com.samsung.android.forest" drawable="@drawable/ios18_health_mono" />
@@ -348,6 +353,7 @@
     <icon package="com.samsung.android.lool" drawable="@drawable/ios18_settings_mono" />
     <icon package="com.samsung.android.messaging" drawable="@drawable/ios18_messages_mono" />
     <icon package="com.samsung.android.myfiles" drawable="@drawable/ios18_files_mono" />
+    <icon package="com.samsung.android.oneconnect" drawable="@drawable/ios18_home_mono" />
     <icon package="com.samsung.android.settings" drawable="@drawable/ios18_settings_mono" />
     <icon package="com.samsung.android.shealth" drawable="@drawable/ios18_health_mono" />
     <icon package="com.samsung.android.sm" drawable="@drawable/ios18_settings_mono" />
@@ -365,6 +371,7 @@
     <icon package="com.sec.android.app.samsungapps" drawable="@drawable/ios18_appstore_mono" />
     <icon package="com.sec.android.app.sbrowser" drawable="@drawable/ios18_safari_mono" />
     <icon package="com.sec.android.app.shealth" drawable="@drawable/ios18_health_mono" />
+    <icon package="com.sec.android.app.voicenote" drawable="@drawable/ios18_voice_memos_mono" />
     <icon package="com.sec.android.calendar" drawable="@drawable/ios18_calendar_mono" />
     <icon package="com.sec.android.daemonapp" drawable="@drawable/ios18_weather_mono" />
     <icon package="com.sec.android.gallery3d" drawable="@drawable/ios18_photos_mono" />
@@ -443,12 +450,13 @@
     <icon package="com.zhiliaoapp.musically" drawable="@drawable/tp_tiktok_mono" />
     <icon package="com.zhiliaoapp.musically.go" drawable="@drawable/ios18_camera_mono" />
     <icon package="com.zte.mf.dialer" drawable="@drawable/ios18_phone_mono" />
+    <icon package="de.danoeh.antennapod" drawable="@drawable/ios18_podcasts_mono" />
     <icon package="de.metacrew.livewetter" drawable="@drawable/ios18_weather_mono" />
     <icon package="de.tutao.tutanota" drawable="@drawable/ios18_mail_mono" />
     <icon package="deezer.android.app" drawable="@drawable/ios18_music_mono" />
     <icon package="eu.faircode.email" drawable="@drawable/ios18_mail_mono" />
     <icon package="flipboard.app" drawable="@drawable/ios18_safari_mono" />
-    <icon package="fm.castbox.audiobook.radio.podcast" drawable="@drawable/ios18_music_mono" />
+    <icon package="fm.castbox.audiobook.radio.podcast" drawable="@drawable/ios18_podcasts_mono" />
     <icon package="fr.hbis.weather" drawable="@drawable/ios18_weather_mono" />
     <icon package="ginlemon.iconpackstudio" drawable="@drawable/ios18_settings_mono" />
     <icon package="io.github.droidify" drawable="@drawable/ios18_appstore_mono" />

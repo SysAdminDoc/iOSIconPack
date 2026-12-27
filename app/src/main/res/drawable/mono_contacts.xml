@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-crafted monochrome vector for the contacts shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:pathData="M96,36 C129.1,36 156,62.9 156,96 C156,129.1 129.1,156 96,156 C62.9,156 36,129.1 36,96 C36,62.9 62.9,36 96,36 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M96,60 C107,60 116,69 116,80 C116,91 107,100 96,100 C85,100 76,91 76,80 C76,69 85,60 96,60 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M60,138 C66,121 79,112 96,112 C113,112 126,121 132,138 C122,148 110,153 96,153 C82,153 70,148 60,138 Z" />
+</vector>

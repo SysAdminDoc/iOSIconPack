@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated transparent glyph variant for the fitness shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path android:fillColor="#00000000" android:strokeColor="#B3000000" android:strokeWidth="11" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M96,8 C132,8 151,8 168,24 C184,41 184,60 184,96 C184,132 184,151 168,168 C151,184 132,184 96,184 C60,184 41,184 24,168 C8,151 8,132 8,96 C8,60 8,41 24,24 C41,8 60,8 96,8 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#E6FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M96,8 C132,8 151,8 168,24 C184,41 184,60 184,96 C184,132 184,151 168,168 C151,184 132,184 96,184 C60,184 41,184 24,168 C8,151 8,132 8,96 C8,60 8,41 24,24 C41,8 60,8 96,8 Z" />
+    <group android:pivotX="96" android:pivotY="96" android:scaleX="0.82" android:scaleY="0.82">
+        <path android:fillColor="#00000000" android:strokeColor="#B3000000" android:strokeWidth="18" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M96,36 C123.2,36 146.9,54.2 154,80.5 C161,106.7 149.5,134.4 126,148 C102.5,161.5 72.8,157.6 53.6,138.4 C34.4,119.2 30.5,89.5 44,66 M96,54 C117.3,54 135.2,70 137.7,91.1 C140.2,112.3 126.4,132 105.7,136.9 C85,141.8 63.8,130.4 56.5,110.4 M96,72 C105.6,72 114.2,77.7 118,86.5 C121.8,95.3 120,105.5 113.5,112.5 C106.9,119.4 96.8,121.8 87.8,118.6" />
+        <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="12" android:strokeLineCap="round" android:pathData="M96,36 C123.2,36 146.9,54.2 154,80.5 C161,106.7 149.5,134.4 126,148 C102.5,161.5 72.8,157.6 53.6,138.4 C34.4,119.2 30.5,89.5 44,66 M96,54 C117.3,54 135.2,70 137.7,91.1 C140.2,112.3 126.4,132 105.7,136.9 C85,141.8 63.8,130.4 56.5,110.4 M96,72 C105.6,72 114.2,77.7 118,86.5 C121.8,95.3 120,105.5 113.5,112.5 C106.9,119.4 96.8,121.8 87.8,118.6" />
+    </group>
+</vector>

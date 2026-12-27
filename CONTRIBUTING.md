@@ -45,7 +45,7 @@ changes, open a Feature request issue first so we can agree on scope.
 
 ## Switching eras
 
-The pack has eleven sets of 57 icons: iOS 14 through 18, iOS 26 Liquid Glass and
+The pack has eleven sets of 67 icons: iOS 14 through 18, iOS 26 Liquid Glass and
 iOS 27, plus the iOS 18 Dark and Tinted and iOS 26 Clear and Tinted looks (v1.2.7
 has the first six). By default the pack applies iOS 18 icons to your launcher. To switch the active
 era for a build or for personal preference:

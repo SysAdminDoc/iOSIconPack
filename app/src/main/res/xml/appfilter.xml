@@ -25,7 +25,7 @@
     <item component=":CALENDAR" drawable="ios18_calendar" />
     <item component=":CAMERA" drawable="ios18_camera" />
     <item component=":CLOCK" drawable="ios18_clock_dynamic" />
-    <item component=":CONTACTS" drawable="ios18_phone" />
+    <item component=":CONTACTS" drawable="ios18_contacts" />
     <item component=":EMAIL" drawable="ios18_mail" />
     <item component=":GALLERY" drawable="ios18_photos" />
     <item component=":PHONE" drawable="ios18_phone" />
@@ -47,9 +47,9 @@
     <item component="ComponentInfo{com.concentriclivers.mms.com.android.mms/com.android.mms.ui.ConversationList}" drawable="ios18_messages" />
 
     <!-- ==================== CONTACTS ==================== -->
-    <item component="ComponentInfo{com.google.android.contacts/com.android.contacts.activities.PeopleActivity}" drawable="ios18_phone" />
-    <item component="ComponentInfo{com.android.contacts/com.android.contacts.activities.PeopleActivity}" drawable="ios18_phone" />
-    <item component="ComponentInfo{com.samsung.android.contacts/com.samsung.android.contacts.ContactsActivity}" drawable="ios18_phone" />
+    <item component="ComponentInfo{com.google.android.contacts/com.android.contacts.activities.PeopleActivity}" drawable="ios18_contacts" />
+    <item component="ComponentInfo{com.android.contacts/com.android.contacts.activities.PeopleActivity}" drawable="ios18_contacts" />
+    <item component="ComponentInfo{com.samsung.android.contacts/com.samsung.android.contacts.ContactsActivity}" drawable="ios18_contacts" />
 
     <!-- ==================== BROWSERS ==================== -->
     <item component="ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}" drawable="ios18_chrome" />
@@ -184,7 +184,8 @@
     <item component="ComponentInfo{com.miui.calculator/com.miui.calculator.cal.CalculatorActivity}" drawable="ios18_calculator" />
 
     <!-- ==================== HEALTH / FITNESS ==================== -->
-    <item component="ComponentInfo{com.google.android.apps.fitness/com.google.android.apps.fitness.FitMainActivity}" drawable="ios18_health" />
+    <item component="ComponentInfo{com.google.android.apps.fitness/com.google.android.apps.fitness.FitMainActivity}" drawable="ios18_fitness" />
+    <item component="ComponentInfo{com.google.android.apps.fitness/com.google.android.apps.fitness.welcome.WelcomeActivity}" drawable="ios18_fitness" />
     <item component="ComponentInfo{com.samsung.android.shealth/com.samsung.android.shealth.app.home.HomeActivity}" drawable="ios18_health" />
     <item component="ComponentInfo{com.strava/com.strava.ui.splash.SplashActivity}" drawable="tp_strava" />
     <item component="ComponentInfo{com.myfitnesspal.android/com.myfitnesspal.android.ui.app.SplashActivity}" drawable="ios18_health" />
@@ -232,9 +233,13 @@
     <item component="ComponentInfo{com.google.android.apps.docs.editors.sheets/com.google.android.apps.docs.editors.sheets.SheetsEditorActivity}" drawable="ios18_google_sheets" />
     <item component="ComponentInfo{com.google.android.apps.docs.editors.slides/com.google.android.apps.docs.editors.slides.SlidesEditorActivity}" drawable="ios18_google_slides" />
     <item component="ComponentInfo{com.google.android.apps.translate/com.google.android.apps.translate.TranslateActivity}" drawable="ios18_google_translate" />
+    <item component="ComponentInfo{com.microsoft.translator/com.microsoft.translator.TranslateHomeActivity}" drawable="ios18_translate" />
+    <item component="ComponentInfo{com.microsoft.translator/com.microsoft.translator.activity.SplashActivity}" drawable="ios18_translate" />
+    <item component="ComponentInfo{com.microsoft.translator/com.microsoft.translator.startup.SplashActivity}" drawable="ios18_translate" />
+    <item component="ComponentInfo{com.samsung.android.app.interpreter/com.samsung.android.app.interpreter.interpretation.view.InterpretationLauncherActivity}" drawable="ios18_translate" />
     <item component="ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity}" drawable="ios18_google_search" />
     <item component="ComponentInfo{com.google.android.apps.googleassistant/com.google.android.apps.googleassistant.AssistantActivity}" drawable="ios18_google_search" />
-    <item component="ComponentInfo{com.google.android.apps.podcasts/com.google.android.apps.podcasts.activity.MainActivity}" drawable="ios18_music" />
+    <item component="ComponentInfo{com.google.android.apps.podcasts/com.google.android.apps.podcasts.activity.MainActivity}" drawable="ios18_podcasts" />
     <item component="ComponentInfo{com.google.android.apps.classroom/com.google.android.apps.classroom.ListCourseActivity}" drawable="ios18_google_classroom" />
     <item component="ComponentInfo{com.google.ar.lens/com.google.vr.apps.ornament.app.MainActivity}" drawable="ios18_camera" />
     <item component="ComponentInfo{com.google.android.apps.authenticator2/com.google.android.apps.authenticator.AuthenticatorActivity}" drawable="ios18_settings" />
@@ -270,10 +275,15 @@
     <!-- ==================== UTILITIES ==================== -->
     <item component="ComponentInfo{com.android.documentsui/com.android.documentsui.LauncherActivity}" drawable="ios18_files" />
     <item component="ComponentInfo{com.android.providers.downloads.ui/com.android.providers.downloads.ui.DownloadList}" drawable="ios18_files" />
-    <item component="ComponentInfo{com.android.soundrecorder/com.android.soundrecorder.SoundRecorder}" drawable="ios18_music" />
-    <item component="ComponentInfo{com.samsung.android.app.soundrecorder/com.samsung.android.app.soundrecorder.VoiceRecorderMainActivity}" drawable="ios18_music" />
-    <item component="ComponentInfo{com.samsung.android.app.reminder/com.samsung.android.app.reminder.main.ReminderMainActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.google.android.apps.recorder/com.google.android.apps.recorder.activity.MainActivity}" drawable="ios18_music" />
+    <item component="ComponentInfo{com.android.soundrecorder/com.android.soundrecorder.SoundRecorder}" drawable="ios18_voice_memos" />
+    <item component="ComponentInfo{com.samsung.android.app.soundrecorder/com.samsung.android.app.soundrecorder.VoiceRecorderMainActivity}" drawable="ios18_voice_memos" />
+    <item component="ComponentInfo{com.samsung.android.app.reminder/com.samsung.android.app.reminder.main.ReminderMainActivity}" drawable="ios18_reminders" />
+    <item component="ComponentInfo{com.samsung.android.app.reminder/com.samsung.android.app.reminder.ui.LaunchMainActivity}" drawable="ios18_reminders" />
+    <item component="ComponentInfo{com.samsung.android.app.sreminder/com.samsung.android.app.sreminder.SReminderActivity}" drawable="ios18_reminders" />
+    <item component="ComponentInfo{com.google.android.apps.recorder/com.google.android.apps.recorder.activity.MainActivity}" drawable="ios18_voice_memos" />
+    <item component="ComponentInfo{com.google.android.apps.recorder/com.google.android.apps.recorder.ui.recordings.LauncherActivity}" drawable="ios18_voice_memos" />
+    <item component="ComponentInfo{com.google.android.apps.recorder/com.google.android.apps.recorder.ui.recordings.MainActivity}" drawable="ios18_voice_memos" />
+    <item component="ComponentInfo{com.sec.android.app.voicenote/com.sec.android.app.voicenote.main.VNMainActivity}" drawable="ios18_voice_memos" />
 
     <!-- ==================== VPN / SECURITY ==================== -->
     <item component="ComponentInfo{com.nordvpn.android/com.nordvpn.android.app.main.MainActivity}" drawable="ios18_settings" />
@@ -287,13 +297,18 @@
     <item component="ComponentInfo{keepass2android.keepass2android/keepass2android.PasswordActivity}" drawable="ios18_settings" />
 
     <!-- ==================== READING ==================== -->
-    <item component="ComponentInfo{com.amazon.kindle/com.amazon.kindle.UpgradePage}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.google.android.apps.books/com.google.android.apps.books.app.BooksActivity}" drawable="ios18_notes" />
+    <item component="ComponentInfo{com.amazon.kindle/com.amazon.kindle.UpgradePage}" drawable="ios18_books" />
+    <item component="ComponentInfo{com.google.android.apps.books/com.google.android.apps.books.app.BooksActivity}" drawable="ios18_books" />
+    <item component="ComponentInfo{com.google.android.apps.books/com.google.android.apps.books.app.HomeActivity}" drawable="ios18_books" />
     <item component="ComponentInfo{com.audible.application/com.audible.application.SplashScreenActivity}" drawable="ios18_music" />
 
     <!-- ==================== PODCAST ==================== -->
-    <item component="ComponentInfo{fm.castbox.audiobook.radio.podcast/fm.castbox.audiobook.radio.podcast.app.SplashActivity}" drawable="ios18_music" />
-    <item component="ComponentInfo{com.bambuna.podcastaddict/com.bambuna.podcastaddict.activity.MainActivity}" drawable="ios18_music" />
+    <item component="ComponentInfo{fm.castbox.audiobook.radio.podcast/fm.castbox.audiobook.radio.podcast.app.SplashActivity}" drawable="ios18_podcasts" />
+    <item component="ComponentInfo{com.bambuna.podcastaddict/com.bambuna.podcastaddict.activity.MainActivity}" drawable="ios18_podcasts" />
+    <item component="ComponentInfo{de.danoeh.antennapod/de.danoeh.antennapod.activity.MainActivity}" drawable="ios18_podcasts" />
+    <item component="ComponentInfo{de.danoeh.antennapod/de.danoeh.antennapod.activity.SplashActivity}" drawable="ios18_podcasts" />
+    <item component="ComponentInfo{au.com.shiftyjelly.pocketcasts/au.com.shiftyjelly.pocketcasts.ui.MainActivity}" drawable="ios18_podcasts" />
+    <item component="ComponentInfo{au.com.shiftyjelly.pocketcasts/au.com.shiftyjelly.pocketcasts.ui.MainActivityDefault}" drawable="ios18_podcasts" />
 
     <!-- ==================== NEWS ==================== -->
     <item component="ComponentInfo{com.google.android.apps.magazines/com.google.apps.magazines.activities.HomeActivity}" drawable="ios18_safari" />
@@ -499,10 +514,11 @@
     <item component="ComponentInfo{me.couplebits.organicmaps/app.organicmaps.MwmActivity}" drawable="ios18_maps" />
     <item component="ComponentInfo{com.yandex.maps/com.yandex.maps.MapkitSampleActivity}" drawable="ios18_maps" />
     <item component="ComponentInfo{com.samsung.android.incallui/com.samsung.android.dialer.DialtactsActivity}" drawable="ios18_phone" />
-    <item component="ComponentInfo{com.huawei.contacts/com.android.contacts.activities.PeopleActivity}" drawable="ios18_phone" />
+    <item component="ComponentInfo{com.huawei.contacts/com.android.contacts.activities.PeopleActivity}" drawable="ios18_contacts" />
     <item component="ComponentInfo{com.motorola.phone/com.android.dialer.DialtactsActivity}" drawable="ios18_phone" />
     <item component="ComponentInfo{com.lge.dialer/com.android.dialer.DialtactsActivity}" drawable="ios18_phone" />
-    <item component="ComponentInfo{com.htc.contacts/com.htc.contacts.HtcContactsActivity}" drawable="ios18_phone" />
+    <item component="ComponentInfo{com.htc.contacts/com.htc.contacts.HtcContactsActivity}" drawable="ios18_contacts" />
+    <item component="ComponentInfo{com.samsung.android.app.contacts/com.samsung.android.contacts.contactslist.PeopleActivity}" drawable="ios18_contacts" />
     <item component="ComponentInfo{com.oneplus.clock/com.oneplus.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
     <item component="ComponentInfo{com.miui.clock/com.android.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
     <item component="ComponentInfo{com.huawei.deskclock/com.android.deskclock.DeskClock}" drawable="ios18_clock_dynamic" />
@@ -536,7 +552,7 @@
     <item component="ComponentInfo{com.samsung.android.app.weather/com.samsung.android.app.weather.main.WeatherMainActivity}" drawable="ios18_weather" />
     <item component="ComponentInfo{com.miui.weather2/com.miui.weather2.WeatherMainActivity}" drawable="ios18_weather" />
     <item component="ComponentInfo{com.huawei.android.totemweather/com.huawei.android.totemweather.MainActivity}" drawable="ios18_weather" />
-    <item component="ComponentInfo{com.google.android.apps.fitness/com.google.android.apps.fitness.api.FitnessActivity}" drawable="ios18_health" />
+    <item component="ComponentInfo{com.google.android.apps.fitness/com.google.android.apps.fitness.api.FitnessActivity}" drawable="ios18_fitness" />
     <item component="ComponentInfo{com.sec.android.app.shealth/com.sec.android.app.shealth.tabbar.TabbarActivity}" drawable="ios18_health" />
     <item component="ComponentInfo{com.myfitnesspal.android/com.myfitnesspal.android.SplashActivity}" drawable="ios18_health" />
     <item component="ComponentInfo{com.fitbit.FitbitMobile/com.fitbit.FitbitMobile.ui.SplashActivity}" drawable="ios18_health" />
@@ -613,8 +629,15 @@
     <!-- Google ecosystem gaps -->
     <item component="ComponentInfo{com.google.android.apps.dynamite/com.google.android.apps.dynamite.startup.SplashActivity}" drawable="ios18_messages" />
     <item component="ComponentInfo{com.google.android.apps.googlevoice/com.google.android.apps.googlevoice.SplashActivity}" drawable="ios18_phone" />
-    <item component="ComponentInfo{com.google.android.apps.tasks/com.google.android.apps.tasks.ui.TaskListsActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.google.android.apps.chromecast.app/com.google.android.apps.chromecast.app.DiscoveryActivity}" drawable="ios18_settings" />
+    <item component="ComponentInfo{com.google.android.apps.tasks/com.google.android.apps.tasks.ui.TaskListsActivity}" drawable="ios18_reminders" />
+    <item component="ComponentInfo{com.google.android.apps.chromecast.app/com.google.android.apps.chromecast.app.DiscoveryActivity}" drawable="ios18_home" />
+    <item component="ComponentInfo{com.samsung.android.oneconnect/com.samsung.android.oneconnect.ui.SCMainActivity}" drawable="ios18_home" />
+    <item component="ComponentInfo{com.google.android.apps.adm/com.google.android.apps.adm.activities.MainActivity}" drawable="ios18_find_my" />
+    <item component="ComponentInfo{com.google.android.apps.adm/com.google.android.apps.adm.MainActivity}" drawable="ios18_find_my" />
+    <item component="ComponentInfo{com.google.android.videos/com.google.android.youtube.videos.EntryPoint}" drawable="ios18_tv" />
+    <item component="ComponentInfo{com.google.android.videos/com.google.android.videos.GoogleTvEntryPoint}" drawable="ios18_tv" />
+    <item component="ComponentInfo{com.google.android.videos/com.google.android.youtube.videos.EntryPointGtv}" drawable="ios18_tv" />
+    <item component="ComponentInfo{com.google.android.videos/com.google.android.videos.activity.LauncherActivity}" drawable="ios18_tv" />
     <item component="ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.home.TopLevelActivity}" drawable="ios18_health" />
     <item component="ComponentInfo{com.google.android.apps.safetyhub/com.google.android.apps.safetyhub.home.SafetyHubActivity}" drawable="ios18_health" />
     <item component="ComponentInfo{com.google.android.projection.gearhead/com.google.android.projection.gearhead.companion.MainActivity}" drawable="tp_google_maps" />
@@ -651,7 +674,7 @@
     <item component="ComponentInfo{com.nothing.camera/com.nothing.camera.CameraActivity}" drawable="ios18_camera" />
     <item component="ComponentInfo{com.nothing.calculator/com.nothing.calculator.MainActivity}" drawable="ios18_calculator" />
     <item component="ComponentInfo{com.nothing.weather/com.nothing.weather.MainActivity}" drawable="ios18_weather" />
-    <item component="ComponentInfo{com.nothing.recorder/com.nothing.recorder.MainActivity}" drawable="ios18_music" />
+    <item component="ComponentInfo{com.nothing.recorder/com.nothing.recorder.MainActivity}" drawable="ios18_voice_memos" />
 
     <!-- Realme OEM variants -->
     <item component="ComponentInfo{com.realme.calculator/com.realme.calculator.MainActivity}" drawable="ios18_calculator" />
@@ -692,7 +715,7 @@
     <item component="ComponentInfo{com.iheartradio.android/com.iheartradio.android.activities.SplashActivity}" drawable="ios18_music" />
 
     <!-- Reading / Education -->
-    <item component="ComponentInfo{com.amazon.kindle/com.amazon.kindle.otter.StartupActivity}" drawable="ios18_notes" />
+    <item component="ComponentInfo{com.amazon.kindle/com.amazon.kindle.otter.StartupActivity}" drawable="ios18_books" />
     <item component="ComponentInfo{com.audible.application/com.audible.application.MainActivity}" drawable="ios18_music" />
     <item component="ComponentInfo{com.duolingo/com.duolingo.app.splash.SplashActivity}" drawable="ios18_notes" />
     <item component="ComponentInfo{org.khanacademy.android/org.khanacademy.android.ui.library.NavigationActivity}" drawable="ios18_notes" />
@@ -730,8 +753,8 @@
     <item component="ComponentInfo{network.loki.messenger/network.loki.messenger.home.HomeActivity}" drawable="tp_whatsapp" />
 
     <!-- Podcasts / Audio -->
-    <item component="ComponentInfo{com.google.android.apps.podcasts/com.google.android.apps.podcasts.app.LauncherActivity}" drawable="ios18_music" />
-    <item component="ComponentInfo{fm.castbox.audiobook.radio.podcast/fm.castbox.audiobook.radio.podcast.PlayerActivity}" drawable="ios18_music" />
+    <item component="ComponentInfo{com.google.android.apps.podcasts/com.google.android.apps.podcasts.app.LauncherActivity}" drawable="ios18_podcasts" />
+    <item component="ComponentInfo{fm.castbox.audiobook.radio.podcast/fm.castbox.audiobook.radio.podcast.PlayerActivity}" drawable="ios18_podcasts" />
 
     <!-- Password Managers (additional entries) -->
     <item component="ComponentInfo{keepass2android.keepass2android/keepass2android.keepass2android.KeePass}" drawable="ios18_settings" />
@@ -761,8 +784,8 @@
     <!-- Misc popular -->
     <item component="ComponentInfo{ginlemon.iconpackstudio/ginlemon.iconpackstudio.activity.LauncherActivity}" drawable="ios18_appstore" />
     <item component="ComponentInfo{com.guardian/com.guardian.features.home.HomeActivity}" drawable="ios18_notes" />
-    <item component="ComponentInfo{com.google.android.apps.recorder/com.google.android.apps.recorder.activity.RecorderActivity}" drawable="ios18_music" />
-    <item component="ComponentInfo{com.samsung.android.app.soundrecorder/com.samsung.android.app.soundrecorder.RecordActivity}" drawable="ios18_music" />
+    <item component="ComponentInfo{com.google.android.apps.recorder/com.google.android.apps.recorder.activity.RecorderActivity}" drawable="ios18_voice_memos" />
+    <item component="ComponentInfo{com.samsung.android.app.soundrecorder/com.samsung.android.app.soundrecorder.RecordActivity}" drawable="ios18_voice_memos" />
     <item component="ComponentInfo{com.whoop.android/com.whoop.android.activity.main.MainActivity}" drawable="ios18_health" />
     <item component="ComponentInfo{com.visa.app.android/com.visa.app.android.MainActivity}" drawable="ios18_wallet" />
     <item component="ComponentInfo{com.robinhood.android/com.robinhood.android.feature.login.LoginAndroidActivity}" drawable="tp_robinhood" />
@@ -822,7 +845,7 @@
     <item component="ComponentInfo{com.samsung.android.lool/com.samsung.android.sm.battery.ui.BatterySettingActivity}" drawable="ios18_settings" />
     <item component="ComponentInfo{com.samsung.android.forest/com.samsung.android.forest.main.MainActivity}" drawable="ios18_health" />
     <item component="ComponentInfo{com.samsung.android.app.routines/com.samsung.android.app.routines.main.LauncherActivity}" drawable="ios18_settings" />
-    <item component="ComponentInfo{com.samsung.android.app.sreminder/com.samsung.android.app.sreminder.main.MainActivity}" drawable="ios18_notes" />
+    <item component="ComponentInfo{com.samsung.android.app.sreminder/com.samsung.android.app.sreminder.main.MainActivity}" drawable="ios18_reminders" />
 
     <!-- ==================== OEM LAUNCHERS ==================== -->
     <item component="ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}" drawable="ios18_settings" />

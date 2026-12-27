@@ -61,7 +61,7 @@ class WindingFillTest(unittest.TestCase):
     def test_every_ios18_app_has_both_appearances(self) -> None:
         apps = self.gen.base_apps()
 
-        self.assertEqual(len(apps), 57)
+        self.assertEqual(len(apps), 67)
         for set_name in self.gen.RENDERERS:
             for app in apps:
                 with self.subTest(icon=f"{set_name}_{app}"):

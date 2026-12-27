@@ -65,6 +65,16 @@
     <item drawable="ios18_whatsapp" />
     <item drawable="ios18_youtube" />
     <item drawable="ios18_zoom" />
+    <item drawable="ios18_books" />
+    <item drawable="ios18_contacts" />
+    <item drawable="ios18_find_my" />
+    <item drawable="ios18_fitness" />
+    <item drawable="ios18_home" />
+    <item drawable="ios18_podcasts" />
+    <item drawable="ios18_reminders" />
+    <item drawable="ios18_translate" />
+    <item drawable="ios18_tv" />
+    <item drawable="ios18_voice_memos" />
 
     <category title="iOS 18 Dark" />
     <item drawable="ios18dark_amazon" />
@@ -124,6 +134,16 @@
     <item drawable="ios18dark_whatsapp" />
     <item drawable="ios18dark_youtube" />
     <item drawable="ios18dark_zoom" />
+    <item drawable="ios18dark_books" />
+    <item drawable="ios18dark_contacts" />
+    <item drawable="ios18dark_find_my" />
+    <item drawable="ios18dark_fitness" />
+    <item drawable="ios18dark_home" />
+    <item drawable="ios18dark_podcasts" />
+    <item drawable="ios18dark_reminders" />
+    <item drawable="ios18dark_translate" />
+    <item drawable="ios18dark_tv" />
+    <item drawable="ios18dark_voice_memos" />
 
     <category title="iOS 18 Tinted" />
     <item drawable="ios18tint_amazon" />
@@ -183,6 +203,16 @@
     <item drawable="ios18tint_whatsapp" />
     <item drawable="ios18tint_youtube" />
     <item drawable="ios18tint_zoom" />
+    <item drawable="ios18tint_books" />
+    <item drawable="ios18tint_contacts" />
+    <item drawable="ios18tint_find_my" />
+    <item drawable="ios18tint_fitness" />
+    <item drawable="ios18tint_home" />
+    <item drawable="ios18tint_podcasts" />
+    <item drawable="ios18tint_reminders" />
+    <item drawable="ios18tint_translate" />
+    <item drawable="ios18tint_tv" />
+    <item drawable="ios18tint_voice_memos" />
 
     <category title="iOS 17" />
     <item drawable="ios17_safari" />
@@ -242,6 +272,16 @@
     <item drawable="ios17_whatsapp" />
     <item drawable="ios17_youtube" />
     <item drawable="ios17_zoom" />
+    <item drawable="ios17_books" />
+    <item drawable="ios17_contacts" />
+    <item drawable="ios17_find_my" />
+    <item drawable="ios17_fitness" />
+    <item drawable="ios17_home" />
+    <item drawable="ios17_podcasts" />
+    <item drawable="ios17_reminders" />
+    <item drawable="ios17_translate" />
+    <item drawable="ios17_tv" />
+    <item drawable="ios17_voice_memos" />
 
     <category title="iOS 16" />
     <item drawable="ios16_safari" />
@@ -301,6 +341,16 @@
     <item drawable="ios16_whatsapp" />
     <item drawable="ios16_youtube" />
     <item drawable="ios16_zoom" />
+    <item drawable="ios16_books" />
+    <item drawable="ios16_contacts" />
+    <item drawable="ios16_find_my" />
+    <item drawable="ios16_fitness" />
+    <item drawable="ios16_home" />
+    <item drawable="ios16_podcasts" />
+    <item drawable="ios16_reminders" />
+    <item drawable="ios16_translate" />
+    <item drawable="ios16_tv" />
+    <item drawable="ios16_voice_memos" />
 
     <category title="iOS 15" />
     <item drawable="ios15_safari" />
@@ -360,6 +410,16 @@
     <item drawable="ios15_whatsapp" />
     <item drawable="ios15_youtube" />
     <item drawable="ios15_zoom" />
+    <item drawable="ios15_books" />
+    <item drawable="ios15_contacts" />
+    <item drawable="ios15_find_my" />
+    <item drawable="ios15_fitness" />
+    <item drawable="ios15_home" />
+    <item drawable="ios15_podcasts" />
+    <item drawable="ios15_reminders" />
+    <item drawable="ios15_translate" />
+    <item drawable="ios15_tv" />
+    <item drawable="ios15_voice_memos" />
 
     <category title="iOS 14" />
     <item drawable="ios14_safari" />
@@ -419,6 +479,16 @@
     <item drawable="ios14_whatsapp" />
     <item drawable="ios14_youtube" />
     <item drawable="ios14_zoom" />
+    <item drawable="ios14_books" />
+    <item drawable="ios14_contacts" />
+    <item drawable="ios14_find_my" />
+    <item drawable="ios14_fitness" />
+    <item drawable="ios14_home" />
+    <item drawable="ios14_podcasts" />
+    <item drawable="ios14_reminders" />
+    <item drawable="ios14_translate" />
+    <item drawable="ios14_tv" />
+    <item drawable="ios14_voice_memos" />
 
     <category title="iOS 26 Liquid Glass" />
     <item drawable="ios26_lg_safari" />
@@ -478,6 +548,16 @@
     <item drawable="ios26_lg_whatsapp" />
     <item drawable="ios26_lg_youtube" />
     <item drawable="ios26_lg_zoom" />
+    <item drawable="ios26_lg_books" />
+    <item drawable="ios26_lg_contacts" />
+    <item drawable="ios26_lg_find_my" />
+    <item drawable="ios26_lg_fitness" />
+    <item drawable="ios26_lg_home" />
+    <item drawable="ios26_lg_podcasts" />
+    <item drawable="ios26_lg_reminders" />
+    <item drawable="ios26_lg_translate" />
+    <item drawable="ios26_lg_tv" />
+    <item drawable="ios26_lg_voice_memos" />
 
     <category title="iOS 26 Clear" />
     <item drawable="ios26clear_amazon" />
@@ -537,6 +617,16 @@
     <item drawable="ios26clear_whatsapp" />
     <item drawable="ios26clear_youtube" />
     <item drawable="ios26clear_zoom" />
+    <item drawable="ios26clear_books" />
+    <item drawable="ios26clear_contacts" />
+    <item drawable="ios26clear_find_my" />
+    <item drawable="ios26clear_fitness" />
+    <item drawable="ios26clear_home" />
+    <item drawable="ios26clear_podcasts" />
+    <item drawable="ios26clear_reminders" />
+    <item drawable="ios26clear_translate" />
+    <item drawable="ios26clear_tv" />
+    <item drawable="ios26clear_voice_memos" />
 
     <category title="iOS 26 Tinted" />
     <item drawable="ios26tint_amazon" />
@@ -596,6 +686,16 @@
     <item drawable="ios26tint_whatsapp" />
     <item drawable="ios26tint_youtube" />
     <item drawable="ios26tint_zoom" />
+    <item drawable="ios26tint_books" />
+    <item drawable="ios26tint_contacts" />
+    <item drawable="ios26tint_find_my" />
+    <item drawable="ios26tint_fitness" />
+    <item drawable="ios26tint_home" />
+    <item drawable="ios26tint_podcasts" />
+    <item drawable="ios26tint_reminders" />
+    <item drawable="ios26tint_translate" />
+    <item drawable="ios26tint_tv" />
+    <item drawable="ios26tint_voice_memos" />
 
     <category title="iOS 27" />
     <item drawable="ios27_amazon" />
@@ -655,6 +755,16 @@
     <item drawable="ios27_whatsapp" />
     <item drawable="ios27_youtube" />
     <item drawable="ios27_zoom" />
+    <item drawable="ios27_books" />
+    <item drawable="ios27_contacts" />
+    <item drawable="ios27_find_my" />
+    <item drawable="ios27_fitness" />
+    <item drawable="ios27_home" />
+    <item drawable="ios27_podcasts" />
+    <item drawable="ios27_reminders" />
+    <item drawable="ios27_translate" />
+    <item drawable="ios27_tv" />
+    <item drawable="ios27_voice_memos" />
 
     <category title="Glyph" />
     <item drawable="glyph_amazon" />
@@ -710,4 +820,13 @@
     <item drawable="glyph_weather" />
     <item drawable="glyph_whatsapp" />
     <item drawable="glyph_youtube" />
+    <item drawable="glyph_books" />
+    <item drawable="glyph_contacts" />
+    <item drawable="glyph_find_my" />
+    <item drawable="glyph_fitness" />
+    <item drawable="glyph_home" />
+    <item drawable="glyph_podcasts" />
+    <item drawable="glyph_reminders" />
+    <item drawable="glyph_tv" />
+    <item drawable="glyph_voice_memos" />
 </resources>

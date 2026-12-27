@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated transparent glyph variant for the reminders shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path android:fillColor="#00000000" android:strokeColor="#B3000000" android:strokeWidth="11" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M96,8 C132,8 151,8 168,24 C184,41 184,60 184,96 C184,132 184,151 168,168 C151,184 132,184 96,184 C60,184 41,184 24,168 C8,151 8,132 8,96 C8,60 8,41 24,24 C41,8 60,8 96,8 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#E6FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M96,8 C132,8 151,8 168,24 C184,41 184,60 184,96 C184,132 184,151 168,168 C151,184 132,184 96,184 C60,184 41,184 24,168 C8,151 8,132 8,96 C8,60 8,41 24,24 C41,8 60,8 96,8 Z" />
+    <group android:pivotX="96" android:pivotY="96" android:scaleX="0.82" android:scaleY="0.82">
+        <path android:fillColor="#00000000" android:strokeColor="#B3000000" android:strokeWidth="13" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M58,53 C63,53 67,57 67,62 C67,67 63,71 58,71 C53,71 49,67 49,62 C49,57 53,53 58,53 Z M58,87 C63,87 67,91 67,96 C67,101 63,105 58,105 C53,105 49,101 49,96 C49,91 53,87 58,87 Z M58,121 C63,121 67,125 67,130 C67,135 63,139 58,139 C53,139 49,135 49,130 C49,125 53,121 58,121 Z" />
+        <path android:fillColor="#00000000" android:strokeColor="#B3000000" android:strokeWidth="17" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M84,62 H146 M84,96 H146 M84,130 H146" />
+        <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:pathData="M58,53 C63,53 67,57 67,62 C67,67 63,71 58,71 C53,71 49,67 49,62 C49,57 53,53 58,53 Z M58,87 C63,87 67,91 67,96 C67,101 63,105 58,105 C53,105 49,101 49,96 C49,91 53,87 58,87 Z M58,121 C63,121 67,125 67,130 C67,135 63,139 58,139 C53,139 49,135 49,130 C49,125 53,121 58,121 Z" />
+        <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="11" android:strokeLineCap="round" android:pathData="M84,62 H146 M84,96 H146 M84,130 H146" />
+    </group>
+</vector>

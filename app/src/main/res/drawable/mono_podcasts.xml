@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-crafted monochrome vector for the podcasts shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M96,71 C104.3,71 111,77.7 111,86 C111,94.3 104.3,101 96,101 C87.7,101 81,94.3 81,86 C81,77.7 87.7,71 96,71 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M89,112 C89,108 92,105 96,105 C100,105 103,108 103,112 L101,147 C101,150 99,152 96,152 C93,152 91,150 91,147 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:strokeLineCap="round" android:pathData="M75.4,110.5 C65.1,101.9 61.3,87.7 65.9,75.1 C70.5,62.4 82.5,54 96,54 C109.5,54 121.5,62.4 126.1,75.1 C130.7,87.7 126.9,101.9 116.6,110.5 M61.3,127.4 C43.9,112.8 37.5,88.9 45.3,67.5 C53,46.2 73.3,32 96,32 C118.7,32 139,46.2 146.7,67.5 C154.5,88.9 148.1,112.8 130.7,127.4" />
+</vector>

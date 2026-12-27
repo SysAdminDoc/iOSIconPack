@@ -95,6 +95,16 @@
         <item>ios18_whatsapp</item>
         <item>ios18_youtube</item>
         <item>ios18_zoom</item>
+        <item>ios18_books</item>
+        <item>ios18_contacts</item>
+        <item>ios18_find_my</item>
+        <item>ios18_fitness</item>
+        <item>ios18_home</item>
+        <item>ios18_podcasts</item>
+        <item>ios18_reminders</item>
+        <item>ios18_translate</item>
+        <item>ios18_tv</item>
+        <item>ios18_voice_memos</item>
         <item>ios18dark_amazon</item>
         <item>ios18dark_appstore</item>
         <item>ios18dark_calculator</item>
@@ -152,6 +162,16 @@
         <item>ios18dark_whatsapp</item>
         <item>ios18dark_youtube</item>
         <item>ios18dark_zoom</item>
+        <item>ios18dark_books</item>
+        <item>ios18dark_contacts</item>
+        <item>ios18dark_find_my</item>
+        <item>ios18dark_fitness</item>
+        <item>ios18dark_home</item>
+        <item>ios18dark_podcasts</item>
+        <item>ios18dark_reminders</item>
+        <item>ios18dark_translate</item>
+        <item>ios18dark_tv</item>
+        <item>ios18dark_voice_memos</item>
         <item>ios18tint_amazon</item>
         <item>ios18tint_appstore</item>
         <item>ios18tint_calculator</item>
@@ -209,6 +229,16 @@
         <item>ios18tint_whatsapp</item>
         <item>ios18tint_youtube</item>
         <item>ios18tint_zoom</item>
+        <item>ios18tint_books</item>
+        <item>ios18tint_contacts</item>
+        <item>ios18tint_find_my</item>
+        <item>ios18tint_fitness</item>
+        <item>ios18tint_home</item>
+        <item>ios18tint_podcasts</item>
+        <item>ios18tint_reminders</item>
+        <item>ios18tint_translate</item>
+        <item>ios18tint_tv</item>
+        <item>ios18tint_voice_memos</item>
         <item>ios17_safari</item>
         <item>ios17_messages</item>
         <item>ios17_photos</item>
@@ -266,6 +296,16 @@
         <item>ios17_whatsapp</item>
         <item>ios17_youtube</item>
         <item>ios17_zoom</item>
+        <item>ios17_books</item>
+        <item>ios17_contacts</item>
+        <item>ios17_find_my</item>
+        <item>ios17_fitness</item>
+        <item>ios17_home</item>
+        <item>ios17_podcasts</item>
+        <item>ios17_reminders</item>
+        <item>ios17_translate</item>
+        <item>ios17_tv</item>
+        <item>ios17_voice_memos</item>
         <item>ios16_safari</item>
         <item>ios16_messages</item>
         <item>ios16_photos</item>
@@ -323,6 +363,16 @@
         <item>ios16_whatsapp</item>
         <item>ios16_youtube</item>
         <item>ios16_zoom</item>
+        <item>ios16_books</item>
+        <item>ios16_contacts</item>
+        <item>ios16_find_my</item>
+        <item>ios16_fitness</item>
+        <item>ios16_home</item>
+        <item>ios16_podcasts</item>
+        <item>ios16_reminders</item>
+        <item>ios16_translate</item>
+        <item>ios16_tv</item>
+        <item>ios16_voice_memos</item>
         <item>ios15_safari</item>
         <item>ios15_messages</item>
         <item>ios15_photos</item>
@@ -380,6 +430,16 @@
         <item>ios15_whatsapp</item>
         <item>ios15_youtube</item>
         <item>ios15_zoom</item>
+        <item>ios15_books</item>
+        <item>ios15_contacts</item>
+        <item>ios15_find_my</item>
+        <item>ios15_fitness</item>
+        <item>ios15_home</item>
+        <item>ios15_podcasts</item>
+        <item>ios15_reminders</item>
+        <item>ios15_translate</item>
+        <item>ios15_tv</item>
+        <item>ios15_voice_memos</item>
         <item>ios14_safari</item>
         <item>ios14_messages</item>
         <item>ios14_photos</item>
@@ -437,6 +497,16 @@
         <item>ios14_whatsapp</item>
         <item>ios14_youtube</item>
         <item>ios14_zoom</item>
+        <item>ios14_books</item>
+        <item>ios14_contacts</item>
+        <item>ios14_find_my</item>
+        <item>ios14_fitness</item>
+        <item>ios14_home</item>
+        <item>ios14_podcasts</item>
+        <item>ios14_reminders</item>
+        <item>ios14_translate</item>
+        <item>ios14_tv</item>
+        <item>ios14_voice_memos</item>
         <item>ios26_lg_safari</item>
         <item>ios26_lg_messages</item>
         <item>ios26_lg_photos</item>
@@ -494,6 +564,16 @@
         <item>ios26_lg_whatsapp</item>
         <item>ios26_lg_youtube</item>
         <item>ios26_lg_zoom</item>
+        <item>ios26_lg_books</item>
+        <item>ios26_lg_contacts</item>
+        <item>ios26_lg_find_my</item>
+        <item>ios26_lg_fitness</item>
+        <item>ios26_lg_home</item>
+        <item>ios26_lg_podcasts</item>
+        <item>ios26_lg_reminders</item>
+        <item>ios26_lg_translate</item>
+        <item>ios26_lg_tv</item>
+        <item>ios26_lg_voice_memos</item>
         <item>ios26clear_amazon</item>
         <item>ios26clear_appstore</item>
         <item>ios26clear_calculator</item>
@@ -551,6 +631,16 @@
         <item>ios26clear_whatsapp</item>
         <item>ios26clear_youtube</item>
         <item>ios26clear_zoom</item>
+        <item>ios26clear_books</item>
+        <item>ios26clear_contacts</item>
+        <item>ios26clear_find_my</item>
+        <item>ios26clear_fitness</item>
+        <item>ios26clear_home</item>
+        <item>ios26clear_podcasts</item>
+        <item>ios26clear_reminders</item>
+        <item>ios26clear_translate</item>
+        <item>ios26clear_tv</item>
+        <item>ios26clear_voice_memos</item>
         <item>ios26tint_amazon</item>
         <item>ios26tint_appstore</item>
         <item>ios26tint_calculator</item>
@@ -608,6 +698,16 @@
         <item>ios26tint_whatsapp</item>
         <item>ios26tint_youtube</item>
         <item>ios26tint_zoom</item>
+        <item>ios26tint_books</item>
+        <item>ios26tint_contacts</item>
+        <item>ios26tint_find_my</item>
+        <item>ios26tint_fitness</item>
+        <item>ios26tint_home</item>
+        <item>ios26tint_podcasts</item>
+        <item>ios26tint_reminders</item>
+        <item>ios26tint_translate</item>
+        <item>ios26tint_tv</item>
+        <item>ios26tint_voice_memos</item>
         <item>ios27_amazon</item>
         <item>ios27_appstore</item>
         <item>ios27_calculator</item>
@@ -665,6 +765,16 @@
         <item>ios27_whatsapp</item>
         <item>ios27_youtube</item>
         <item>ios27_zoom</item>
+        <item>ios27_books</item>
+        <item>ios27_contacts</item>
+        <item>ios27_find_my</item>
+        <item>ios27_fitness</item>
+        <item>ios27_home</item>
+        <item>ios27_podcasts</item>
+        <item>ios27_reminders</item>
+        <item>ios27_translate</item>
+        <item>ios27_tv</item>
+        <item>ios27_voice_memos</item>
         <item>glyph_amazon</item>
         <item>glyph_appstore</item>
         <item>glyph_calculator</item>
@@ -718,6 +828,15 @@
         <item>glyph_weather</item>
         <item>glyph_whatsapp</item>
         <item>glyph_youtube</item>
+        <item>glyph_books</item>
+        <item>glyph_contacts</item>
+        <item>glyph_find_my</item>
+        <item>glyph_fitness</item>
+        <item>glyph_home</item>
+        <item>glyph_podcasts</item>
+        <item>glyph_reminders</item>
+        <item>glyph_tv</item>
+        <item>glyph_voice_memos</item>
     </string-array>
 
     <string-array name="ios18">
@@ -778,6 +897,16 @@
         <item>ios18_whatsapp</item>
         <item>ios18_youtube</item>
         <item>ios18_zoom</item>
+        <item>ios18_books</item>
+        <item>ios18_contacts</item>
+        <item>ios18_find_my</item>
+        <item>ios18_fitness</item>
+        <item>ios18_home</item>
+        <item>ios18_podcasts</item>
+        <item>ios18_reminders</item>
+        <item>ios18_translate</item>
+        <item>ios18_tv</item>
+        <item>ios18_voice_memos</item>
     </string-array>
 
     <string-array name="ios18_dark">
@@ -838,6 +967,16 @@
         <item>ios18dark_whatsapp</item>
         <item>ios18dark_youtube</item>
         <item>ios18dark_zoom</item>
+        <item>ios18dark_books</item>
+        <item>ios18dark_contacts</item>
+        <item>ios18dark_find_my</item>
+        <item>ios18dark_fitness</item>
+        <item>ios18dark_home</item>
+        <item>ios18dark_podcasts</item>
+        <item>ios18dark_reminders</item>
+        <item>ios18dark_translate</item>
+        <item>ios18dark_tv</item>
+        <item>ios18dark_voice_memos</item>
     </string-array>
 
     <string-array name="ios18_tinted">
@@ -898,6 +1037,16 @@
         <item>ios18tint_whatsapp</item>
         <item>ios18tint_youtube</item>
         <item>ios18tint_zoom</item>
+        <item>ios18tint_books</item>
+        <item>ios18tint_contacts</item>
+        <item>ios18tint_find_my</item>
+        <item>ios18tint_fitness</item>
+        <item>ios18tint_home</item>
+        <item>ios18tint_podcasts</item>
+        <item>ios18tint_reminders</item>
+        <item>ios18tint_translate</item>
+        <item>ios18tint_tv</item>
+        <item>ios18tint_voice_memos</item>
     </string-array>
 
     <string-array name="ios17">
@@ -958,6 +1107,16 @@
         <item>ios17_whatsapp</item>
         <item>ios17_youtube</item>
         <item>ios17_zoom</item>
+        <item>ios17_books</item>
+        <item>ios17_contacts</item>
+        <item>ios17_find_my</item>
+        <item>ios17_fitness</item>
+        <item>ios17_home</item>
+        <item>ios17_podcasts</item>
+        <item>ios17_reminders</item>
+        <item>ios17_translate</item>
+        <item>ios17_tv</item>
+        <item>ios17_voice_memos</item>
     </string-array>
 
     <string-array name="ios16">
@@ -1018,6 +1177,16 @@
         <item>ios16_whatsapp</item>
         <item>ios16_youtube</item>
         <item>ios16_zoom</item>
+        <item>ios16_books</item>
+        <item>ios16_contacts</item>
+        <item>ios16_find_my</item>
+        <item>ios16_fitness</item>
+        <item>ios16_home</item>
+        <item>ios16_podcasts</item>
+        <item>ios16_reminders</item>
+        <item>ios16_translate</item>
+        <item>ios16_tv</item>
+        <item>ios16_voice_memos</item>
     </string-array>
 
     <string-array name="ios15">
@@ -1078,6 +1247,16 @@
         <item>ios15_whatsapp</item>
         <item>ios15_youtube</item>
         <item>ios15_zoom</item>
+        <item>ios15_books</item>
+        <item>ios15_contacts</item>
+        <item>ios15_find_my</item>
+        <item>ios15_fitness</item>
+        <item>ios15_home</item>
+        <item>ios15_podcasts</item>
+        <item>ios15_reminders</item>
+        <item>ios15_translate</item>
+        <item>ios15_tv</item>
+        <item>ios15_voice_memos</item>
     </string-array>
 
     <string-array name="ios14">
@@ -1138,6 +1317,16 @@
         <item>ios14_whatsapp</item>
         <item>ios14_youtube</item>
         <item>ios14_zoom</item>
+        <item>ios14_books</item>
+        <item>ios14_contacts</item>
+        <item>ios14_find_my</item>
+        <item>ios14_fitness</item>
+        <item>ios14_home</item>
+        <item>ios14_podcasts</item>
+        <item>ios14_reminders</item>
+        <item>ios14_translate</item>
+        <item>ios14_tv</item>
+        <item>ios14_voice_memos</item>
     </string-array>
 
     <string-array name="ios26_liquid_glass">
@@ -1198,6 +1387,16 @@
         <item>ios26_lg_whatsapp</item>
         <item>ios26_lg_youtube</item>
         <item>ios26_lg_zoom</item>
+        <item>ios26_lg_books</item>
+        <item>ios26_lg_contacts</item>
+        <item>ios26_lg_find_my</item>
+        <item>ios26_lg_fitness</item>
+        <item>ios26_lg_home</item>
+        <item>ios26_lg_podcasts</item>
+        <item>ios26_lg_reminders</item>
+        <item>ios26_lg_translate</item>
+        <item>ios26_lg_tv</item>
+        <item>ios26_lg_voice_memos</item>
     </string-array>
 
     <string-array name="ios26_clear">
@@ -1258,6 +1457,16 @@
         <item>ios26clear_whatsapp</item>
         <item>ios26clear_youtube</item>
         <item>ios26clear_zoom</item>
+        <item>ios26clear_books</item>
+        <item>ios26clear_contacts</item>
+        <item>ios26clear_find_my</item>
+        <item>ios26clear_fitness</item>
+        <item>ios26clear_home</item>
+        <item>ios26clear_podcasts</item>
+        <item>ios26clear_reminders</item>
+        <item>ios26clear_translate</item>
+        <item>ios26clear_tv</item>
+        <item>ios26clear_voice_memos</item>
     </string-array>
 
     <string-array name="ios26_tinted">
@@ -1318,6 +1527,16 @@
         <item>ios26tint_whatsapp</item>
         <item>ios26tint_youtube</item>
         <item>ios26tint_zoom</item>
+        <item>ios26tint_books</item>
+        <item>ios26tint_contacts</item>
+        <item>ios26tint_find_my</item>
+        <item>ios26tint_fitness</item>
+        <item>ios26tint_home</item>
+        <item>ios26tint_podcasts</item>
+        <item>ios26tint_reminders</item>
+        <item>ios26tint_translate</item>
+        <item>ios26tint_tv</item>
+        <item>ios26tint_voice_memos</item>
     </string-array>
 
     <string-array name="ios27">
@@ -1378,6 +1597,16 @@
         <item>ios27_whatsapp</item>
         <item>ios27_youtube</item>
         <item>ios27_zoom</item>
+        <item>ios27_books</item>
+        <item>ios27_contacts</item>
+        <item>ios27_find_my</item>
+        <item>ios27_fitness</item>
+        <item>ios27_home</item>
+        <item>ios27_podcasts</item>
+        <item>ios27_reminders</item>
+        <item>ios27_translate</item>
+        <item>ios27_tv</item>
+        <item>ios27_voice_memos</item>
     </string-array>
 
     <string-array name="glyph">
@@ -1434,6 +1663,15 @@
         <item>glyph_weather</item>
         <item>glyph_whatsapp</item>
         <item>glyph_youtube</item>
+        <item>glyph_books</item>
+        <item>glyph_contacts</item>
+        <item>glyph_find_my</item>
+        <item>glyph_fitness</item>
+        <item>glyph_home</item>
+        <item>glyph_podcasts</item>
+        <item>glyph_reminders</item>
+        <item>glyph_tv</item>
+        <item>glyph_voice_memos</item>
     </string-array>
 
     <string-array name="system">
@@ -1449,6 +1687,12 @@
         <item>ios18_files</item>
         <item>ios18_calculator</item>
         <item>ios18_compass</item>
+        <item>ios18_contacts</item>
+        <item>ios18_find_my</item>
+        <item>ios18_fitness</item>
+        <item>ios18_home</item>
+        <item>ios18_translate</item>
+        <item>ios18_voice_memos</item>
     </string-array>
 
     <string-array name="google">
@@ -1495,6 +1739,9 @@
         <item>ios18_shazam</item>
         <item>ios18_spotify</item>
         <item>ios18_youtube</item>
+        <item>ios18_books</item>
+        <item>ios18_podcasts</item>
+        <item>ios18_tv</item>
     </string-array>
 
     <string-array name="productivity">
@@ -1515,6 +1762,7 @@
         <item>ios18_google_translate</item>
         <item>ios18_slack</item>
         <item>ios18_zoom</item>
+        <item>ios18_reminders</item>
     </string-array>
 
 </resources>

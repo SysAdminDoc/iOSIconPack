@@ -44,6 +44,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios14_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios14_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "7679d704755381427ffb683f88c68956b64c22ca2da2a1a2f59156664fdb53fa",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.97,
+          "contrast": 1.05,
+          "saturation": 1.12
+        },
+        "era": "ios14",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios14_calculator": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios14_calculator.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -176,6 +198,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios14_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios14_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "30643aba08e7ccab58a5322851b5ba56540ebc8e85cab138b58a72396855795e",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.97,
+          "contrast": 1.05,
+          "saturation": 1.12
+        },
+        "era": "ios14",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios14_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios14_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -252,6 +296,50 @@
       "source_query": "1232058109",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.97,
+          "contrast": 1.05,
+          "saturation": 1.12
+        },
+        "era": "ios14",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios14_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios14_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "ba05fad8324e2ada7c595a6d6398c7fe0ff90bbedc9760511b580c3034d2fe00",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.97,
+          "contrast": 1.05,
+          "saturation": 1.12
+        },
+        "era": "ios14",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios14_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios14_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "5ae5904de7d9f5cebcb0f4ef6169efd143d57005b90e1f1cf8b5daa6d40a0c04",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
       "transform": {
         "color_grade": {
           "brightness": 0.97,
@@ -594,6 +682,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios14_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios14_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "2a0268bed9a75e4d59194f2676fc7a77cbbb274c0d3a73159add95785cb51874",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.97,
+          "contrast": 1.05,
+          "saturation": 1.12
+        },
+        "era": "ios14",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios14_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios14_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -836,6 +946,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios14_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios14_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "4e271eeed39b57fb7e35489a8e9c6171738b271c99d399d9c554b7d8f69a6c4b",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.97,
+          "contrast": 1.05,
+          "saturation": 1.12
+        },
+        "era": "ios14",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios14_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios14_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -846,6 +978,28 @@
       "source_query": "com.reddit.Reddit",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.97,
+          "contrast": 1.05,
+          "saturation": 1.12
+        },
+        "era": "ios14",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios14_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios14_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "db5f4beaf10b65a815ad10b019ada86b4e28c06e57345d881125389cd8991786",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
       "transform": {
         "color_grade": {
           "brightness": 0.97,
@@ -1078,6 +1232,50 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios14_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios14_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "ecd08f9cb52e38d241c8965f95746e1c06830603fd6c05c66c02a15f6bd1aaa7",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.97,
+          "contrast": 1.05,
+          "saturation": 1.12
+        },
+        "era": "ios14",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios14_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios14_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "5d936d3256abbc08920395d5d3777cc5574c5640f09a828e938be10a19dca996",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.97,
+          "contrast": 1.05,
+          "saturation": 1.12
+        },
+        "era": "ios14",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios14_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios14_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -1132,6 +1330,28 @@
       "source_query": "net.kortina.labs.Venmo",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.97,
+          "contrast": 1.05,
+          "saturation": 1.12
+        },
+        "era": "ios14",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios14_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios14_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "c2332388089bd01cdc34f6b2cbd2514d1359152e33491b9ca03f21ff965eebd9",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
       "transform": {
         "color_grade": {
           "brightness": 0.97,
@@ -1298,6 +1518,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios15_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios15_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "8a62dee26af979df4c28d11001d42e90f01fe6079b962915b28d7a75d36d645c",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.98,
+          "contrast": 1.05,
+          "saturation": 1.08
+        },
+        "era": "ios15",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios15_calculator": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios15_calculator.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -1430,6 +1672,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios15_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios15_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "6042537dbb3bfd7f789c44ad8846bde996d6dc45071d6b905afb935d3dd0190a",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.98,
+          "contrast": 1.05,
+          "saturation": 1.08
+        },
+        "era": "ios15",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios15_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios15_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -1506,6 +1770,50 @@
       "source_query": "1232058109",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.98,
+          "contrast": 1.05,
+          "saturation": 1.08
+        },
+        "era": "ios15",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios15_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios15_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "ffdb962f0fca9aaccebc4c7686549e65041926de774a3c775b590ab25b27ffa4",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.98,
+          "contrast": 1.05,
+          "saturation": 1.08
+        },
+        "era": "ios15",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios15_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios15_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "e9219f338d31800a5cf803715a61576723fb4aeee33bf5cf4ba2aa5811010eed",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
       "transform": {
         "color_grade": {
           "brightness": 0.98,
@@ -1848,6 +2156,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios15_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios15_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "9a4864c2002cc008bf8fa991e37b67f91cce1def563846f18ef9ec4cc8680f5e",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.98,
+          "contrast": 1.05,
+          "saturation": 1.08
+        },
+        "era": "ios15",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios15_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios15_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -2090,6 +2420,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios15_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios15_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "4e10c554b852a63094e223d4878a34474028d3fc23f8705f2c4c36e5f9b92417",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.98,
+          "contrast": 1.05,
+          "saturation": 1.08
+        },
+        "era": "ios15",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios15_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios15_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -2100,6 +2452,28 @@
       "source_query": "com.reddit.Reddit",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.98,
+          "contrast": 1.05,
+          "saturation": 1.08
+        },
+        "era": "ios15",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios15_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios15_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "5e3394953be532a9fb6c4031c78e719d3f0d611217a9b1285cacc4b5909cc207",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
       "transform": {
         "color_grade": {
           "brightness": 0.98,
@@ -2332,6 +2706,50 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios15_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios15_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "f7d93d6028149f12890af6fb7b6d411777d1327b7b752e8cce3cc8dc4e303431",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.98,
+          "contrast": 1.05,
+          "saturation": 1.08
+        },
+        "era": "ios15",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios15_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios15_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "58bc0127f0bfbe778876553113502866167b90edcda8b9b72e8650f3ee9f3863",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.98,
+          "contrast": 1.05,
+          "saturation": 1.08
+        },
+        "era": "ios15",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios15_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios15_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -2386,6 +2804,28 @@
       "source_query": "net.kortina.labs.Venmo",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 0.98,
+          "contrast": 1.05,
+          "saturation": 1.08
+        },
+        "era": "ios15",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios15_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios15_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "b160e96d552ea5e1808066227d9859ff5ce7fb2edd9ce5b6c3229edc0699b5cd",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
       "transform": {
         "color_grade": {
           "brightness": 0.98,
@@ -2552,6 +2992,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios16_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios16_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "856e48e1dd9f3480da7d51a57ac31556a23892e6efe711358bd5188c642f3ded",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "saturation": 0.95
+        },
+        "era": "ios16",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios16_calculator": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios16_calculator.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -2684,6 +3146,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios16_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios16_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "220f3a0909c7cdd091124348c3d10eae5ef9de6c1e59ef56139ad6adba366415",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "saturation": 0.95
+        },
+        "era": "ios16",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios16_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios16_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -2760,6 +3244,50 @@
       "source_query": "1232058109",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "saturation": 0.95
+        },
+        "era": "ios16",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios16_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios16_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "babe0f2c41853635a6efbe9ad42418dd7a047d8dc2c43bb5a97aaeddcc7c54d4",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "saturation": 0.95
+        },
+        "era": "ios16",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios16_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios16_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "81bd39b61fa34f092a631e28114a5399b1e116f8df5762b6538adbe410f5f14b",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.0,
@@ -3102,6 +3630,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios16_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios16_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "2e0ecb1c9a69237c4558b3c942db1f96bfe2292eed24cfffa9bcbb8022bd86a8",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "saturation": 0.95
+        },
+        "era": "ios16",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios16_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios16_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -3344,6 +3894,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios16_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios16_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "163e6d257bfd8c3c50b21d34a68e8dd4a266eb02129fc26c524737deb73fe350",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "saturation": 0.95
+        },
+        "era": "ios16",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios16_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios16_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -3354,6 +3926,28 @@
       "source_query": "com.reddit.Reddit",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "saturation": 0.95
+        },
+        "era": "ios16",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios16_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios16_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "159a0c5504ca4d17748da9cd5d44c9f809c626f9bb6899cb1d255f8616f84d8a",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.0,
@@ -3586,6 +4180,50 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios16_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios16_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "de037f595cf48d4d760cb1ce80ecf5eedf05e410bb0906fa871f8a66f6ca461f",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "saturation": 0.95
+        },
+        "era": "ios16",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios16_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios16_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "a8149bac54250d02c1db573fbf9d2f5fe486c1d57552512984b65843625e5ba4",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "saturation": 0.95
+        },
+        "era": "ios16",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios16_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios16_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -3640,6 +4278,28 @@
       "source_query": "net.kortina.labs.Venmo",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.0,
+          "saturation": 0.95
+        },
+        "era": "ios16",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios16_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios16_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "83624b76ed8418e2f70dbbce0eb6f37acdc9687209a868217cafba1202d12f2a",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.0,
@@ -3806,6 +4466,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios17_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios17_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "3d97e31eb6ad9746affcdd68ec333edaf2a3099cea417494c4556c53b199e4a8",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.02,
+          "contrast": 0.98,
+          "saturation": 0.92
+        },
+        "era": "ios17",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios17_calculator": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios17_calculator.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -3938,6 +4620,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios17_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios17_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "91a2876f33a4d218723dbcf9629ae829715663593d1b5aeef07a5e3be9ad6aa3",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.02,
+          "contrast": 0.98,
+          "saturation": 0.92
+        },
+        "era": "ios17",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios17_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios17_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -4014,6 +4718,50 @@
       "source_query": "1232058109",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.02,
+          "contrast": 0.98,
+          "saturation": 0.92
+        },
+        "era": "ios17",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios17_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios17_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "22a266d5c962a409aa81c0c5b86b711e67d4b5ee464ebd68c46a2aceb713f1af",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.02,
+          "contrast": 0.98,
+          "saturation": 0.92
+        },
+        "era": "ios17",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios17_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios17_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "b960415618eecd80e3bd46da859e412a68370ccca0e619e920f2a04b9bc9ea68",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.02,
@@ -4356,6 +5104,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios17_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios17_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "5a94a0bb40703660ed938037518413abb1188b2b4ae4da10d8ff5b2fea05da9d",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.02,
+          "contrast": 0.98,
+          "saturation": 0.92
+        },
+        "era": "ios17",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios17_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios17_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -4598,6 +5368,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios17_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios17_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "7d9c71c2d2966e4e3633a1d61bf1b3dc6c1a461c9b058353637dd704b053d28b",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.02,
+          "contrast": 0.98,
+          "saturation": 0.92
+        },
+        "era": "ios17",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios17_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios17_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -4608,6 +5400,28 @@
       "source_query": "com.reddit.Reddit",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.02,
+          "contrast": 0.98,
+          "saturation": 0.92
+        },
+        "era": "ios17",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios17_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios17_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "1ef73f6d22b098706431703cefffbb27c697757823494bbd1f1009c0147c4bc4",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.02,
@@ -4840,6 +5654,50 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios17_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios17_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "82e793f730d779a9e11f2de1f4dd8ac44a8beb471e80fe095cd87d738d550717",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.02,
+          "contrast": 0.98,
+          "saturation": 0.92
+        },
+        "era": "ios17",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios17_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios17_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "8f060d2587db671d7227586f2f15bd80699d588803fd114a082b6d406a456ebf",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.02,
+          "contrast": 0.98,
+          "saturation": 0.92
+        },
+        "era": "ios17",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios17_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios17_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -4894,6 +5752,28 @@
       "source_query": "net.kortina.labs.Venmo",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.02,
+          "contrast": 0.98,
+          "saturation": 0.92
+        },
+        "era": "ios17",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios17_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios17_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "d1f7071e07fef60004ce66e5dcb4adcb7ffa2dfddbebbc0c58c0624cb44b92d1",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.02,
@@ -5048,6 +5928,28 @@
       "source_query": "1108187803",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1108187803&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "57c6bb736a5d3c15b8c377a0160614ec86cfd103180f16cdb672436921500b10",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.0,
@@ -5959,6 +6861,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "74128c07cd916610862dd3250978b567e82d3daeb53e64efbe91d6ab7f2a9253",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -6035,6 +6959,50 @@
       "source_query": "1232058109",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "bedfd860389abf0cdab22cf8521e2014bc06df06d706cbcfcdfaf0c85c30386c",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "741c87274aa0717b65aea6103e9f67a3bba2fa091792f5bdb336e7840bb68e02",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.0,
@@ -6377,6 +7345,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "8d88a43dd13f180d7c5d186bee6a1818fff9d67c9c9fdd19d8e072661bc57958",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -6619,6 +7609,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "dfe438a7bf47cd225edebb18ba63f3f68011d57eb3813f99d8721ab6087d74f8",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -6629,6 +7641,28 @@
       "source_query": "com.reddit.Reddit",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "74bd6d5a5d7f9f6ad9f82bcd8a8afe4735cf55cc6b4a9d525a7710afce0c591b",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.0,
@@ -6861,6 +7895,50 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "48e8af258cc634330573a023ac5631ae599f6859b2117c5f351acf1284261b60",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "61402b97be17b6b16526885f7c6f7086107e15e1e1a9f517c903acdf76baa3df",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -6915,6 +7993,28 @@
       "source_query": "net.kortina.labs.Venmo",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "era": "ios18",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "8d25558de5acb84d876801b3c38049c4ed98ee9a6ad3cf7b9e8e67234fd8f902",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.0,
@@ -7087,6 +8187,31 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18dark_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "ecbe1ab651c5e9a49b26cac9f89d3c6508b6939e80714c2fbe59d468b444cada",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_books.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18dark_calculator": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_calculator.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -7237,6 +8362,31 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18dark_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "2c6fc949326ca318032d25cd717059532ed80d18c62a5843de49d0c901c8e62e",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_contacts.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18dark_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -7331,6 +8481,56 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_files.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "6afb16a8732584feac8dd5eb5707fd48c32443d8bfcc132baf7dd0db1702b99d",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_find_my.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "b57e23b637d50f0db2af497ebcb4a2a3603507d167372b0d7b4acc37ff3186de",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_fitness.webp",
         "era": "ios18dark",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -7712,6 +8912,31 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18dark_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "8da0519224b549fc48f33d820620592e8511018e9c9450b86e4b2a4113cabc9c",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_home.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18dark_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -7987,6 +9212,31 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18dark_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "dae35ca7e8326bbc12c184d9f8dfbb5e65ce5f8ad2780967abdd6ac17885a9f8",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_podcasts.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18dark_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -8006,6 +9256,31 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_reddit.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "19879ffac17eda71c7f97a984d25ad71839c5fec410584cba01a9770660ddcc9",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_reminders.webp",
         "era": "ios18dark",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8262,6 +9537,56 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios18dark_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "4f8590b896c301db14c0660b574653312a9f4ac1c9c66eb6128304448f36ecdb",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_translate.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "b0b4b9801565d9a31295e6e42635f6e32601b1e6f49e67dfea23518c231ffb07",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_tv.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios18dark_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -8331,6 +9656,31 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_venmo.webp",
+        "era": "ios18dark",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios18dark_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18dark_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "dada99f74be356aa10ea2bc6fc8ebe7cba500dcca13e70311d148c49ad9b54e4",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
+      "transform": {
+        "appearance": "iOS 18 Dark: the iOS 18 foreground keyed off its tile, over Apple's dark backdrop",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_voice_memos.webp",
         "era": "ios18dark",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8514,6 +9864,32 @@
         "tint": "#FFCC70"
       }
     },
+    "ios18tint_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "5136f8b3e6a124ebeada7c14965998ae0396c173b0857c8b29a507881ca19838",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_books.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios18tint_calculator": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_calculator.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -8670,6 +10046,32 @@
         "tint": "#FFCC70"
       }
     },
+    "ios18tint_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "bee9c90c4ffb9aa0524c942bfb56a9f225b5073c9c5e5188da6004d5c8f34976",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_contacts.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios18tint_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -8767,6 +10169,58 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable/mono_files.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "d5248acfb02887c733dc984b888b21f1585e3cd56f077858c886b584e40ba26f",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_find_my.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "171ba3220326ae2c7fcfde845d223c63513746c94adf7f0e3cd467fe668fa176",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_fitness.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9164,6 +10618,32 @@
         "tint": "#FFCC70"
       }
     },
+    "ios18tint_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "e619c445024931e5851517649e2f95e20a6c72755262af3eeeb117f6d0d4890e",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_home.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios18tint_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -9450,6 +10930,32 @@
         "tint": "#FFCC70"
       }
     },
+    "ios18tint_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "f344c16e0cf6ada8c0b66c5ea138a2c33eb4d5c3d58fa95417fc1d5a7abaf4d7",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_podcasts.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios18tint_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -9469,6 +10975,32 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable/mono_reddit.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "2ea854d6bb281268c59826897b8f75915a7e6a5737fbf9ce4b75c06f591a264f",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_reminders.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9736,6 +11268,58 @@
         "tint": "#FFCC70"
       }
     },
+    "ios18tint_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "c7a08ffc0673f3c1525426ca636cd87c9a6bb65b06e11a310c0f39c4bd8b08a7",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_google_translate.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "f66efdb4f883f6d17f9d2e1a40d15fa6c720df8b7e100f46a65b4055b63b56e5",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_tv.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios18tint_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -9807,6 +11391,32 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable/mono_venmo.xml",
+        "era": "ios18tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios18tint_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios18tint_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "64c19b93d77c9f0521705919fd3af5c979696d211115e4f02c910836e5f0a450",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
+      "transform": {
+        "appearance": "iOS 18 Tinted: the iOS 18 monochrome glyph in the tint color on a dark squircle",
+        "color_grade": {
+          "brightness": 1.0,
+          "contrast": 1.08,
+          "saturation": 1.05
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_voice_memos.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9988,6 +11598,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "b142268e0dce299279e0cac1b0f3362f78a89972d1a123d81ea14f196266d62c",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios26_lg",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios26_lg_calculator": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_calculator.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -10120,6 +11752,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "692e4970147f3106ada3ed041d8b362a516ab123bdd4227994ae596aa072713b",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios26_lg",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios26_lg_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -10196,6 +11850,50 @@
       "source_query": "1232058109",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios26_lg",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26_lg_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "da0fad01558b82f58048907beccf80fca84e3765df683e1b6ebadff58eefca6e",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios26_lg",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26_lg_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "0219a1859fda318ee4ee987d84394a013f982d523406321d5de153cea63419f7",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.05,
@@ -10538,6 +12236,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "4b39baa684e7a270c6a21a9f20243469ca5a5550b32e6dedf41580365087a759",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios26_lg",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios26_lg_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -10780,6 +12500,28 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "b25deada5f66ba3c4c5b1464de7137179a2ca264eabef5a24e3cca1c96d91d31",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios26_lg",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios26_lg_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -10790,6 +12532,28 @@
       "source_query": "com.reddit.Reddit",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios26_lg",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26_lg_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "e8ef797368633bcec957a77625b19e57efc622dbbaca68ecee290a1ed608b3ea",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.05,
@@ -11022,6 +12786,50 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "97d488d36f42fdeb421f6b1c00aadf6f0d72acebe976e0ec2193e8b02f80fd55",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios26_lg",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26_lg_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "4c65d0532616e00d544eba2a01f5c92881d7a5371659e9874f0de0f46a015284",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios26_lg",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios26_lg_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -11076,6 +12884,28 @@
       "source_query": "net.kortina.labs.Venmo",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios26_lg",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26_lg_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "1cbd4dd6a73674d44dfbc52ecac7fb0714d8d4cddcc69bc4b105632eb126d3f2",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.05,
@@ -11248,6 +13078,31 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26clear_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "f92de63c190a28aeea65524eaafeda457fae394aaf7f2f091d1d5561f1324d9b",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_books.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios26clear_calculator": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_calculator.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -11398,6 +13253,31 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26clear_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "3d8490290c49ef7de2d720ae2f3af6612c6b36ff9e0a1568a005fb8694bf05fe",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_contacts.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios26clear_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -11492,6 +13372,56 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable/mono_files.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "5f3dfc0735a21fbdb6e3fd28b05e0048d2cb225d85dfb8d90703fc1fc967c23a",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_find_my.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "be4ec80d09a695486ffb2cef1bcd3d1c340d2daa11060d5cdd1aa8f1bec27d8d",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_fitness.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11873,6 +13803,31 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26clear_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "6dbc571c3d6aca8f716046e2345b77b4210be08d46c30f4ea3b1d7d94b64ffb1",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_home.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios26clear_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -12148,6 +14103,31 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26clear_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "49e9cd83e2312f351fcde850739754fc8647f16f8fe2d0303a2b13fe5acd4525",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_podcasts.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios26clear_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -12167,6 +14147,31 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable/mono_reddit.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "a85b4f74567a7bc4fb6715f6e23730c4cf23a12a4b5a5af3296f6c4202c2cbde",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_reminders.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12423,6 +14428,56 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26clear_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "7e42b305e01461e09b38fe132e3b5e30f63ac44061036e3778508ffb7fb63558",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_google_translate.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "277e5d849b11095a05ddf361f2bd2b2d22e17d2a14c9d29401b1220932ae007f",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_tv.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios26clear_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -12492,6 +14547,31 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable/mono_venmo.xml",
+        "era": "ios26clear",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26clear_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26clear_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "3b40b97a91d2c4446f76232685c2a8ed18b804f86cf6483f7db6cf5a638aee39",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
+      "transform": {
+        "appearance": "iOS 26 Clear: the iOS 26 monochrome glyph as white glass on a translucent frosted squircle",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_voice_memos.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12675,6 +14755,32 @@
         "tint": "#FFCC70"
       }
     },
+    "ios26tint_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "95f5f41ca770ef61026afca5d16711291e48f9558729e2259102fd37e5597783",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_books.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios26tint_calculator": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_calculator.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -12831,6 +14937,32 @@
         "tint": "#FFCC70"
       }
     },
+    "ios26tint_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "0839bfba9768ba49811a8a4d886c07511b815f2be1b1e26f52da79ad9665b882",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_contacts.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios26tint_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -12928,6 +15060,58 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable/mono_files.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "8b77b81ae8e06d1c17c90da23f75066cb2389b22446a29137dd94111e6d57b40",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_find_my.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "32bf20c21c6c7073a016e05cd96b75cff0cc63ef05d5d6143c8ba07edbfbfc00",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_fitness.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13325,6 +15509,32 @@
         "tint": "#FFCC70"
       }
     },
+    "ios26tint_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "b20cffbf5fa70f3ffe1b7951f5d5aa6544a1beb408fdd81b0eae789c198ac013",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_home.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios26tint_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -13611,6 +15821,32 @@
         "tint": "#FFCC70"
       }
     },
+    "ios26tint_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "d3f50ef59525689a978303f33e05f47b0a1fe7d7751f7fc9668e3c9de0678642",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_podcasts.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios26tint_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -13630,6 +15866,32 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable/mono_reddit.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "6ae20607d8b38f0458dc2494ab853496c0cbe8cf27dbe9f2fca9d2a5b447b544",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_reminders.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13897,6 +16159,58 @@
         "tint": "#FFCC70"
       }
     },
+    "ios26tint_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "69998d65a176f45b2986f37d87279eb23a57df32069e4eb6cdfe60e5971182e5",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_google_translate.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "6e6f90756c91351787c116d3b6dc965859a13087615663a9def7f6a254bc6b29",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_tv.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
     "ios26tint_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -13968,6 +16282,32 @@
         },
         "drawn_by": "scripts/gen_appearances.py",
         "drawn_from": "app/src/main/res/drawable/mono_venmo.xml",
+        "era": "ios26tint",
+        "liquid_glass_material": false,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos",
+        "tint": "#FFCC70"
+      }
+    },
+    "ios26tint_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26tint_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "91ce8b57ba3874502971317d2197c17ef01e65dc22d831ebe8d351b8b26a3059",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
+      "transform": {
+        "appearance": "iOS 26 Tinted: the iOS 26 monochrome glyph in the tint color on dark tinted glass",
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "drawn_by": "scripts/gen_appearances.py",
+        "drawn_from": "app/src/main/res/drawable/mono_voice_memos.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -14151,6 +16491,29 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios27_books": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios27_books.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/books_1024.png",
+      "sha256": "a3fe3caea1dd31dfa1f3d60d179fc420f01aae525f134219f657000af632ff11",
+      "source_name": "books",
+      "source_query": "364709193",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios27",
+        "glass_variant": "iOS 27: darkened edge, brighter specular rim, stronger diffusion",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios27_calculator": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios27_calculator.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -14289,6 +16652,29 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios27_contacts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios27_contacts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/contacts_1024.png",
+      "sha256": "6560b01e670d32d44f4876c551f1d7414622c3c676ce32aa19bbf46675ad7673",
+      "source_name": "contacts",
+      "source_query": "1069512615",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios27",
+        "glass_variant": "iOS 27: darkened edge, brighter specular rim, stronger diffusion",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios27_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios27_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -14368,6 +16754,52 @@
       "source_query": "1232058109",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios27",
+        "glass_variant": "iOS 27: darkened edge, brighter specular rim, stronger diffusion",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios27_find_my": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios27_find_my.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/find_my_1024.png",
+      "sha256": "73c74458fec7a53891f4fc8e8f46105255410d9251c7f9c07b591a7398d06a8a",
+      "source_name": "find_my",
+      "source_query": "1514844621",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844621&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios27",
+        "glass_variant": "iOS 27: darkened edge, brighter specular rim, stronger diffusion",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios27_fitness": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios27_fitness.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/fitness_1024.png",
+      "sha256": "8b3a121f5f7113eb63ceee1297b9b43b76093e983d7b8c9ec2834df2560f77ff",
+      "source_name": "fitness",
+      "source_query": "1208224953",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1208224953&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.05,
@@ -14726,6 +17158,29 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios27_home": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios27_home.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/home_1024.png",
+      "sha256": "880c882c1ca32a59b42dbe81446e0f11b52724f53a9d28ecbdcad6f10911a59c",
+      "source_name": "home",
+      "source_query": "1110145103",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1110145103&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios27",
+        "glass_variant": "iOS 27: darkened edge, brighter specular rim, stronger diffusion",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios27_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios27_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -14979,6 +17434,29 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios27_podcasts": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios27_podcasts.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/podcasts_1024.png",
+      "sha256": "14e7efb5dc13e7b879bb565996cacc4f22a2a44600df54c317145e479b6f3cb0",
+      "source_name": "podcasts",
+      "source_query": "525463029",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=525463029&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios27",
+        "glass_variant": "iOS 27: darkened edge, brighter specular rim, stronger diffusion",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios27_reddit": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios27_reddit.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -14989,6 +17467,29 @@
       "source_query": "com.reddit.Reddit",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.reddit.Reddit&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios27",
+        "glass_variant": "iOS 27: darkened edge, brighter specular rim, stronger diffusion",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios27_reminders": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios27_reminders.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/reminders_1024.png",
+      "sha256": "18a5bf9ce79d6d3b62609bcd1b3a5328c2747304376c8404d40880369266c75a",
+      "source_name": "reminders",
+      "source_query": "1108187841",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.05,
@@ -15232,6 +17733,52 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios27_translate": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios27_translate.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/translate_1024.png",
+      "sha256": "51a42622eea7e7d2419ecb79357483d344d15c9f529a8a31bdfcc45f525ca6b3",
+      "source_name": "translate",
+      "source_query": "1514844618",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1514844618&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios27",
+        "glass_variant": "iOS 27: darkened edge, brighter specular rim, stronger diffusion",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios27_tv": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios27_tv.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/tv_1024.png",
+      "sha256": "e815dec6a7056ffcf65a02c90f26a6d2c2f17f2114ffdbeddb9eba9d87012f6c",
+      "source_name": "tv",
+      "source_query": "1174078549",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1174078549&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios27",
+        "glass_variant": "iOS 27: darkened edge, brighter specular rim, stronger diffusion",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
     "ios27_twitter": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios27_twitter.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
@@ -15288,6 +17835,29 @@
       "source_query": "net.kortina.labs.Venmo",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=net.kortina.labs.Venmo&country=us",
+      "transform": {
+        "color_grade": {
+          "brightness": 1.05,
+          "contrast": 0.95,
+          "saturation": 0.88
+        },
+        "era": "ios27",
+        "glass_variant": "iOS 27: darkened edge, brighter specular rim, stronger diffusion",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "192x192 Lanczos"
+      }
+    },
+    "ios27_voice_memos": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios27_voice_memos.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Apple iTunes Lookup API",
+      "raw_artifact": "icons_raw/voice_memos_1024.png",
+      "sha256": "71579550b65941fc936b00b85d3cf3ba6c76b53c4992db291911126a47ff09bb",
+      "source_name": "voice_memos",
+      "source_query": "1069512134",
+      "source_role": "apple_stock_era_variant",
+      "source_url": "https://itunes.apple.com/lookup?id=1069512134&country=us",
       "transform": {
         "color_grade": {
           "brightness": 1.05,
@@ -15967,7 +18537,7 @@
       }
     }
   },
-  "entry_count": 684,
+  "entry_count": 794,
   "project": "iOSIconPack",
   "schema_version": 1
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-crafted monochrome vector for the find_my shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="10" android:pathData="M96,38 C128,38 154,64 154,96 C154,128 128,154 96,154 C64,154 38,128 38,96 C38,64 64,38 96,38 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="8" android:pathData="M96,62 C114.8,62 130,77.2 130,96 C130,114.8 114.8,130 96,130 C77.2,130 62,114.8 62,96 C62,77.2 77.2,62 96,62 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M96,82 C103.7,82 110,88.3 110,96 C110,103.7 103.7,110 96,110 C88.3,110 82,103.7 82,96 C82,88.3 88.3,82 96,82 Z" />
+</vector>
