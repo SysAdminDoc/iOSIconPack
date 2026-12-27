@@ -68,5 +68,60 @@ class WindingFillTest(unittest.TestCase):
                     self.assertTrue((self.gen.PACK_DIR / f"{set_name}_{app}.webp").exists())
 
 
+
+def _linear(value: int) -> float:
+    c = value / 255
+    return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+
+
+LINEAR = [_linear(value) for value in range(256)]
+
+
+def mean_luminance(rgb, selection) -> float:
+    """WCAG relative luminance averaged over the pixels `selection` marks."""
+    channels = []
+    for band in rgb.split():
+        counts = band.histogram(selection)
+        channels.append(sum(n * LINEAR[v] for v, n in enumerate(counts)) / sum(counts))
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+
+def contrast(a: float, b: float) -> float:
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+
+
+class ClearGlyphLegibilityTest(unittest.TestCase):
+    def test_clear_glyphs_read_on_white_and_dark_wallpapers(self) -> None:
+        from PIL import Image, ImageChops, ImageFilter
+
+        gen = load_generator()
+        apps = sorted(p.name.removeprefix("ios26clear_").removesuffix(".webp")
+                      for p in gen.PACK_DIR.glob("ios26clear_*.webp"))
+        self.assertTrue(apps)
+        full_mask = gen.fetch_icons._squircle_mask(gen.SIZE).point(lambda v: 255 if v == 255 else 0)
+        for app in apps:
+            icon = gen.render_ios26_clear(app)
+            coverage = gen.vector_coverage(gen.DRAWABLE_DIR / f"ios26_lg_{app}_mono.xml")
+            glyph = coverage.point(lambda v: 255 if v >= 250 else 0)
+            touched = coverage.point(lambda v: 255 if v else 0)
+            # The pixels up to 2 px outside the glyph, and the glass 9 px or more away from it.
+            ring = ImageChops.multiply(
+                ImageChops.subtract(coverage.filter(ImageFilter.MaxFilter(5)).point(lambda v: 255 if v >= 128 else 0), touched),
+                full_mask,
+            )
+            glass = ImageChops.multiply(coverage.filter(ImageFilter.MaxFilter(19)).point(lambda v: 0 if v else 255), full_mask)
+            on = {}
+            for name, wallpaper in (("white", (255, 255, 255)), ("dark", (13, 17, 23))):
+                base = Image.new("RGBA", icon.size, wallpaper + (255,))
+                base.alpha_composite(icon)
+                on[name] = base.convert("RGB")
+            with self.subTest(app=app):
+                white_glyph = mean_luminance(on["white"], glyph)
+                self.assertGreaterEqual(contrast(white_glyph, mean_luminance(on["white"], ring)), 3.0)
+                behind = glass if glass.getbbox() else ring
+                dark_glyph = mean_luminance(on["dark"], glyph)
+                self.assertGreaterEqual(contrast(dark_glyph, mean_luminance(on["dark"], behind)), 3.0)
+
+
 if __name__ == "__main__":
     unittest.main()

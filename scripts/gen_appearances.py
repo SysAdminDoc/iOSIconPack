@@ -11,7 +11,8 @@ drawn from art the pack already ships:
   (`drawable/ios18_<app>_mono.xml`) in the tint color on a dark squircle.
 - iOS 26 Clear (`ios26clear_`): the iOS 26 glyph
   (`drawable/ios26_lg_<app>_mono.xml`) as white glass on a translucent
-  frosted squircle, so the wallpaper shows through.
+  frosted squircle, so the wallpaper shows through. A soft dark edge keeps
+  the glyph readable on light wallpapers.
 - iOS 26 Tinted (`ios26tint_`): the iOS 26 glyph in the tint color on dark,
   tinted glass.
 
@@ -434,8 +435,15 @@ def render_ios26_clear(app: str) -> Image.Image:
     glass = _gradient((236, 240, 246), (196, 204, 216))
     glass.putalpha(fetch_icons._alpha_scaled(mask, 0.42))
     out.alpha_composite(glass)
+    coverage = vector_coverage(DRAWABLE_DIR / f"ios26_lg_{app}_mono.xml")
+    # A soft dark edge under the white glyph keeps it readable on a light
+    # wallpaper, where the frosted glass around it is nearly white too.
+    shadow = Image.new("RGBA", (SIZE, SIZE), (16, 20, 28, 0))
+    edge = coverage.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.5))
+    shadow.putalpha(ImageChops.multiply(edge, mask).point(lambda v: int(v * 0.85)))
+    out.alpha_composite(shadow)
     ink = _gradient((255, 255, 255), (232, 238, 246))
-    ink.putalpha(vector_coverage(DRAWABLE_DIR / f"ios26_lg_{app}_mono.xml").point(lambda v: int(v * 0.92)))
+    ink.putalpha(coverage)
     out.alpha_composite(ink)
     out.alpha_composite(_glass_rim())
     return out
