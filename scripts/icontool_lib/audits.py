@@ -1513,6 +1513,15 @@ def cmd_launcher_compat_check(args: argparse.Namespace) -> int:  # noqa: ARG001
             "net.oneplus.launcher.icons.ACTION_PICK_ICON + DEFAULT",
         ),
         (
+            "Moto Launcher",
+            _has_intent_filter(
+                filters,
+                {"com.motorola.launcher.ACTION_ICON_PACK"},
+                {"android.intent.category.DEFAULT"},
+            ),
+            "com.motorola.launcher.ACTION_ICON_PACK + DEFAULT",
+        ),
+        (
             "Samsung One UI",
             not core_missing
             and _has_intent_filter(

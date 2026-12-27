@@ -47,13 +47,6 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Acceptance: The appfilter maps each keyword to existing iOS 18 art. The validator accepts the known keywords, rejects unknown ones and leaves them out of the grayscale map and coverage counts. Checked in a launcher that reads keywords (Needs live validation).
   Complexity: S
 
-- [ ] P2 — Register Motorola's icon-pack action
-  Why: Moto Launcher finds packs through its own action, and the pack doesn't declare it.
-  Evidence: The merged manifest lists `com.motorola.launcher3` under `<queries>` but has no `com.motorola.launcher.ACTION_ICON_PACK`. CandyBar's manifest declares it. On Blueprint #336, the Blueprint maintainer (2026-10-11) blamed "icon packs that are missing configuration files".
-  Touches: app/src/main/AndroidManifest.xml
-  Acceptance: The merged release manifest carries the action. `adb shell cmd package query-activities -a com.motorola.launcher.ACTION_ICON_PACK` lists the pack on an emulator.
-  Complexity: S
-
 - [ ] P2 — Reproduce Blueprint #340 on Android 13
   Why: An upstream report says Blueprint 2.6.0, the dashboard this pack ships, crashes in R8 builds when a second icon category is opened.
   Evidence: Blueprint #340 (2026-11-17, open, no maintainer reply) shows an NPE in `IconsCategoryActivity` `getParcelableExtra` on Android 13. Not reproduced with a minified release build on an API 36 emulator.

@@ -99,6 +99,11 @@
                 <action android:name="net.oneplus.launcher.icons.ACTION_PICK_ICON" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+            <!-- Moto Launcher lists packs through its own action (CandyBar declares the same) -->
+            <intent-filter>
+                <action android:name="com.motorola.launcher.ACTION_ICON_PACK" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
             <!-- GO Launcher -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
