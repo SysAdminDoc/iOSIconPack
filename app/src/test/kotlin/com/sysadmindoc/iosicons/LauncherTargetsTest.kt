@@ -70,6 +70,13 @@ class LauncherTargetsTest {
     }
 
     @Test
+    fun withoutLawnchairTheCardOpensItsReleasesPage() {
+        // Nothing installed: the apply intent has no receiver, so the activity opens the fallback.
+        assertEquals("app.lawnchair", spec("lawnchair").packageName)
+        assertEquals(FallbackSpec.Web("https://github.com/LawnchairLauncher/lawnchair/releases"), fallback("lawnchair"))
+    }
+
+    @Test
     fun niagara() {
         assertEquals(IntentSpec("bitpit.launcher.APPLY_ICONS", "bitpit.launcher", mapOf("packageName" to pack)), spec("niagara"))
         assertEquals(FallbackSpec.Store("bitpit.launcher"), fallback("niagara"))

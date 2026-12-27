@@ -61,13 +61,6 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Acceptance: The merged release manifest carries the action. `adb shell cmd package query-activities -a com.motorola.launcher.ACTION_ICON_PACK` lists the pack on an emulator.
   Complexity: S
 
-- [ ] P2 — Send users without Lawnchair to Lawnchair's releases page
-  Why: The fallback opens `market://details?id=app.lawnchair`, which is the package of Lawnchair's GitHub build.
-  Evidence: In `LauncherApplyActivity`, the Lawnchair target sets `fallbackPackage = "app.lawnchair"`. In Lawnchair's build.gradle, the github flavor uses `app.lawnchair` and the other flavors use `.play` and `.nightly`. `LauncherIntents.LAWNCHAIR_PACKAGES` already detects all three when Lawnchair is installed.
-  Touches: app/src/main/kotlin/com/sysadmindoc/iosicons/LauncherApplyActivity.kt, its test
-  Acceptance: With no Lawnchair installed, the card opens https://github.com/LawnchairLauncher/lawnchair/releases, and a test covers it.
-  Complexity: S
-
 - [ ] P2 — Reproduce Blueprint #340 on Android 13
   Why: An upstream report says Blueprint 2.6.0, the dashboard this pack ships, crashes in R8 builds when a second icon category is opened.
   Evidence: Blueprint #340 (2026-11-17, open, no maintainer reply) shows an NPE in `IconsCategoryActivity` `getParcelableExtra` on Android 13. Not reproduced with a minified release build on an API 36 emulator.

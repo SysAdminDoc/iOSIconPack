@@ -56,6 +56,12 @@ internal object LauncherIntents {
     const val LAWNCHAIR_LEGACY_ACTION = "ch.deletescape.lawnchair.APPLY_ICONS"
 
     /**
+     * Where to get Lawnchair. Its Play listing is a different build (app.lawnchair.play),
+     * so a store link for app.lawnchair, the GitHub build, leads nowhere useful.
+     */
+    const val LAWNCHAIR_RELEASES_URL = "https://github.com/LawnchairLauncher/lawnchair/releases"
+
+    /**
      * Lawnchair 12+ takes app.lawnchair.APPLY_ICONS. Only the old ch.deletescape.lawnchair
      * builds take the legacy action, so it's used when they're the only Lawnchair installed.
      */
@@ -105,7 +111,7 @@ internal object LauncherIntents {
         "lawnchair" to LauncherTarget(
             "Lawnchair",
             "app.lawnchair",
-            FallbackSpec.Store("app.lawnchair"),
+            FallbackSpec.Web(LAWNCHAIR_RELEASES_URL),
             noticeResId = R.string.launcher_apply_lawnchair_notice,
         ) { pack, isInstalled -> lawnchair(pack, isInstalled) },
         "niagara" to LauncherTarget("Niagara Launcher", "bitpit.launcher", FallbackSpec.Store("bitpit.launcher")) { pack, _ ->
