@@ -6,8 +6,10 @@ among them) draw an unmapped app's own icon at SCALE, centered. The mask's
 opaque pixels erase the icon (Porter-Duff DST_OUT), which leaves it a squircle,
 and the tile is drawn behind it. Lawnchair ignores all three tags.
 
-The tile is full-bleed, like the pack's own icons, so a launcher that crops
-icons to a shape crops the fallback the same way.
+The tile has the pack's own rounded-square outline with clear corners, from
+fetch_icons._squircle_mask. Launchers that layer <iconback> without shaping it
+(KISS, and Lawnchair PR #7697) would otherwise show a white square behind the
+icon, and launchers that crop icons to a shape crop it like the pack's icons.
 
   python scripts/gen_fallback_icons.py           # write both WebPs
   python scripts/gen_fallback_icons.py --check   # fail if they or appfilter drifted
@@ -32,6 +34,9 @@ except ImportError:
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT))
+import fetch_icons  # noqa: E402
+
 OUT_DIR = REPO_ROOT / "app/src/main/res/drawable-nodpi"
 APPFILTERS = (
     REPO_ROOT / "app/src/main/res/xml/appfilter.xml",
@@ -59,6 +64,7 @@ def tile() -> Image.Image:
         row = tuple(round(TILE_TOP[i] + (TILE_BOTTOM[i] - TILE_TOP[i]) * t) for i in range(3)) + (255,)
         for x in range(SIZE):
             pixels[x, y] = row
+    image.putalpha(fetch_icons._squircle_mask(SIZE))
     return image
 
 

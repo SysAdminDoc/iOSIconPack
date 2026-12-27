@@ -26,6 +26,7 @@ All notable changes to iOSIconPack will be documented in this file.
 - Icon requests keep working on Android 18. The dashboard emails the request ZIP without asking Android to let the mail app read it, and relied on a permission Android grants by itself for shared files, which Android 18 stops doing. The pack now adds that permission explicitly when the request is sent, and debug builds on Android 17 and newer log any share that still relies on the old behaviour.
 - The About screen shows the pack's own credits again. The dashboard drops every credit unless its five lists line up, and ours had no buttons and no photos, so the screen pointed to credits that weren't there. `icontool.py check` now fails when the lists differ in length.
 - The GitHub icon request form lists all eleven looks instead of six, and CONTRIBUTING no longer describes the pack as six generations with ten Liquid Glass icons.
+- The tile behind apps the pack has no icon for now has clear corners, in the same rounded-square outline as the pack's icons. Launchers that draw the tile without cropping it, such as KISS, would have shown a white square.
 
 ### Changed
 - `scripts/icontool.py` is now a short entry point, and its commands live in the `scripts/icontool_lib/` package, split into catalog editing, audits, request intake, release checks and the argument parser. Every command, option and help text is unchanged.
