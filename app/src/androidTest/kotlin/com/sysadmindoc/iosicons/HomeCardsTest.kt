@@ -66,6 +66,26 @@ class HomeCardsTest {
     }
 
     @Test
+    fun compareListsAppsWithoutAnIconAndOpensTheRequestTab() {
+        tapCard("iosiconpack://preview/apps")
+        assertResumed(ShapePreviewActivity::class.java)
+        val uncovered = context.getString(R.string.compare_uncovered)
+        val chip = device.wait(Until.findObject(By.textStartsWith("$uncovered (")), TIMEOUT_MS)
+        assertNotNull("the No icon yet chip never got its count", chip)
+        assumeTrue("every app on this device has an icon", chip!!.text != "$uncovered (0)")
+
+        chip.click()
+        val request = device.wait(Until.findObject(By.text(context.getString(R.string.compare_request))), TIMEOUT_MS)
+        assertNotNull("no Request button under No icon yet", request)
+        request!!.click()
+        assertResumed(MainActivity::class.java)
+        val dashboard = resumedActivity() as MainActivity
+        var section = 0
+        instrumentation.runOnMainSync { section = dashboard.currentItemId }
+        assertEquals(dev.jahir.blueprint.R.id.request, section)
+    }
+
+    @Test
     fun lawnchairCardOpensLawnchairsApplyDialog() {
         // The card applies the pack in Lawnchair, which may be someone's real launcher.
         assumeTrue("taps the Lawnchair card only on an emulator", isEmulator())

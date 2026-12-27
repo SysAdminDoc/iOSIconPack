@@ -59,7 +59,7 @@ The current download, v1.2.7, has iOS 14 to 18 and iOS 26 Liquid Glass. iOS 27, 
 - **A clock that keeps time.** In Lawnchair and Kvaesitso the Clock icon's hands move with the real time, second hand included, and the themed version ticks too. Other launchers show it at 10:09, the way Apple draws it.
 - **A tile for apps the pack doesn't cover.** In Kvaesitso, an app without a pack icon sits at three-quarter size on a light tile, so it lines up with the rest. Lawnchair shows those apps as they are.
 - **Shape preview.** The Preview Icon Shapes card shows every era cropped the way launchers crop icons, from squircle and circle to teardrop.
-- **Side by side with your apps.** Compare With Your Apps puts your current icons next to the pack's, in any era, and counts how many of your apps are covered. It all happens on your phone.
+- **Side by side with your apps.** Compare With Your Apps puts your current icons next to the pack's, in any era, and counts how many of your apps are covered. No icon yet lists the rest by name, with a button that takes you to Request an Icon. It all happens on your phone.
 - **Six original wallpapers.** Each included background was designed for this pack and works offline.
 - **No ads or tracking.** There are no analytics and nothing to buy. Google Play billing, Google Play services and Google's license check aren't in the app at all.
 

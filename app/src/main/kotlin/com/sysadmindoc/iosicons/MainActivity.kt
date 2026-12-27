@@ -22,6 +22,15 @@ class MainActivity : BottomNavigationBlueprintActivity() {
         return null
     }
 
+    // Compare's Request button opens the dashboard on its Request tab. Frames also reads this
+    // while the activity is constructed, before it has an intent, so a null intent means Home.
+    override val initialItemId: Int
+        get() = if (intent?.getStringExtra(EXTRA_SECTION) == SECTION_REQUEST) {
+            dev.jahir.blueprint.R.id.request
+        } else {
+            super.initialItemId
+        }
+
     override fun defaultTheme(): Int = R.style.MyApp_Default
     override fun amoledTheme(): Int = R.style.MyApp_Default_Amoled
 
@@ -48,5 +57,10 @@ class MainActivity : BottomNavigationBlueprintActivity() {
         return Intent(Intent.ACTION_VIEW, Uri.parse(link))
             .setPackage(packageName)
             .addFlags(intent.flags)
+    }
+
+    companion object {
+        const val EXTRA_SECTION = "com.sysadmindoc.iosicons.SECTION"
+        const val SECTION_REQUEST = "request"
     }
 }

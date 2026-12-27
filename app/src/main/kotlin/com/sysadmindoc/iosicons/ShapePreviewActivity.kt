@@ -48,7 +48,8 @@ import kotlin.math.min
  * dashboard home card through iosiconpack://preview.
  *
  * iosiconpack://preview/apps shows the installed apps the pack covers instead,
- * each with its current icon beside the pack's.
+ * each with its current icon beside the pack's. Its No icon yet chip lists the
+ * apps the pack doesn't cover, with a button that opens the dashboard's Request tab.
  *
  * It's an AppCompat DayNight activity so it follows the light or dark theme
  * picked in the dashboard (Frames sets the app-wide night mode), or the system
@@ -60,11 +61,19 @@ class ShapePreviewActivity : AppCompatActivity() {
     private var era = PreviewEra.entries.first()
     private var catalog: Set<String> = emptySet()
     private var compare = false
+    private var showUncovered = false
+    private var appsLoaded = false
+    private var installedCount = 0
     private var installedApps: List<PreviewIcon> = emptyList()
+    private var uncoveredApps: List<PreviewIcon> = emptyList()
     private lateinit var subtitle: TextView
     private lateinit var grid: GridView
     private lateinit var emptyText: TextView
+    private lateinit var shapeRow: View
+    private lateinit var eraRow: View
+    private lateinit var requestButton: TextView
     private val drawableIds = HashMap<String, Int>()
+    private val coverageChips = LinkedHashMap<Boolean, TextView>()
     private val shapeChips = LinkedHashMap<IconShape, TextView>()
     private val eraChips = LinkedHashMap<PreviewEra, TextView>()
     private val adapter = IconAdapter()
@@ -79,6 +88,7 @@ class ShapePreviewActivity : AppCompatActivity() {
         savedInstanceState?.getString(KEY_ERA)
             ?.let { saved -> PreviewEra.entries.firstOrNull { it.name == saved } }
             ?.let { era = it }
+        showUncovered = savedInstanceState?.getBoolean(KEY_UNCOVERED) ?: false
         catalog = readItems(R.xml.drawable) { getAttributeValue(null, "drawable") }.toSet()
         compare = intent?.data?.lastPathSegment == COMPARE_PATH
         if (compare) setTitle(R.string.compare_title)
@@ -91,6 +101,7 @@ class ShapePreviewActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState)
         outState.putString(KEY_SHAPE, shape.name)
         outState.putString(KEY_ERA, era.name)
+        outState.putBoolean(KEY_UNCOVERED, showUncovered)
     }
 
     /** Reads each <item> of one of the pack's own XML files (drawable.xml, appfilter.xml). */
@@ -119,20 +130,33 @@ class ShapePreviewActivity : AppCompatActivity() {
                 ?.let { component -> getAttributeValue(null, "drawable")?.let { component to it } }
         }.toMap()
         val launcherIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        // The pack's own dashboard isn't an app anyone would request an icon for.
         val installed = packageManager.queryIntentActivities(launcherIntent, 0)
-        val covered = installed.mapNotNull { app ->
-            mapped[ComponentName(app.activityInfo.packageName, app.activityInfo.name)]?.let { drawable ->
-                PreviewIcon(drawable, app.loadLabel(packageManager).toString(), app.loadIcon(packageManager))
-            }
-        }.sortedBy { it.label.lowercase() }
+            .filter { it.activityInfo.packageName != packageName }
+        val covered = mutableListOf<PreviewIcon>()
+        val uncovered = mutableListOf<PreviewIcon>()
+        for (app in installed) {
+            val drawable = mapped[ComponentName(app.activityInfo.packageName, app.activityInfo.name)]
+            val icon = PreviewIcon(drawable.orEmpty(), app.loadLabel(packageManager).toString(), app.loadIcon(packageManager))
+            if (drawable != null) covered += icon else uncovered += icon
+        }
         runOnUiThread {
             if (isDestroyed) return@runOnUiThread
-            installedApps = covered
-            subtitle.text = getString(R.string.compare_subtitle, covered.size, installed.size)
+            installedApps = covered.sortedBy { it.label.lowercase() }
+            uncoveredApps = uncovered.sortedBy { it.label.lowercase() }
+            installedCount = installed.size
+            appsLoaded = true
+            coverageChips[false]?.text = getString(R.string.compare_chip_count, getString(R.string.compare_covered), covered.size)
+            coverageChips[true]?.text = getString(R.string.compare_chip_count, getString(R.string.compare_uncovered), uncovered.size)
             // Set only now, so the message doesn't flash while the apps are still loading.
             grid.emptyView = emptyText
             render()
         }
+    }
+
+    /** Opens the dashboard on its Request tab, where Blueprint lists every app without an icon. */
+    private fun openRequest() {
+        startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_SECTION, MainActivity.SECTION_REQUEST))
     }
 
     private fun color(id: Int): Int = ContextCompat.getColor(this, id)
@@ -166,8 +190,39 @@ class ShapePreviewActivity : AppCompatActivity() {
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         root.addView(subtitle)
-        root.addView(chipRow(IconShape.entries, shapeChips, ::shapeName) { shape = it; render() })
-        root.addView(chipRow(PreviewEra.entries, eraChips, { it.label }) { era = it; render() })
+        if (compare) {
+            root.addView(chipRow(listOf(false, true), coverageChips, ::coverageName) { showUncovered = it; render() })
+        }
+        requestButton = label(getString(R.string.compare_request), 14f, color(R.color.preview_on_accent)).apply {
+            gravity = Gravity.CENTER
+            minHeight = dp(44)
+            setPadding(dp(20), 0, dp(20), 0)
+            isClickable = true
+            isFocusable = true
+            visibility = View.GONE
+            background = RippleDrawable(
+                ColorStateList.valueOf(color(R.color.preview_ripple)),
+                GradientDrawable().apply {
+                    cornerRadius = dp(22).toFloat()
+                    setColor(color(R.color.preview_accent))
+                },
+                null,
+            )
+            setOnClickListener { openRequest() }
+            ViewCompat.setAccessibilityDelegate(this, ChipAccessibility)
+        }
+        root.addView(
+            requestButton,
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                marginStart = dp(16)
+                topMargin = dp(4)
+                bottomMargin = dp(4)
+            },
+        )
+        shapeRow = chipRow(IconShape.entries, shapeChips, ::shapeName) { shape = it; render() }
+        root.addView(shapeRow)
+        eraRow = chipRow(PreviewEra.entries, eraChips, { it.label }) { era = it; render() }
+        root.addView(eraRow)
 
         grid = GridView(this).apply {
             numColumns = GridView.AUTO_FIT
@@ -239,16 +294,33 @@ class ShapePreviewActivity : AppCompatActivity() {
     }
 
     private fun render() {
+        coverageChips.forEach { (option, chip) -> styleChip(chip, option == showUncovered) }
         shapeChips.forEach { (option, chip) -> styleChip(chip, option == shape) }
         eraChips.forEach { (option, chip) -> styleChip(chip, option == era) }
-        adapter.show(
-            if (compare) {
-                installedApps.map { it.copy(drawable = PreviewCatalog.forEra(it.drawable, era, catalog)) }
+        // The apps without an icon show only their own icon, so the mask and era rows don't apply.
+        val uncoveredView = compare && showUncovered
+        shapeRow.visibility = if (uncoveredView) View.GONE else View.VISIBLE
+        eraRow.visibility = if (uncoveredView) View.GONE else View.VISIBLE
+        requestButton.visibility = if (uncoveredView && uncoveredApps.isNotEmpty()) View.VISIBLE else View.GONE
+        emptyText.text = getString(if (uncoveredView) R.string.compare_all_covered else R.string.compare_empty)
+        if (compare && appsLoaded) {
+            subtitle.text = if (uncoveredView) {
+                getString(R.string.compare_uncovered_subtitle, uncoveredApps.size, installedCount)
             } else {
-                PreviewCatalog.iconsFor(era, catalog).map { PreviewIcon(it, PreviewCatalog.label(it, era)) }
+                getString(R.string.compare_subtitle, installedApps.size, installedCount)
+            }
+        }
+        adapter.show(
+            when {
+                uncoveredView -> uncoveredApps
+                compare -> installedApps.map { it.copy(drawable = PreviewCatalog.forEra(it.drawable, era, catalog)) }
+                else -> PreviewCatalog.iconsFor(era, catalog).map { PreviewIcon(it, PreviewCatalog.label(it, era)) }
             },
         )
     }
+
+    private fun coverageName(uncovered: Boolean): String =
+        getString(if (uncovered) R.string.compare_uncovered else R.string.compare_covered)
 
     private fun styleChip(chip: TextView, selected: Boolean) {
         chip.isSelected = selected
@@ -279,7 +351,10 @@ class ShapePreviewActivity : AppCompatActivity() {
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
 
-    /** One grid cell. [original] is the app's own icon, set only when comparing. */
+    /**
+     * One grid cell. [original] is the app's own icon, set only when comparing; an
+     * empty [drawable] marks an app the pack has no icon for.
+     */
     private data class PreviewIcon(
         val drawable: String,
         val label: String,
@@ -334,11 +409,16 @@ class ShapePreviewActivity : AppCompatActivity() {
         }
 
         fun bind(item: PreviewIcon) {
-            icon.show(drawableId(item.drawable), shape)
+            val uncovered = item.drawable.isEmpty()
+            icon.visibility = if (uncovered) View.GONE else View.VISIBLE
+            if (!uncovered) icon.show(drawableId(item.drawable), shape)
             icon.contentDescription =
                 if (compare) getString(R.string.compare_pack_icon, item.label) else item.label
             original.setImageDrawable(item.original)
-            original.contentDescription = getString(R.string.compare_current_icon, item.label)
+            original.contentDescription = getString(
+                if (uncovered) R.string.compare_no_icon else R.string.compare_current_icon,
+                item.label,
+            )
             caption.text = item.label
         }
     }
@@ -356,6 +436,7 @@ class ShapePreviewActivity : AppCompatActivity() {
         const val COMPARE_PATH = "apps"
         const val KEY_SHAPE = "shape"
         const val KEY_ERA = "era"
+        const val KEY_UNCOVERED = "uncovered"
     }
 }
 
