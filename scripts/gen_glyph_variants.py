@@ -5,6 +5,10 @@ Each shared monochrome shape (drawable/mono_<shape>.xml) gets one
 drawable/glyph_<shape>.xml, and every icon's old glyph_<name> is an alias for
 it in values/glyph_aliases.xml (see vector_aliases.py). A per-icon vector
 <name>_mono.xml still gets its own glyph_<name>.xml.
+
+Glyphs are white, so each white path and the border is drawn over a soft
+dark outline. That keeps them readable on the light dashboard and on light
+wallpapers; tests/test_tint_contrast.py holds every edge to 3:1.
 """
 from __future__ import annotations
 
@@ -49,6 +53,11 @@ BORDER_PATH = (
     "C8,60 8,41 24,24 "
     "C41,8 60,8 96,8 Z"
 )
+BORDER_WIDTH = 5
+
+HALO_COLOR = "#B3000000"
+# How far the outline reaches past each white edge, in viewport units.
+HALO_SPREAD = 3
 
 
 def _android_attr(name: str) -> str:
@@ -121,11 +130,25 @@ def _source_paths(path: Path) -> list[dict[str, str]]:
     return paths
 
 
+def _halo(path: dict[str, str]) -> dict[str, str]:
+    """A dark stroke under `path` that reaches HALO_SPREAD past its fill and stroke."""
+    stroked = path.get(_android_attr("strokeColor"), "").upper() not in {"", "#00000000", "#00FFFFFF"}
+    width = float(path.get(_android_attr("strokeWidth"), "0")) if stroked else 0.0
+    return {
+        _android_attr("fillColor"): "#00000000",
+        _android_attr("strokeColor"): HALO_COLOR,
+        _android_attr("strokeWidth"): f"{width + 2 * HALO_SPREAD:g}",
+        _android_attr("strokeLineCap"): "round",
+        _android_attr("strokeLineJoin"): "round",
+        _android_attr("pathData"): path[_android_attr("pathData")],
+    }
+
+
 def _glyph_content(name: str, paths: list[dict[str, str]]) -> str:
     border_attrs = {
         _android_attr("fillColor"): "#00000000",
         _android_attr("strokeColor"): "#E6FFFFFF",
-        _android_attr("strokeWidth"): "5",
+        _android_attr("strokeWidth"): f"{BORDER_WIDTH}",
         _android_attr("strokeLineCap"): "round",
         _android_attr("strokeLineJoin"): "round",
         _android_attr("pathData"): BORDER_PATH,
@@ -136,9 +159,10 @@ def _glyph_content(name: str, paths: list[dict[str, str]]) -> str:
         _android_attr("scaleX"): "0.82",
         _android_attr("scaleY"): "0.82",
     }
+    # Every outline first, so one part's outline never cuts across another part.
     path_lines = "\n".join(
         f"        <path {_format_attrs(path)} />"
-        for path in paths
+        for path in [_halo(path) for path in paths] + paths
     )
     return (
         '<?xml version="1.0" encoding="utf-8"?>\n'
@@ -148,6 +172,7 @@ def _glyph_content(name: str, paths: list[dict[str, str]]) -> str:
         '    android:height="192dp"\n'
         '    android:viewportWidth="192"\n'
         '    android:viewportHeight="192">\n'
+        f"    <path {_format_attrs(_halo(border_attrs))} />\n"
         f"    <path {_format_attrs(border_attrs)} />\n"
         f"    <group {_format_attrs(group_attrs)}>\n"
         f"{path_lines}\n"

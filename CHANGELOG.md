@@ -29,6 +29,7 @@ All notable changes to iOSIconPack will be documented in this file.
 - The About screen shows the pack's own credits again. The dashboard drops every credit unless its five lists line up, and ours had no buttons and no photos, so the screen pointed to credits that weren't there. `icontool.py check` now fails when the lists differ in length.
 - The GitHub icon request form lists all eleven looks instead of six, and CONTRIBUTING no longer describes the pack as six generations with ten Liquid Glass icons.
 - The tile behind apps the pack has no icon for now has clear corners, in the same rounded-square outline as the pack's icons. Launchers that draw the tile without cropping it, such as KISS, would have shown a white square.
+- The transparent glyphs are readable in the light theme. They were white on the light dashboard (1.08:1), so the Glyph category all but vanished. Each glyph and its frame now sit on a soft dark outline, which keeps the dark-theme look and gives every white edge at least 3:1 against the light and dark backgrounds; a test renders all 53 glyphs on the six dashboard colours and fails under 3:1.
 
 ### Changed
 - `scripts/icontool.py` is now a short entry point, and its commands live in the `scripts/icontool_lib/` package, split into catalog editing, audits, request intake, release checks and the argument parser. Every command, option and help text is unchanged.
