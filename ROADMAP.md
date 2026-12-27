@@ -17,13 +17,6 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Acceptance: The README and the Lawnchair apply notice tell Lawnchair 16 users to move "Themed icon pack" above "Supported apps". The steps are checked against a Lawnchair 16 build on an emulator.
   Complexity: S
 
-- [ ] P1 — Make glyphs readable in the light theme
-  Why: White glyphs disappear on the light dashboard background.
-  Evidence: On an API 36 emulator, Appearance → Light leaves the Glyph category nearly invisible. Blueprint has no per-category background. iOS 26 Clear needed the same kind of fix.
-  Touches: scripts/gen_glyph_variants.py (border stroke), app/src/main/res/drawable/glyph_*, tests/test_tint_contrast.py
-  Acceptance: Every glyph meets 3:1 non-text contrast against both the dark and the light dashboard background, enforced by a test. Screenshots of the Glyph category in both themes are attached to the change. Easiest after the vector merge.
-  Complexity: S
-
 ### P2
 
 - [ ] P2 — Give `iconback_tile` transparent corners
