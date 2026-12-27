@@ -10,9 +10,10 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
 
 ### P2
 
-- [ ] P2 — Reproduce Blueprint #340 on Android 13
-  Why: An upstream report says Blueprint 2.6.0, the dashboard this pack ships, crashes in R8 builds when a second icon category is opened.
-  Evidence: Blueprint #340 (2026-11-17, open, no maintainer reply) shows an NPE in `IconsCategoryActivity` `getParcelableExtra` on Android 13. Not reproduced with a minified release build on an API 36 emulator.
-  Touches: app/proguard-rules.pro (only if it reproduces)
-  Acceptance: A release build on an API 33 emulator opens two categories in a row without crashing. If it crashes, a keep rule fixes it and the finding goes to the upstream issue.
+- [ ] P2 — Fix the Android 13 crash when a second icon category opens (Blueprint #340)
+  Why: Reproduced 2026-12-27. On an API 33 emulator (google_apis x86_64 r17), the minified release build crashes on the second icon category opened (Icons tab, category arrow, Back, next arrow). The first open works.
+  Evidence: `NullPointerException: ... java.lang.Class.isInterface()` in `Class.isAssignableFrom` < `Parcel.readParcelableCreatorInternal` < `Intent.getParcelableExtra` < `IconsCategoryActivity.onCreate`. On SDK 33+, Blueprint 2.6.0 calls the typed `getParcelableExtra("category", IconsCategory.class)`. On the second read, Android 13 checks the cached creator through `creator.getClass().getEnclosingClass()`. IconsCategory's CREATOR is the anonymous `IconsCategory$special$$inlined$createParcel$1` (from Frames' inline `createParcel`), and R8 drops its EnclosingMethod/InnerClasses attributes, so the enclosing class comes back null. Android 14 doesn't do this check. Frames' Wallpaper and Collection creators may hit the same path.
+  Touches: app/proguard-rules.pro
+  Fix to try (written, not yet built or tested): `-keepattributes InnerClasses,EnclosingMethod` plus `-keep,allowshrinking,allowobfuscation class * implements android.os.Parcelable$Creator`. If the dex still has no `dalvik.annotation.EnclosingMethod` on the creator, drop `allowshrinking`.
+  Acceptance: A release build, signed with a debug key via apksigner (no release keystore is needed), opens three categories in a row on API 33 without crashing, and opens two wallpapers in a row. The APK stays under the 13.00 MiB budget (12.45 MiB at 0f7f73c). Post the finding on the upstream issue.
   Complexity: S
