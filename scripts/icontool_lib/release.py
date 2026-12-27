@@ -1377,7 +1377,7 @@ def cmd_check(args: argparse.Namespace) -> int:  # noqa: ARG001
         result = subprocess.run([sys.executable, str(wallpapers), "--check"])
         if result.returncode != 0:
             rc = result.returncode
-    for generator in ("gen_fallback_icons.py", "gen_appearances.py"):
+    for generator in ("gen_fallback_icons.py", "gen_appearances.py", "gen_blueprint_webp.py"):
         script = REPO_ROOT / "scripts" / generator
         if script.exists():
             result = subprocess.run([sys.executable, str(script), "--check"])

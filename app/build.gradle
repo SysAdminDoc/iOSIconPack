@@ -125,6 +125,8 @@ android {
 
     sourceSets {
         main.res.srcDir generatedSvgResDir
+        // WebP copies of Blueprint's launcher logos; see scripts/gen_blueprint_webp.py.
+        main.res.srcDir 'src/main/res-blueprint'
     }
 
     packaging {

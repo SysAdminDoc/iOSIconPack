@@ -227,6 +227,14 @@ your real launcher is left alone. Uninstall any release build of the pack first:
 the debug build is signed with a different key and won't install over it. Gradle
 uninstalls the debug app when the run ends.
 
+### Blueprint's launcher logos
+
+`app/src/main/res-blueprint/drawable-nodpi` holds lossless WebP copies of the
+launcher logos in Blueprint's AAR, which override its larger PNGs, and a color
+drawable in place of its drawer photo. After you change `Versions.blueprint`,
+build once so Gradle downloads the new AAR, then run
+`python scripts/gen_blueprint_webp.py`. `icontool.py check` fails until you do.
+
 ### Dependency verification
 
 Gradle checks every dependency it downloads against the SHA-256 sums in

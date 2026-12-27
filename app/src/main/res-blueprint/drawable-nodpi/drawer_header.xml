@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Replaces Blueprint's 269 KiB drawer photo. The pack uses bottom navigation, so
+     the drawer never opens; scripts/gen_blueprint_webp.py explains the folder. -->
+<color xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/accent" />
