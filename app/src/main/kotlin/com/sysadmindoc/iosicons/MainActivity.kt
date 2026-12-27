@@ -29,7 +29,8 @@ class MainActivity : BottomNavigationBlueprintActivity() {
     override fun amoledMaterialYouTheme(): Int = R.style.MyApp_Default_Amoled_MaterialYou
 
     override fun startActivity(intent: Intent, options: Bundle?) {
-        super.startActivity(rewrite(intent), options)
+        // The icon request email reaches here too (BlueprintActivity.onRequestEmailIntent).
+        super.startActivity(rewrite(ShareGrants.withReadGrant(intent, packageName)), options)
     }
 
     private fun rewrite(intent: Intent): Intent {

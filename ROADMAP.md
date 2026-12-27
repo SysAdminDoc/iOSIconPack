@@ -10,13 +10,6 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
 
 ### P1
 
-- [ ] P1 — Grant read access explicitly when sharing the request ZIP
-  Why: Android 18 stops granting it automatically for ACTION_SEND, so the mail app couldn't open the attached request ZIP.
-  Evidence: developer.android.com Android 17 behavior-changes-all, "Restrict implicit URI grants". Blueprint's `EmailBuilder` (javap) puts the ZIP in EXTRA_STREAM without FLAG_GRANT_READ_URI_PERMISSION and grants the URI only to the chooser.
-  Touches: app/src/main/kotlin/com/sysadmindoc/iosicons/MainActivity.kt (the `startActivity` rewrite), a JVM test beside LauncherIntentsTest
-  Acceptance: Chooser and SEND intents that carry a content URI from the pack's FileProvider get FLAG_GRANT_READ_URI_PERMISSION before they start. A debug build with StrictMode `detectImplicitUriPermissionGrant()` logs no violation when sending a request on an API 36 emulator. A unit test covers the rewrite.
-  Complexity: S
-
 - [ ] P1 — Show the pack's credits on the About screen
   Why: Frames hides every designer credit unless five arrays have the same length, so the screen says "listed above" over an empty list.
   Evidence: `about_setup.xml` has 2 titles, 2 descriptions and 2 links, empty photos and no `credits_buttons`. Frames 3.8.0 `AboutActivity.getDesignerAboutItems` compares the lengths (javap). The emulator's About screen shows no pack credits.
