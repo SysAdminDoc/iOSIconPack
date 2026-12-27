@@ -148,6 +148,13 @@ class IconRequestIntakeTest(unittest.TestCase):
         self.assertIn("malformed: 1", report)
         self.assertIn("#13 Notes", report.split("\nMalformed", 1)[1])
 
+    def test_form_offers_every_set_in_the_catalog(self) -> None:
+        form = (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "icon-request.yml").read_text(encoding="utf-8")
+        block = form.split("id: eras", 1)[1].split("\n  - type:", 1)[0]
+        offered = set(re.findall(r"^        - (.+)$", block, re.MULTILINE))
+        catalog = set(self.icontool.ERA_CATEGORY.values()) - {"Third Party"}
+        self.assertEqual(offered, catalog)
+
 
 if __name__ == "__main__":
     unittest.main()

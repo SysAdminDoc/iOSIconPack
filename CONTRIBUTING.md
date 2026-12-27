@@ -39,8 +39,9 @@ changes, open a Feature request issue first so we can agree on scope.
 
 ## Switching eras
 
-The pack ships six icon generations (iOS 14 through 18 and iOS 26 Liquid Glass). By
-default the pack applies iOS 18 icons to your launcher. To switch the active
+The pack has eleven sets of 57 icons: iOS 14 through 18, iOS 26 Liquid Glass and
+iOS 27, plus the iOS 18 Dark and Tinted and iOS 26 Clear and Tinted looks (v1.2.7
+has the first six). By default the pack applies iOS 18 icons to your launcher. To switch the active
 era for a build or for personal preference:
 
 ```bash
@@ -51,7 +52,7 @@ python3 scripts/set_era.py --list
 python3 scripts/set_era.py ios17
 
 # Switch to iOS 26 Liquid Glass
-# (10 icons have LG variants; the rest stay on iOS 18 automatically)
+# (every mapped icon has a Liquid Glass variant; any that didn't would stay on iOS 18)
 python3 scripts/set_era.py ios26
 
 # Preview changes without writing anything
@@ -67,8 +68,8 @@ After switching, rebuild the APK:
 JAVA_HOME="C:/Program Files/Android/Android Studio/jbr" ./gradlew assembleRelease
 ```
 
-> **Note:** iOS 14 through 17 and iOS 26 LG icons are also visible in the Blueprint
-> dashboard (browse-only) regardless of the active era. The active era only
+> **Note:** every set is also visible in the Blueprint dashboard (browse-only)
+> regardless of the active era. The active era only
 > controls what gets applied automatically by your launcher.
 
 ## Artwork sources and licensing

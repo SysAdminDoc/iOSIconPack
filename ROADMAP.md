@@ -24,13 +24,6 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Acceptance: The README and the Lawnchair apply notice tell Lawnchair 16 users to move "Themed icon pack" above "Supported apps". The steps are checked against a Lawnchair 16 build on an emulator.
   Complexity: S
 
-- [ ] P1 — List every look on the request form and fix CONTRIBUTING's era text
-  Why: The form offers 6 of the 11 sets, and CONTRIBUTING still describes six generations.
-  Evidence: The `.github/ISSUE_TEMPLATE/icon-request.yml` dropdown has no iOS 27, Dark, Tinted or Clear option. CONTRIBUTING.md says "six icon generations" and "10 icons have LG variants". `test_icon_request_intake.py` checks labels and source options only.
-  Touches: .github/ISSUE_TEMPLATE/icon-request.yml, CONTRIBUTING.md, tests/test_icon_request_intake.py, scripts/icontool_lib/requests.py (if it parses look names)
-  Acceptance: The dropdown lists all 11 sets. A test fails when the dropdown and the catalog's set list differ. CONTRIBUTING's counts match the catalog.
-  Complexity: S
-
 - [ ] P1 — Merge duplicate glyph and monochrome vectors
   Why: 1,304 vector files hold 53 shapes each for glyph and mono. They use most of the 0.76 MiB left under the APK budget, repeat each glyph 11 times in the Glyph category, and make the home counts disagree.
   Evidence: Hashing `pathData` gives 53 distinct shapes for each layer, and era copies differ only in a comment. The release APK stores 1,229 resource XML entries that are byte-for-byte copies of other entries (0.65 MiB compressed). The release APK is 12.24 MiB against a 13.0 MiB budget. The home summary says "1279 icons" and the card says "Browse 652 Icons".

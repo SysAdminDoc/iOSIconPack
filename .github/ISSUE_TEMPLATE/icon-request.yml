@@ -58,7 +58,12 @@ body:
         - iOS 16
         - iOS 17
         - iOS 18
-        - iOS 26 (Liquid Glass)
+        - iOS 18 Dark
+        - iOS 18 Tinted
+        - iOS 26 Liquid Glass
+        - iOS 26 Clear
+        - iOS 26 Tinted
+        - iOS 27
 
   - type: input
     id: component
