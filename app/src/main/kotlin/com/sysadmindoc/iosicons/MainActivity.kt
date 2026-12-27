@@ -22,14 +22,14 @@ class MainActivity : BottomNavigationBlueprintActivity() {
         return null
     }
 
-    // Compare's Request button opens the dashboard on its Request tab. Frames also reads this
-    // while the activity is constructed, before it has an intent, so a null intent means Home.
-    override val initialItemId: Int
-        get() = if (intent?.getStringExtra(EXTRA_SECTION) == SECTION_REQUEST) {
-            dev.jahir.blueprint.R.id.request
-        } else {
-            super.initialItemId
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Compare's Request button opens the dashboard on its Request tab. initialItemId has to
+        // stay Home: Blueprint's updateFabText puts the quick-apply FAB on whichever tab it names.
+        if (savedInstanceState == null && intent?.getStringExtra(EXTRA_SECTION) == SECTION_REQUEST) {
+            bottomNavigation?.selectedItemId = dev.jahir.blueprint.R.id.request
         }
+    }
 
     override fun defaultTheme(): Int = R.style.MyApp_Default
     override fun amoledTheme(): Int = R.style.MyApp_Default_Amoled
