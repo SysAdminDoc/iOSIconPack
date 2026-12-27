@@ -22,7 +22,7 @@ Commands
   release-channel-check  Verify GitHub Releases latest tag/assets
   preview-regression  Diff icon renders and themed-icon tint contrast
   icon-quality-audit  Rank shipped icons that need maintainer review
-  docs-visual-smoke  Render docs pages across viewports/themes and test controls
+  docs-visual-smoke  Render docs pages across viewports/themes, test controls and label contrast
   developer-verification-check  Report Android developer verification readiness
   request-audit  Audit open icon requests against appfilter.xml
   package-inventory-import  Convert local package inventories into icon-request records
@@ -529,7 +529,7 @@ def _build_parser() -> argparse.ArgumentParser:
     # --- docs-visual-smoke ---
     docs_visual_p = sub.add_parser(
         "docs-visual-smoke",
-        help="Render docs pages across desktop/mobile and dark/light themes, then exercise controls",
+        help="Render docs pages across desktop/mobile and dark/light themes, exercise controls and measure era-label contrast",
     )
     docs_visual_p.add_argument(
         "--screenshot-dir",

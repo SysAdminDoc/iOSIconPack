@@ -17,6 +17,7 @@ All notable changes to iOSIconPack will be documented in this file.
 - `icontool.py dependency-audit` now sees a `PIL.ImageMath` import that spans lines. It had called Pillow advisory GHSA-rr9w-vmjp-9cg9 unreachable while `fetch_icons.py` imported ImageMath that way. `fetch_icons.py` now does the same pixel arithmetic without ImageMath, with identical output, so the advisory is unreachable again.
 - `icontool.py preflight` no longer fails with "release APK not found" in a clone without a keystore. Gradle names that build `-release-unsigned.apk`, and preflight now sizes it.
 - The gallery's Compare Eras table now labels the iOS 26 Liquid Glass column "26" in Liquid Glass cyan, like the other columns. It read "iOS 26" in grey because the table looked the era up under a shorter name. `gen_gallery.py --a11y-check` now fails when a compare column has no colour or short code.
+- The gallery's era labels are readable in both themes. The Compare Eras column headers drew the era colour at 25% opacity (as low as 1.08:1), the era badges on the Browse cards fell to 1.34:1 in the light theme, and the table's N/A placeholder used the border colour. Headers now use the page's text colour over the era tint, and badges are solid era colour with dark text (at least 6:1 in both themes). `icontool.py docs-visual-smoke` now measures the contrast of those labels and fails under 4.5:1.
 - The home screen no longer shows Share and Rate. Both pointed at a Google Play page the pack doesn't have, since it ships only through GitHub Releases.
 
 ### Changed

@@ -201,6 +201,7 @@ def _css() -> str:
             --border: #30363d;
             --text: #e6edf3;
             --muted: #8b949e;
+            --on-era: #0d1117; /* ink on solid era-colour badges, same in both themes */
             --accent: #58A6FF;
             --accent-soft: rgba(88, 166, 255, 0.14);
             --shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
@@ -500,7 +501,7 @@ def _css() -> str:
             font-weight: 700;
             border-radius: 4px;
             padding: 0.1rem 0.3rem;
-            opacity: 0.85;
+            color: var(--on-era);
         }
 
         .comp-badge {
@@ -610,6 +611,7 @@ def _css() -> str:
             font-weight: 700;
             letter-spacing: 0.06em;
             text-transform: uppercase;
+            color: var(--text);
             position: sticky;
             top: 0;
         }
@@ -642,7 +644,7 @@ def _css() -> str:
             transition: transform 0.15s ease;
         }
         .cmp-img:hover { transform: scale(1.15); }
-        .cmp-missing { color: var(--border); font-size: 0.9rem; }
+        .cmp-missing { color: var(--muted); font-size: 0.9rem; }
         #compare-view { padding-top: 0.5rem; }
 
         @media (max-width: 640px) {
@@ -824,7 +826,7 @@ def _card_html(
     era_slug = era.replace(" ", "-").replace(".", "").replace("/", "").replace("--", "-").lower()
     comp_str = f"×{comp_count}" if comp_count else ""
     badge_label = short if era != "Third Party" else "TP"
-    badge_style = f"background:{colour}22;color:{colour}"
+    badge_style = f"background:{colour}"
 
     comp_html = (
         f'<span class="comp-badge" aria-label="{comp_count} launcher mappings">{comp_str}</span>'
@@ -857,8 +859,7 @@ def _comparison_html() -> str:
     bases = _base_app_names()
 
     col_headers = "".join(
-        f'<th scope="col" style="color:{ERA_COLOURS.get(label, "#9CA3AF")}40;'
-        f'background:{ERA_COLOURS.get(label, "#9CA3AF")}15;'
+        f'<th scope="col" style="background:{ERA_COLOURS.get(label, "#9CA3AF")}15;'
         f'border-bottom:2px solid {ERA_COLOURS.get(label, "#9CA3AF")};">'
         f'{short}</th>'
         for _, label in COMPARE_ERAS

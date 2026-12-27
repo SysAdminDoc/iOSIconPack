@@ -1874,6 +1874,78 @@ def _docs_visual_check_requests(page) -> list[str]:
     return errors
 
 
+DOCS_GALLERY_LABEL_SELECTORS = ".cmp-table thead th, .era-badge, .comp-badge, .cmp-missing"
+DOCS_MIN_TEXT_CONTRAST = 4.5
+
+_DOCS_CONTRAST_JS = """
+(selectors) => {
+    const parse = (value) => {
+        const match = value.match(/rgba?\\(([^)]+)\\)/);
+        if (!match) return null;
+        const parts = match[1].split(/[\\s,\\/]+/).filter(Boolean).map(Number);
+        return [parts[0], parts[1], parts[2], parts.length > 3 ? parts[3] : 1];
+    };
+    const over = (top, alpha, bottom) => top.map((channel, i) => channel * alpha + bottom[i] * (1 - alpha));
+    const luminance = (rgb) => {
+        const [r, g, b] = rgb.map((channel) => {
+            const c = channel / 255;
+            return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const results = [];
+    for (const element of document.querySelectorAll(selectors)) {
+        const text = element.textContent.trim();
+        if (!text) continue;
+        // Walk up to the first fully opaque, unfaded background, then paint
+        // back down: opacity fades a node and everything inside it.
+        const chain = [];
+        for (let node = element; node; node = node.parentElement) {
+            const style = getComputedStyle(node);
+            const background = parse(style.backgroundColor);
+            const nodeOpacity = Number(style.opacity);
+            chain.push([background, nodeOpacity]);
+            if (background && background[3] >= 1 && nodeOpacity >= 1) break;
+        }
+        let backdrop = [255, 255, 255];
+        let fade = 1;
+        for (let i = chain.length - 1; i >= 0; i--) {
+            const [background, nodeOpacity] = chain[i];
+            fade *= nodeOpacity;
+            if (background && background[3] > 0) {
+                backdrop = over(background.slice(0, 3), background[3] * fade, backdrop);
+            }
+        }
+        const colour = parse(getComputedStyle(element).color);
+        if (!colour) continue;
+        const ink = over(colour.slice(0, 3), colour[3] * fade, backdrop);
+        const [light, dark] = [luminance(ink), luminance(backdrop)].sort((a, b) => b - a);
+        results.push({ cls: element.className || element.tagName.toLowerCase(), text, ratio: (light + 0.05) / (dark + 0.05) });
+    }
+    return results;
+}
+"""
+
+
+def _docs_visual_check_contrast(page) -> list[str]:
+    """Measure rendered text contrast of the gallery's era labels in the current theme."""
+    results = page.evaluate(_DOCS_CONTRAST_JS, DOCS_GALLERY_LABEL_SELECTORS)
+    if not results:
+        return ["docs/index.html: contrast check found no era labels to measure"]
+    failures: dict[str, float] = {}
+    for result in results:
+        if result["ratio"] < DOCS_MIN_TEXT_CONTRAST:
+            key = f'{result["cls"]} "{result["text"]}"'
+            failures[key] = min(result["ratio"], failures.get(key, result["ratio"]))
+    errors = [
+        f"docs/index.html: {key} text contrast {ratio:.2f}:1 is under {DOCS_MIN_TEXT_CONTRAST}:1"
+        for key, ratio in sorted(failures.items(), key=lambda item: item[1])
+    ]
+    if len(errors) > 8:
+        errors = errors[:8] + [f"docs/index.html: {len(errors) - 8} more labels under {DOCS_MIN_TEXT_CONTRAST}:1"]
+    return errors
+
+
 def cmd_docs_visual_smoke(args: argparse.Namespace) -> int:
     try:
         from playwright.sync_api import Error as PlaywrightError
@@ -1925,6 +1997,7 @@ def cmd_docs_visual_smoke(args: argparse.Namespace) -> int:
                                 pass
                             page_errors = _docs_visual_check_base(page, page_name)
                             if page_name == "index.html":
+                                page_errors.extend(_docs_visual_check_contrast(page))
                                 page_errors.extend(_docs_visual_check_gallery(page))
                             else:
                                 page_errors.extend(_docs_visual_check_requests(page))
