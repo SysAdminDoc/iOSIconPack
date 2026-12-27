@@ -21,6 +21,9 @@ abstract class SvgToVectorDrawableTask : DefaultTask() {
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
+    // Captured while the task is configured: Gradle 10 forbids Task.project at execution time.
+    private val projectDir: File = project.projectDir
+
     @TaskAction
     fun convert() {
         val sources = sourceFiles.files
@@ -44,7 +47,7 @@ abstract class SvgToVectorDrawableTask : DefaultTask() {
 
         logger.lifecycle(
             "iOSIconPack: converted ${sources.size} SVG source(s) to " +
-                output.relativeTo(project.projectDir).invariantSeparatorsPath
+                output.relativeTo(projectDir).invariantSeparatorsPath
         )
     }
 }
