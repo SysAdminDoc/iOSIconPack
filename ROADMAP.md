@@ -8,15 +8,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24). Every item from that pas
 
 Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (2026-12-27).
 
-### P1
-
-- [ ] P1 — Tell Lawnchair 16 users to put the pack first among themed icon sources
-  Why: By default, Lawnchair 16 prefers an app's own monochrome icon over the pack's monochrome layer.
-  Evidence: Lawnchair PR #7701 (merged 2026-12-18) sets the default order to "Supported apps", then "Themed icon pack", with `pref_prioritizeThemedIconSource` false. It shipped in 16 Beta 1 (2026-12-23). The README only says to pick the pack as the source.
-  Touches: README.md, app/src/main/res/values/strings.xml (`launcher_apply_lawnchair_notice`)
-  Acceptance: The README and the Lawnchair apply notice tell Lawnchair 16 users to move "Themed icon pack" above "Supported apps". The steps are checked against a Lawnchair 16 build on an emulator.
-  Complexity: S
-
 ### P2
 
 - [ ] P2 — Give `iconback_tile` transparent corners
