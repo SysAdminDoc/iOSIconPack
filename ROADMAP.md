@@ -10,13 +10,6 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
 
 ### P1
 
-- [ ] P1 — Show the pack's credits on the About screen
-  Why: Frames hides every designer credit unless five arrays have the same length, so the screen says "listed above" over an empty list.
-  Evidence: `about_setup.xml` has 2 titles, 2 descriptions and 2 links, empty photos and no `credits_buttons`. Frames 3.8.0 `AboutActivity.getDesignerAboutItems` compares the lengths (javap). The emulator's About screen shows no pack credits.
-  Touches: app/src/main/res/values/about_setup.xml, scripts/icontool_lib/audits.py (new check)
-  Acceptance: About lists the SysAdminDoc and Blueprint entries on an emulator. `icontool check` fails when the five `credits_*` arrays differ in length.
-  Complexity: S
-
 - [ ] P1 — Tell Lawnchair 16 users to put the pack first among themed icon sources
   Why: By default, Lawnchair 16 prefers an app's own monochrome icon over the pack's monochrome layer.
   Evidence: Lawnchair PR #7701 (merged 2026-12-18) sets the default order to "Supported apps", then "Themed icon pack", with `pref_prioritizeThemedIconSource` false. It shipped in 16 Beta 1 (2026-12-23). The README only says to pick the pack as the source.
