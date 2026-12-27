@@ -91,30 +91,9 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
 
 ### P3
 
-- [ ] P3 — Support a launcher-neutral one-tap apply intent
-  Why: Kvaesitso's maintainer asked for one open apply intent instead of launcher-specific ones, and invited a PR.
-  Evidence: Kvaesitso #2135 (maintainer reply 2026-12-23) suggests `iconpack.intent.action.APPLY_ICON_PACK` with a `packageName` extra. The same proposal is KISS #2916.
-  Touches: app/src/main/AndroidManifest.xml (`<queries>` intent), app/src/main/kotlin/com/sysadmindoc/iosicons/LauncherApplyActivity.kt, app/src/main/res/values/home_setup.xml
-  Acceptance: Once a launcher ships the intent, the pack finds it with `queryIntentActivities` and offers a one-tap apply card for it. Nothing ships before that.
-  Complexity: S
-
 - [ ] P3 — List the apps the pack doesn't cover in Compare
   Why: Compare counts uncovered apps but doesn't name them, so people can't tell what to request.
   Evidence: On an emulator, Compare showed "15 of your 21 apps" and listed only the covered ones (`ShapePreviewActivity`).
   Touches: app/src/main/kotlin/com/sysadmindoc/iosicons/ShapePreviewActivity.kt, app/src/main/res/values/strings.xml
   Acceptance: Compare lists uncovered launcher apps by label, with an action that starts an icon request for them. It works offline.
-  Complexity: M
-
-- [ ] P3 — Check the request link in the GitHub Android app
-  Why: Another pack found that the GitHub Android app ignores issue-form query parameters and opens a blank issue.
-  Evidence: notion-glass-icons v1.1.4 changelog (2026-12-25). The home card links to `issues/new?template=icon-request.yml&labels=icon-request` (`home_setup.xml`).
-  Touches: app/src/main/res/values/home_setup.xml, CONTRIBUTING.md (device tests)
-  Acceptance: With the GitHub app installed, the card opens the form, or a Markdown-prefilled issue if the form doesn't load. The result is recorded in CONTRIBUTING's device tests.
-  Complexity: S
-
-- [ ] P3 — Ask Blueprint to support display names for icons and categories
-  Why: Labels read "Ios18dark Amazon" and "IOS 18" because Blueprint formats drawable names and category titles itself.
-  Evidence: Emulator labels; Blueprint's `blueprintFormat()` string extension runs on both.
-  Touches: an upstream PR to jahirfiquitiva/Blueprint, then app/src/main/res/xml/drawable.xml
-  Acceptance: An upstream PR adds an optional display name to drawable.xml items and categories. Once it's released, the pack sets the names and labels read "iOS 18 Dark · Amazon".
   Complexity: M
