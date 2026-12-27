@@ -16,6 +16,7 @@ All notable changes to iOSIconPack will be documented in this file.
 - The Apply Icons button and the Apply tab's Lawnchair entry now open Lawnchair's apply screen. They used to show "Lawnchair does not support applying icons directly", because they sent the apply request that only Lawnchair 11 and older answer.
 - `icontool.py dependency-audit` now sees a `PIL.ImageMath` import that spans lines. It had called Pillow advisory GHSA-rr9w-vmjp-9cg9 unreachable while `fetch_icons.py` imported ImageMath that way. `fetch_icons.py` now does the same pixel arithmetic without ImageMath, with identical output, so the advisory is unreachable again.
 - `icontool.py preflight` no longer fails with "release APK not found" in a clone without a keystore. Gradle names that build `-release-unsigned.apk`, and preflight now sizes it.
+- The gallery's Compare Eras table now labels the iOS 26 Liquid Glass column "26" in Liquid Glass cyan, like the other columns. It read "iOS 26" in grey because the table looked the era up under a shorter name. `gen_gallery.py --a11y-check` now fails when a compare column has no colour or short code.
 - The home screen no longer shows Share and Rate. Both pointed at a Google Play page the pack doesn't have, since it ships only through GitHub Releases.
 
 ### Changed

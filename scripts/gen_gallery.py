@@ -95,7 +95,7 @@ COMPARE_ERAS: list[tuple[str, str]] = [
     ("ios18_",    "iOS 18"),
     ("ios18dark_", "iOS 18 Dark"),
     ("ios18tint_", "iOS 18 Tinted"),
-    ("ios26_lg_", "iOS 26"),
+    ("ios26_lg_", "iOS 26 Liquid Glass"),
     ("ios26clear_", "iOS 26 Clear"),
     ("ios26tint_", "iOS 26 Tinted"),
     ("ios27_", "iOS 27"),
@@ -1042,6 +1042,11 @@ def _accessibility_errors(html: str) -> list[str]:
         ("keyboard tab activation handles Enter", "event.key === 'Enter'"),
     ]
     errors = [description for description, needle in checks if needle not in html]
+    errors.extend(
+        f"compare column {label!r} has no era colour or short code"
+        for _, label in COMPARE_ERAS
+        if label not in ERA_COLOURS or label not in ERA_SHORT
+    )
     if 'class="release-warning"' in html:
         warning_checks = [
             ("release warning has status semantics", 'class="release-warning" role="status" aria-live="polite"'),
