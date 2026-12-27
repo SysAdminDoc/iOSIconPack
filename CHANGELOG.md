@@ -37,6 +37,7 @@ All notable changes to iOSIconPack will be documented in this file.
 - The build moved to Android Gradle Plugin 9.5.3 and Gradle 9.9.4, and compiles against API 37. Gradle 9.9.4 is the first 9.x release with the GHSA-586q-8676-p43g fix, and the wrapper still pins the distribution's SHA-256. KSP and the separate Kotlin Android plugin are gone, since nothing used them and AGP 9 compiles Kotlin itself.
 - All ten Apply cards now build their launcher intents from one table, and a unit test checks each card's action, package, extras and fallback. With Action Launcher missing, its card now copies the diagnostics and opens the store page the same way the other cards do.
 - With no Lawnchair installed, the Lawnchair card opens Lawnchair's GitHub releases page. It used to open a store page for app.lawnchair, which is Lawnchair's GitHub build; the store listing is a different build.
+- The 652 monochrome and 652 glyph vectors drew only 53 shapes, so each shape is now one file. Every icon keeps its old `<name>_mono` and `glyph_<name>` name as an alias, so launcher picks and the grayscale map still find it. The Glyph category lists each shape once instead of up to eleven times, the home card reads "Browse the Icon Gallery" instead of a count that disagreed with the summary, and the release APK is 0.80 MiB smaller (12.24 to 11.44 MiB).
 
 ## [v1.2.7], 2026-12-24
 

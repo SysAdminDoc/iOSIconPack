@@ -11,6 +11,8 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import vector_aliases
+
 from .common import (
     ANDROID_NS,
     APPFILTER_RES,
@@ -271,11 +273,11 @@ def _grayscale_icon_map_entries(
 
     Lawnchair keys themed icons by package, not component, so each package takes
     the drawable most of its appfilter components use (the first one seen wins a
-    tie). Only drawables with a `<name>_mono` vector are listed, which leaves out
-    ph_* placeholders.
+    tie). Only drawables with a `<name>_mono` vector or alias are listed, which
+    leaves out ph_* placeholders.
     """
     if mono_names is None:
-        mono_names = {path.stem for path in DRAWABLE_VEC.glob("*_mono.xml")}
+        mono_names = set(vector_aliases.names(DRAWABLE_VEC, suffix="_mono"))
     counts: dict[str, dict[str, int]] = {}
     for item in ET.fromstring(appfilter_text).iter("item"):
         component = item.get("component") or ""

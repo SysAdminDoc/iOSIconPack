@@ -101,7 +101,7 @@ class ClearGlyphLegibilityTest(unittest.TestCase):
         full_mask = gen.fetch_icons._squircle_mask(gen.SIZE).point(lambda v: 255 if v == 255 else 0)
         for app in apps:
             icon = gen.render_ios26_clear(app)
-            coverage = gen.vector_coverage(gen.DRAWABLE_DIR / f"ios26_lg_{app}_mono.xml")
+            coverage = gen.vector_coverage(gen.mono_file(f"ios26_lg_{app}"))
             glyph = coverage.point(lambda v: 255 if v >= 250 else 0)
             touched = coverage.point(lambda v: 255 if v else 0)
             # The pixels up to 2 px outside the glyph, and the glass 9 px or more away from it.

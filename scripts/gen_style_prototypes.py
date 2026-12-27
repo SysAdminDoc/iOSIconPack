@@ -14,6 +14,9 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import vector_aliases  # noqa: E402
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DRAWABLE_DIR = REPO_ROOT / "app" / "src" / "main" / "res" / "drawable"
@@ -58,15 +61,19 @@ def _normalise_drawable_name(raw: str) -> str:
     return raw.removesuffix(".xml").removesuffix("_mono")
 
 
-def _source_mono_files(drawable_dir: Path, only: set[str] | None = None) -> list[Path]:
-    files: list[Path] = []
-    for path in sorted(drawable_dir.glob("*_mono.xml")):
-        base = path.stem.removesuffix("_mono")
+def _source_mono_files(drawable_dir: Path, only: set[str] | None = None) -> list[tuple[str, Path]]:
+    """(icon name, monochrome file) pairs; many names share one file through aliases."""
+    aliases = vector_aliases.load(drawable_dir)
+    files: list[tuple[str, Path]] = []
+    for mono_name in vector_aliases.names(drawable_dir, aliases, suffix="_mono"):
+        base = mono_name.removesuffix("_mono")
         if not base.startswith(SOURCE_PREFIXES):
             continue
-        if only and base not in only and path.stem not in only:
+        if only and base not in only and mono_name not in only:
             continue
-        files.append(path)
+        path = vector_aliases.resolve(drawable_dir, mono_name, aliases)
+        if path is not None:
+            files.append((base, path))
     return files
 
 
@@ -202,8 +209,7 @@ def build_manifest(
         raise ValueError("no matching *_mono.xml sources found")
 
     files: list[dict[str, str]] = []
-    for source in sources:
-        name = source.stem.removesuffix("_mono")
+    for name, source in sources:
         vector_attrs, paths = _source_paths(source)
         for style in STYLES:
             target = output_dir / style / f"{style}_{name}.xml"

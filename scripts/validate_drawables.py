@@ -9,10 +9,12 @@ Checks:
   4. Every vector drawable in drawable/ parses as valid XML.
   5. Every item in drawable.xml has a corresponding file on disk.
   6. iOS 26 Liquid Glass icons use clipped squircle corners and opaque centers.
-  7. Glyph-only variants exist for vector monochrome sources and stay vector.
+  7. Glyph-only variants exist for vector monochrome sources and stay vector,
+     and every values/ drawable alias (mono_aliases.xml, glyph_aliases.xml)
+     points at a shared file whose name no file also uses.
   8. Every icon_pack.xml Previews filter has a non-empty array of shipped drawables.
   9. Lawnchair's grayscale_icon_map.xml points every package at an existing
-     @drawable/*_mono vector, and every package is one appfilter.xml maps.
+     @drawable/*_mono vector or alias, and every package is one appfilter.xml maps.
  10. Every appfilter <calendar> prefix has all 31 day drawables, keeps its
      static <item> fallback, and its day art stays out of drawable.xml.
  11. Every appfilter <dynamic-clock> names an adaptive icon whose foreground
@@ -30,6 +32,9 @@ import struct
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import vector_aliases  # noqa: E402
 
 REPO_ROOT     = Path(__file__).resolve().parents[1]
 RES_ROOT      = REPO_ROOT / "app/src/main/res"
@@ -306,7 +311,8 @@ def _mono_root_counts() -> tuple[int, int, int]:
     vector_count = 0
     bitmap_count = 0
     other_count = 0
-    for path in VEC_DIR.glob("*_mono.xml"):
+    shared = VEC_DIR.glob(f"{vector_aliases.MONO_SHARED_PREFIX}*.xml")
+    for path in (*VEC_DIR.glob("*_mono.xml"), *shared):
         try:
             root = ET.parse(path).getroot()
         except ET.ParseError:
@@ -355,13 +361,28 @@ def _tag_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
+def check_vector_aliases(vec_dir: Path = VEC_DIR) -> tuple[list[str], int]:
+    """Every values/ drawable alias points at a file, and no name is both."""
+    errors: list[str] = []
+    aliases = vector_aliases.load(vec_dir)
+    for name, target in sorted(aliases.items()):
+        if (vec_dir / f"{name}.xml").exists():
+            errors.append(f"  ALIAS CLASH  {name} is both a drawable file and a values/ alias")
+        if not (vec_dir / f"{target}.xml").exists():
+            errors.append(f"  DANGLING ALIAS  {name} -> @drawable/{target} has no {target}.xml")
+    return errors, len(aliases)
+
+
 def check_glyph_variants() -> tuple[list[str], int]:
     errors: list[str] = []
     expected: set[str] = set()
+    aliases = vector_aliases.load(VEC_DIR)
+    shared_prefix = vector_aliases.MONO_SHARED_PREFIX
 
-    for path in sorted(VEC_DIR.glob("*_mono.xml")):
-        base = path.stem.removesuffix("_mono")
-        if not base.startswith(_GLYPH_SOURCE_PREFIXES):
+    for name in vector_aliases.names(VEC_DIR, aliases, suffix="_mono"):
+        base = name.removesuffix("_mono")
+        path = vector_aliases.resolve(VEC_DIR, name, aliases)
+        if not base.startswith(_GLYPH_SOURCE_PREFIXES) or path is None:
             continue
         try:
             root = ET.parse(path).getroot()
@@ -369,12 +390,23 @@ def check_glyph_variants() -> tuple[list[str], int]:
             continue
         if _tag_name(root.tag) == "vector":
             expected.add(f"glyph_{base}")
+    shared_glyphs = {
+        f"glyph_{path.stem.removeprefix(shared_prefix)}" for path in VEC_DIR.glob(f"{shared_prefix}*.xml")
+    }
+
+    glyph_aliases = {name: target for name, target in aliases.items() if name.startswith("glyph_")}
+    for name, target in sorted(glyph_aliases.items()):
+        mono_target = aliases.get(f"{name.removeprefix('glyph_')}_mono", "")
+        if target != f"glyph_{mono_target.removeprefix(shared_prefix)}":
+            errors.append(f"  GLYPH ALIAS  {name} -> {target}, but its monochrome layer is {mono_target or 'not an alias'}")
 
     glyph_files = {path.stem: path for path in sorted(VEC_DIR.glob("glyph_*.xml"))}
-    for name in sorted(expected - set(glyph_files)):
-        errors.append(f"  MISSING GLYPH  {name}.xml")
-    for name in sorted(set(glyph_files) - expected):
+    for name in sorted((expected | shared_glyphs) - set(glyph_files) - set(glyph_aliases)):
+        errors.append(f"  MISSING GLYPH  {name}")
+    for name in sorted(set(glyph_files) - expected - shared_glyphs):
         errors.append(f"  STALE GLYPH  {name}.xml has no vector mono source")
+    for name in sorted(set(glyph_aliases) - expected):
+        errors.append(f"  STALE GLYPH ALIAS  {name} has no vector mono source")
 
     for name, path in glyph_files.items():
         try:
@@ -430,6 +462,7 @@ def check_grayscale_icon_map(
     errors: list[str] = []
     seen: set[str] = set()
     count = 0
+    aliases = vector_aliases.load(vec_dir)
     for icon in root.iter("icon"):
         count += 1
         package = (icon.get("package") or "").strip()
@@ -447,8 +480,8 @@ def check_grayscale_icon_map(
         name = drawable.removeprefix("@drawable/")
         if not drawable.startswith("@drawable/") or not name.endswith("_mono"):
             errors.append(f"  THEMED MAP  {label}: {package} -> {drawable!r} must be @drawable/<icon>_mono")
-        elif not (vec_dir / f"{name}.xml").exists():
-            errors.append(f"  THEMED MAP  {label}: {package} -> {drawable} has no {name}.xml")
+        elif vector_aliases.resolve(vec_dir, name, aliases) is None:
+            errors.append(f"  THEMED MAP  {label}: {package} -> {drawable} has no {name}.xml or alias")
     if count == 0:
         errors.append(f"  THEMED MAP  {label}: no <icon> entries")
     return errors, count
@@ -860,6 +893,7 @@ def main() -> int:
     file_errors = check_drawable_files()
     filter_errors = check_icon_filters()
     themed_errors, themed_background_count = check_themed_backgrounds()
+    alias_errors, alias_count = check_vector_aliases()
     glyph_errors, glyph_count = check_glyph_variants()
     themed_map_errors, themed_map_count = check_grayscale_icon_map()
     dynamic_errors, calendar_count = check_dynamic_icons()
@@ -875,7 +909,9 @@ def main() -> int:
         if not any(f.stem.startswith(p) for p in _VEC_SKIP_PREFIXES)
         and not f.stem.endswith("_dynamic")  # live clocks, counted below
     )
-    mono_count = sum(1 for _ in VEC_DIR.glob("*_mono.xml"))
+    mono_count = sum(1 for _ in VEC_DIR.glob("*_mono.xml")) + sum(
+        1 for _ in VEC_DIR.glob(f"{vector_aliases.MONO_SHARED_PREFIX}*.xml")
+    )
     themed_count = sum(1 for _ in VEC_DIR.glob("*_themed.xml"))
     pure_vec_count = vec_count - mono_count - themed_count - glyph_count
     mono_vector_count, mono_bitmap_count, mono_other_count = _mono_root_counts()
@@ -886,6 +922,7 @@ def main() -> int:
     all_errors.extend(file_errors)
     all_errors.extend(filter_errors)
     all_errors.extend(themed_errors)
+    all_errors.extend(alias_errors)
     all_errors.extend(glyph_errors)
     all_errors.extend(themed_map_errors)
     all_errors.extend(dynamic_errors)
@@ -908,6 +945,7 @@ def main() -> int:
         f"{mono_bitmap_count} bitmap mono fallback(s), "
         f"{mono_other_count} other mono XML(s), "
         f"{glyph_count} transparent glyph variant(s), "
+        f"{alias_count} drawable alias(es), "
         f"{themed_count} themed wrapper(s), "
         f"{themed_background_count} era background(s), "
         f"{themed_map_count} Lawnchair themed-map package(s), "

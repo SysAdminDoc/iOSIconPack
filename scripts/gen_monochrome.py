@@ -5,9 +5,11 @@ Android 13 introduced the `<monochrome>` layer inside `<adaptive-icon>` XML.
 Launchers that support themed icons (Pixel Launcher, Lawnchair 14+) tint this
 layer using the user's wallpaper-derived Material You color.
 
-This script generates `drawable/<name>_mono.xml` files. Covered icons use
-hand-crafted single-color vectors; any icon without a vector template falls
-back to a `<bitmap>` pointing at the existing raster PNG.
+Covered icons use hand-crafted single-color vectors. Each distinct shape is
+written once as `drawable/mono_<shape>.xml`, and every icon's `<name>_mono` is
+an alias for it in `values/mono_aliases.xml` (see vector_aliases.py), so era
+copies cost no APK space. Any icon without a vector template gets its own
+`drawable/<name>_mono.xml` holding a `<bitmap>` of the raster PNG.
 
 Also generates `drawable/<name>_themed.xml` adaptive-icon wrappers that
 reference the monochrome stub, making the icons compatible with launchers that
@@ -17,6 +19,9 @@ Usage:
     python3 scripts/gen_monochrome.py            # generate all stubs
     python3 scripts/gen_monochrome.py --dry-run  # preview without writing
     python3 scripts/gen_monochrome.py --force    # overwrite existing stubs
+
+The alias file is rewritten on every run, and per-icon files that an alias
+replaces are deleted, because Android refuses a file and an alias with one name.
 """
 from __future__ import annotations
 
@@ -25,8 +30,12 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import vector_aliases  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DRAWABLE_DIR = REPO_ROOT / "app" / "src" / "main" / "res" / "drawable"
+VALUES_DIR = vector_aliases.values_dir_for(DRAWABLE_DIR)
 PACK_DIR = REPO_ROOT / "app" / "src" / "main" / "res" / "drawable-xxxhdpi"
 # Calendar day art and dynamic clocks (see icontool.DYNAMIC_VARIANT_RE).
 DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic(?:_face)?$")
@@ -354,12 +363,23 @@ def _themed_background_for(name: str) -> str:
     return "third_party_themed_icon_background"
 
 
-def _mono_content(name: str) -> str:
-    paths = _vector_paths_for(name)
-    if paths is None:
-        return MONO_TEMPLATE.format(name=name)
+def _shape_names() -> dict[tuple[str, ...], str]:
+    """Each distinct path tuple -> the name of its shared file's shape.
+
+    The shape is named after the first template that draws it, without its
+    ios18_/tp_ prefix: ios18_facetime and tp_zoom are one shape, "facetime".
+    """
+    shapes: dict[tuple[str, ...], str] = {}
+    for key, paths in MONO_VECTOR_PATHS.items():
+        shapes.setdefault(paths, key.removeprefix("ios18_").removeprefix("tp_"))
+    if len(set(shapes.values())) != len(shapes):
+        raise SystemExit("gen_monochrome: two different shapes would share one mono_<shape> name")
+    return shapes
+
+
+def _vector_content(shape: str, paths: tuple[str, ...]) -> str:
     rendered_paths = "\n".join(f"    {path}" for path in paths)
-    return MONO_VECTOR_TEMPLATE.format(name=name, paths=rendered_paths)
+    return MONO_VECTOR_TEMPLATE.format(name=f"the {shape} shape", paths=rendered_paths)
 
 
 def _target_icons() -> list[str]:
@@ -385,6 +405,13 @@ def _write(path: Path, content: str, dry_run: bool, force: bool) -> bool:
     return True
 
 
+def _remove(path: Path, dry_run: bool) -> None:
+    if dry_run:
+        print(f"  [dry-run] would delete {path.relative_to(REPO_ROOT)}")
+    else:
+        path.unlink()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true",
@@ -401,45 +428,75 @@ def main(argv: list[str] | None = None) -> int:
     if not icons:
         print("No ios18_* or tp_* icons found in drawable-xxxhdpi/.", file=sys.stderr)
         return 1
-    vector_count = sum(1 for name in icons if _vector_paths_for(name) is not None)
-    fallback_count = len(icons) - vector_count
 
+    shapes = _shape_names()
+    aliases: dict[str, str] = {}
+    shared: dict[str, tuple[str, str, tuple[str, ...]]] = {}
+    fallbacks: list[str] = []
+    for name in icons:
+        paths = _vector_paths_for(name)
+        if paths is None:
+            fallbacks.append(name)
+            continue
+        target = f"{vector_aliases.MONO_SHARED_PREFIX}{shapes[paths]}"
+        aliases[f"{name}_mono"] = target
+        shared[target] = (target, shapes[paths], paths)
+
+    force_mono = args.force or args.force_mono
     created_mono = 0
     created_themed = 0
     skipped = 0
 
+    for target, shape, paths in sorted(shared.values()):
+        if _write(DRAWABLE_DIR / f"{target}.xml", _vector_content(shape, paths), args.dry_run, force_mono):
+            created_mono += 1
+        else:
+            skipped += 1
+    for name in fallbacks:
+        if _write(DRAWABLE_DIR / f"{name}_mono.xml", MONO_TEMPLATE.format(name=name), args.dry_run, force_mono):
+            created_mono += 1
+        else:
+            skipped += 1
     for name in icons:
-        mono_path = DRAWABLE_DIR / f"{name}_mono.xml"
         themed_path = DRAWABLE_DIR / f"{name}_themed.xml"
-
-        w_mono = _write(
-            mono_path,
-            _mono_content(name),
-            args.dry_run,
-            args.force or args.force_mono,
-        )
-        w_themed = _write(
+        if _write(
             themed_path,
             THEMED_TEMPLATE.format(name=name, background=_themed_background_for(name)),
             args.dry_run,
             args.force,
-        )
-
-        if w_mono:
-            created_mono += 1
-        else:
-            skipped += 1
-        if w_themed:
+        ):
             created_themed += 1
 
+    _write(
+        VALUES_DIR / vector_aliases.MONO_ALIASES,
+        vector_aliases.render(
+            aliases,
+            "Generated by scripts/gen_monochrome.py: each icon's monochrome layer is an alias "
+            "for the one vector that draws its shape.",
+        ),
+        args.dry_run,
+        True,
+    )
+    removed = 0
+    for alias in aliases:
+        if (DRAWABLE_DIR / f"{alias}.xml").exists():
+            _remove(DRAWABLE_DIR / f"{alias}.xml", args.dry_run)
+            removed += 1
+    for path in sorted(DRAWABLE_DIR.glob(f"{vector_aliases.MONO_SHARED_PREFIX}*.xml")):
+        if path.stem not in shared:
+            _remove(path, args.dry_run)
+            removed += 1
+
+    summary = (
+        f"{created_mono} mono files ({len(shared)} shared shape(s) for {len(aliases)} aliased icon(s), "
+        f"{len(fallbacks)} bitmap fallback) + {created_themed} themed wrappers"
+    )
     if not args.dry_run:
         print(
-            f"gen_monochrome: {created_mono} mono files "
-            f"({vector_count} vector-backed, {fallback_count} bitmap fallback) + "
-            f"{created_themed} themed wrappers written"
+            f"gen_monochrome: {summary} written, {removed} replaced or stale file(s) deleted"
             f"{f', {skipped} skipped (already exist; use --force to overwrite)' if skipped else ''}."
         )
-        if fallback_count:
+        if fallbacks:
             print()
             print("Next steps:")
             print("  1. Add vector templates for remaining bitmap fallbacks.")
@@ -447,11 +504,7 @@ def main(argv: list[str] | None = None) -> int:
             print("  2. Test on a Pixel device with 'Themed icons' enabled in Wallpaper & Style settings.")
             print("  3. Run `python scripts/icontool.py check` to confirm assets are valid.")
     else:
-        print(
-            f"[dry-run] would write {created_mono} mono files "
-            f"({vector_count} vector-backed, {fallback_count} bitmap fallback) + "
-            f"{created_themed} themed wrappers."
-        )
+        print(f"[dry-run] would write {summary}, and delete {removed} file(s).")
 
     return 0
 

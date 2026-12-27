@@ -15,15 +15,21 @@ changes, open a Feature request issue first so we can agree on scope.
 - **Liquid Glass variants**: `ios26_lg_{app}.webp`. The iOS 27 glass (`ios27_{app}.webp`)
   comes from the same raw art through `python3 fetch_icons.py --era ios27`.
 - **iOS 18 Dark and Tinted**: `ios18dark_{app}.webp` and `ios18tint_{app}.webp` are
-  drawn from the iOS 18 icon and its `ios18_{app}_mono.xml` glyph by
+  drawn from the iOS 18 icon and its `ios18_{app}_mono` glyph by
   `python3 scripts/gen_appearances.py`, so don't edit them by hand. After you change
   an iOS 18 icon or glyph, run it again, then `scripts/gen_monochrome.py`,
   `scripts/gen_glyph_variants.py`, `scripts/icontool.py rebuild` and
   `python3 fetch_icons.py --write-provenance`. `icontool.py check` fails while
   either set is out of date.
 - **iOS 26 Clear and Tinted**: `ios26clear_{app}.webp` and `ios26tint_{app}.webp`
-  come from the same script, drawn from the `ios26_lg_{app}_mono.xml` glyph on a
+  come from the same script, drawn from the `ios26_lg_{app}_mono` glyph on a
   glass tile. Rerun it and the same steps after you change a Liquid Glass glyph.
+- **Glyph shapes**: each shape lives once, in `MONO_VECTOR_PATHS` in
+  `scripts/gen_monochrome.py`. The script writes `drawable/mono_{shape}.xml` and
+  makes every icon's `{icon}_mono` an alias for it in `values/mono_aliases.xml`;
+  `gen_glyph_variants.py` does the same for `glyph_{shape}.xml` and
+  `values/glyph_aliases.xml`. Don't add per-icon `_mono.xml` or `glyph_` files
+  for a shape that already exists: Android refuses a file and an alias with one name.
 - **Third-party apps without an era assignment**: `tp_{app}.webp`.
 - **Calendar day art**: `ios18_calendar_1.webp` to `ios18_calendar_31.webp` are
   drawn from the Calendar icon by `python3 fetch_icons.py --calendar-days`.

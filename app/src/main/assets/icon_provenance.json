@@ -8480,7 +8480,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_amazon_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_amazon.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8506,7 +8506,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_appstore_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_appstore.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8532,7 +8532,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_calculator_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_calculator.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8558,7 +8558,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_calendar_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_calendar.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8584,7 +8584,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_camera_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_camera.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8610,7 +8610,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_chrome_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_chrome.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8636,7 +8636,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_clock_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_clock.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8662,7 +8662,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_compass_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_compass.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8688,7 +8688,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_discord_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_discord.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8714,7 +8714,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_facebook_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facebook.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8740,7 +8740,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_facetime_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facetime.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8766,7 +8766,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_files_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_files.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8792,7 +8792,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_gmail_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_gmail.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8818,7 +8818,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_calendar_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_calendar.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8844,7 +8844,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_classroom_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_classroom.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8870,7 +8870,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_docs_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_docs.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8896,7 +8896,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_drive_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_drive.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8922,7 +8922,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_keep_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_keep.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8948,7 +8948,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_maps_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_maps.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -8974,7 +8974,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_meet_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facetime.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9000,7 +9000,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_one_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_one.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9026,7 +9026,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_photos_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_photos.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9052,7 +9052,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_search_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_search.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9078,7 +9078,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_sheets_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_sheets.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9104,7 +9104,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_slides_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_slides.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9130,7 +9130,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_google_translate_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_translate.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9156,7 +9156,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_health_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_health.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9182,7 +9182,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_instagram_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_instagram.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9208,7 +9208,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_mail_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_mail.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9234,7 +9234,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_maps_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_maps.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9260,7 +9260,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_messages_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_messages.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9286,7 +9286,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_music_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_music.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9312,7 +9312,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_netflix_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_netflix.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9338,7 +9338,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_notes_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_notes.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9364,7 +9364,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_paypal_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_paypal.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9390,7 +9390,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_phone_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_phone.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9416,7 +9416,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_photos_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_photos.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9442,7 +9442,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_pinterest_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_pinterest.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9468,7 +9468,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_reddit_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_reddit.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9494,7 +9494,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_robinhood_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_robinhood.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9520,7 +9520,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_safari_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_safari.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9546,7 +9546,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_settings_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_settings.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9572,7 +9572,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_shazam_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_shazam.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9598,7 +9598,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_slack_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_slack.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9624,7 +9624,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_snapchat_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_snapchat.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9650,7 +9650,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_spotify_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_spotify.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9676,7 +9676,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_strava_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_strava.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9702,7 +9702,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_telegram_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_telegram.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9728,7 +9728,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_tiktok_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_tiktok.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9754,7 +9754,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_twitter_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_twitter.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9780,7 +9780,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_uber_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_uber.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9806,7 +9806,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_venmo_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_venmo.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9832,7 +9832,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_wallet_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_wallet.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9858,7 +9858,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_weather_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_weather.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9884,7 +9884,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_whatsapp_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_whatsapp.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9910,7 +9910,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_youtube_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_youtube.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -9936,7 +9936,7 @@
           "saturation": 1.05
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios18_zoom_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facetime.xml",
         "era": "ios18tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11216,7 +11216,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_amazon_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_amazon.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11241,7 +11241,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_appstore_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_appstore.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11266,7 +11266,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_calculator_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_calculator.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11291,7 +11291,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_calendar_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_calendar.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11316,7 +11316,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_camera_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_camera.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11341,7 +11341,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_chrome_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_chrome.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11366,7 +11366,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_clock_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_clock.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11391,7 +11391,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_compass_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_compass.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11416,7 +11416,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_discord_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_discord.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11441,7 +11441,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_facebook_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facebook.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11466,7 +11466,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_facetime_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facetime.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11491,7 +11491,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_files_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_files.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11516,7 +11516,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_gmail_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_gmail.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11541,7 +11541,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_calendar_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_calendar.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11566,7 +11566,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_classroom_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_classroom.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11591,7 +11591,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_docs_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_docs.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11616,7 +11616,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_drive_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_drive.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11641,7 +11641,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_keep_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_keep.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11666,7 +11666,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_maps_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_maps.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11691,7 +11691,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_meet_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facetime.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11716,7 +11716,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_one_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_one.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11741,7 +11741,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_photos_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_photos.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11766,7 +11766,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_search_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_search.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11791,7 +11791,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_sheets_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_sheets.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11816,7 +11816,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_slides_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_slides.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11841,7 +11841,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_translate_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_translate.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11866,7 +11866,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_health_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_health.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11891,7 +11891,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_instagram_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_instagram.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11916,7 +11916,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_mail_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_mail.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11941,7 +11941,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_maps_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_maps.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11966,7 +11966,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_messages_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_messages.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -11991,7 +11991,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_music_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_music.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12016,7 +12016,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_netflix_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_netflix.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12041,7 +12041,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_notes_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_notes.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12066,7 +12066,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_paypal_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_paypal.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12091,7 +12091,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_phone_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_phone.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12116,7 +12116,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_photos_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_photos.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12141,7 +12141,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_pinterest_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_pinterest.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12166,7 +12166,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_reddit_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_reddit.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12191,7 +12191,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_robinhood_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_robinhood.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12216,7 +12216,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_safari_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_safari.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12241,7 +12241,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_settings_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_settings.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12266,7 +12266,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_shazam_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_shazam.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12291,7 +12291,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_slack_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_slack.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12316,7 +12316,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_snapchat_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_snapchat.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12341,7 +12341,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_spotify_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_spotify.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12366,7 +12366,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_strava_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_strava.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12391,7 +12391,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_telegram_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_telegram.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12416,7 +12416,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_tiktok_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_tiktok.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12441,7 +12441,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_twitter_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_twitter.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12466,7 +12466,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_uber_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_uber.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12491,7 +12491,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_venmo_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_venmo.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12516,7 +12516,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_wallet_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_wallet.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12541,7 +12541,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_weather_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_weather.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12566,7 +12566,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_whatsapp_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_whatsapp.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12591,7 +12591,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_youtube_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_youtube.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12616,7 +12616,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_zoom_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facetime.xml",
         "era": "ios26clear",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12641,7 +12641,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_amazon_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_amazon.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12667,7 +12667,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_appstore_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_appstore.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12693,7 +12693,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_calculator_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_calculator.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12719,7 +12719,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_calendar_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_calendar.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12745,7 +12745,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_camera_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_camera.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12771,7 +12771,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_chrome_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_chrome.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12797,7 +12797,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_clock_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_clock.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12823,7 +12823,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_compass_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_compass.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12849,7 +12849,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_discord_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_discord.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12875,7 +12875,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_facebook_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facebook.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12901,7 +12901,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_facetime_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facetime.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12927,7 +12927,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_files_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_files.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12953,7 +12953,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_gmail_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_gmail.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -12979,7 +12979,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_calendar_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_calendar.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13005,7 +13005,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_classroom_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_classroom.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13031,7 +13031,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_docs_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_docs.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13057,7 +13057,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_drive_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_drive.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13083,7 +13083,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_keep_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_keep.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13109,7 +13109,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_maps_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_maps.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13135,7 +13135,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_meet_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facetime.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13161,7 +13161,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_one_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_one.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13187,7 +13187,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_photos_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_photos.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13213,7 +13213,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_search_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_search.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13239,7 +13239,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_sheets_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_sheets.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13265,7 +13265,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_slides_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_slides.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13291,7 +13291,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_google_translate_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_google_translate.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13317,7 +13317,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_health_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_health.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13343,7 +13343,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_instagram_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_instagram.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13369,7 +13369,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_mail_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_mail.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13395,7 +13395,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_maps_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_maps.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13421,7 +13421,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_messages_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_messages.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13447,7 +13447,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_music_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_music.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13473,7 +13473,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_netflix_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_netflix.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13499,7 +13499,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_notes_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_notes.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13525,7 +13525,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_paypal_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_paypal.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13551,7 +13551,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_phone_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_phone.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13577,7 +13577,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_photos_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_photos.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13603,7 +13603,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_pinterest_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_pinterest.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13629,7 +13629,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_reddit_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_reddit.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13655,7 +13655,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_robinhood_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_robinhood.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13681,7 +13681,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_safari_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_safari.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13707,7 +13707,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_settings_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_settings.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13733,7 +13733,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_shazam_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_shazam.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13759,7 +13759,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_slack_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_slack.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13785,7 +13785,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_snapchat_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_snapchat.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13811,7 +13811,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_spotify_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_spotify.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13837,7 +13837,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_strava_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_strava.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13863,7 +13863,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_telegram_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_telegram.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13889,7 +13889,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_tiktok_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_tiktok.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13915,7 +13915,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_twitter_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_twitter.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13941,7 +13941,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_uber_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_uber.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13967,7 +13967,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_venmo_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_venmo.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -13993,7 +13993,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_wallet_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_wallet.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -14019,7 +14019,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_weather_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_weather.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -14045,7 +14045,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_whatsapp_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_whatsapp.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -14071,7 +14071,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_youtube_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_youtube.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",
@@ -14097,7 +14097,7 @@
           "saturation": 0.88
         },
         "drawn_by": "scripts/gen_appearances.py",
-        "drawn_from": "app/src/main/res/drawable/ios26_lg_zoom_mono.xml",
+        "drawn_from": "app/src/main/res/drawable/mono_facetime.xml",
         "era": "ios26tint",
         "liquid_glass_material": false,
         "output_format": "WEBP lossless",

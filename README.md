@@ -99,8 +99,8 @@ SHA-256: DB:A1:AA:88:E3:7B:90:15:5F:CA:31:35:CA:3B:78:1D:E9:2C:22:51:07:E4:7C:98
 | Era artwork | 627 | 57 icons in each of seven iOS styles and four appearances: iOS 18 Dark and Tinted, iOS 26 Clear and Tinted |
 | Exact third-party artwork | 25 | Recognizable icons for apps without an Apple counterpart |
 | App component mappings | 687 | Package and activity matches used by Android launchers |
-| Monochrome vectors | 652 | Material You themed-icon support |
-| Transparent glyphs | 652 | Alternate artwork for supported launchers and widgets |
+| Monochrome vectors | 53 | Material You themed-icon support. All 652 icons have one; era copies of a shape share a file |
+| Transparent glyphs | 53 | Alternate artwork for supported launchers and widgets, one per shape in the Glyph category. Every icon's old `glyph_` name still works |
 | Original wallpapers | 6 | Offline backgrounds matched to the eras |
 
 The [live gallery](https://sysadmindoc.github.io/iOSIconPack/) lists every icon on master, marks the ones the current download doesn't have yet, and makes it easy to compare eras before installing.

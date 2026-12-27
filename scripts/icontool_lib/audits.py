@@ -14,6 +14,8 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import vector_aliases
+
 from .common import (
     ANDROID_NS,
     APPFILTER_RES,
@@ -776,8 +778,13 @@ def _tint_contrast_audit(
     findings: dict[str, dict[str, object]] = {}
     entries: dict[str, dict[str, object]] = {}
 
-    for mono_path in sorted(drawable_dir.glob("*_mono.xml")):
-        drawable = mono_path.stem.removesuffix("_mono")
+    aliases = vector_aliases.load(drawable_dir)
+    for mono_name in vector_aliases.names(drawable_dir, aliases, suffix="_mono"):
+        drawable = mono_name.removesuffix("_mono")
+        mono_path = vector_aliases.resolve(drawable_dir, mono_name, aliases)
+        if mono_path is None:
+            _tint_add_finding(findings, drawable, "critical", f"{mono_name} alias points at a missing file")
+            continue
         try:
             vector = _tint_vector_metrics(mono_path, resources)
         except ET.ParseError as exc:
@@ -979,6 +986,7 @@ def _quality_findings(
     provenance_entries = _quality_load_provenance(provenance_path)
     png_paths = [path for path in _preview_png_paths(drawable_dir) if path.stem.startswith(("ios", "tp_"))]
     png_names = {path.stem for path in png_paths}
+    vector_names = vector_aliases.load(vector_dir)
 
     era_groups: dict[str, set[str]] = {}
     for name in png_names:
@@ -1076,10 +1084,10 @@ def _quality_findings(
                 f"{leak_ratio:.1%} of visible pixels sit outside the squircle mask threshold {squircle_leak_ratio:.0%}",
             )
 
-        for suffix, label in (("_mono.xml", "monochrome vector"), ("_themed.xml", "themed wrapper")):
-            if not (vector_dir / f"{name}{suffix}").exists():
-                _quality_add(findings, name, "high", 70, f"missing {label}: {name}{suffix}")
-        if not (vector_dir / f"glyph_{name}.xml").exists():
+        for suffix, label in (("_mono", "monochrome vector"), ("_themed", "themed wrapper")):
+            if vector_aliases.resolve(vector_dir, f"{name}{suffix}", vector_names) is None:
+                _quality_add(findings, name, "high", 70, f"missing {label}: {name}{suffix}.xml")
+        if vector_aliases.resolve(vector_dir, f"glyph_{name}", vector_names) is None:
             _quality_add(findings, name, "high", 70, f"missing transparent glyph variant: glyph_{name}.xml")
 
     for base, eras in era_groups.items():

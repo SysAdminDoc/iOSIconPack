@@ -41,6 +41,7 @@ running — the script will NOT bootstrap pip on its own, per project policy.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -73,6 +74,7 @@ RAW_DIR = SCRIPT_DIR / "icons_raw"
 PACK_DIR = SCRIPT_DIR / "app" / "src" / "main" / "res" / "drawable-xxxhdpi"
 APPFILTER_XML = SCRIPT_DIR / "app" / "src" / "main" / "res" / "xml" / "appfilter.xml"
 PROVENANCE_JSON = SCRIPT_DIR / "app" / "src" / "main" / "assets" / "icon_provenance.json"
+DRAWABLE_DIR = SCRIPT_DIR / "app" / "src" / "main" / "res" / "drawable"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 PACK_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -1165,6 +1167,22 @@ def _source_role(name: str, era: str) -> str:
     return "unknown"
 
 
+@functools.cache
+def _drawable_aliases() -> dict[str, str]:
+    scripts = str(SCRIPT_DIR / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import vector_aliases
+
+    return vector_aliases.load(DRAWABLE_DIR)
+
+
+def _mono_source(name: str) -> str:
+    """Repo path of the vector behind `<name>_mono`, which is usually an alias for a shared shape."""
+    target = _drawable_aliases().get(f"{name}_mono", f"{name}_mono")
+    return (DRAWABLE_DIR / f"{target}.xml").relative_to(SCRIPT_DIR).as_posix()
+
+
 def _transform_record(era: str, name: str = "") -> dict[str, object]:
     grade = ERA_GRADES.get(era, ERA_GRADES["tp"])
     record: dict[str, object] = {
@@ -1188,7 +1206,7 @@ def _transform_record(era: str, name: str = "") -> dict[str, object]:
         record["drawn_by"] = "scripts/gen_appearances.py"
         source = f"app/src/main/res/drawable-xxxhdpi/ios18_{name}{ICON_SUFFIX}"
         if era != "ios18dark":
-            source = f"app/src/main/res/drawable/{base_era}_{name}_mono.xml"
+            source = _mono_source(f"{base_era}_{name}")
         if era.endswith("tint"):
             record["tint"] = "#{:02X}{:02X}{:02X}".format(*APPEARANCE_TINT)
         record["drawn_from"] = source

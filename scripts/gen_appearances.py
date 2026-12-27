@@ -8,9 +8,9 @@ drawn from art the pack already ships:
   tile, over Apple's dark backdrop. A white glyph on a colored tile takes the
   tile's colors, the way Apple's own dark icons do.
 - iOS 18 Tinted (`ios18tint_`): the app's monochrome glyph
-  (`drawable/ios18_<app>_mono.xml`) in the tint color on a dark squircle.
+  (`ios18_<app>_mono`) in the tint color on a dark squircle.
 - iOS 26 Clear (`ios26clear_`): the iOS 26 glyph
-  (`drawable/ios26_lg_<app>_mono.xml`) as white glass on a translucent
+  (`ios26_lg_<app>_mono`) as white glass on a translucent
   frosted squircle, so the wallpaper shows through. A soft dark edge keeps
   the glyph readable on light wallpapers.
 - iOS 26 Tinted (`ios26tint_`): the iOS 26 glyph in the tint color on dark,
@@ -41,8 +41,10 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import fetch_icons  # noqa: E402
+import vector_aliases  # noqa: E402
 
 PACK_DIR = fetch_icons.PACK_DIR
 DRAWABLE_DIR = REPO_ROOT / "app" / "src" / "main" / "res" / "drawable"
@@ -243,6 +245,14 @@ def _attr(element: ET.Element, name: str, default: str = "") -> str:
     return element.attrib.get(f"{ANDROID_NS}{name}", default)
 
 
+def mono_file(name: str) -> Path:
+    """The vector that draws `<name>_mono`, which is usually an alias for a shared shape."""
+    path = vector_aliases.resolve(DRAWABLE_DIR, f"{name}_mono")
+    if path is None:
+        raise FileNotFoundError(f"no {name}_mono.xml or alias in {DRAWABLE_DIR}")
+    return path
+
+
 def vector_coverage(path: Path, size: int = SIZE) -> Image.Image:
     """Alpha coverage of every painted path in an Android `<vector>`."""
     root = ET.parse(path).getroot()
@@ -423,7 +433,7 @@ def render_ios18_dark(app: str) -> Image.Image:
 def render_ios18_tinted(app: str) -> Image.Image:
     out = _gradient((44, 44, 48), (14, 14, 16))
     ink = _gradient(_lighten(TINT, 1.12, 18), tuple(int(c * 0.82) for c in TINT))  # type: ignore[arg-type]
-    ink.putalpha(vector_coverage(DRAWABLE_DIR / f"ios18_{app}_mono.xml"))
+    ink.putalpha(vector_coverage(mono_file(f"ios18_{app}")))
     out.alpha_composite(ink)
     out.putalpha(fetch_icons._squircle_mask(SIZE))
     return out
@@ -435,7 +445,7 @@ def render_ios26_clear(app: str) -> Image.Image:
     glass = _gradient((236, 240, 246), (196, 204, 216))
     glass.putalpha(fetch_icons._alpha_scaled(mask, 0.42))
     out.alpha_composite(glass)
-    coverage = vector_coverage(DRAWABLE_DIR / f"ios26_lg_{app}_mono.xml")
+    coverage = vector_coverage(mono_file(f"ios26_lg_{app}"))
     # A soft dark edge under the white glyph keeps it readable on a light
     # wallpaper, where the frosted glass around it is nearly white too.
     shadow = Image.new("RGBA", (SIZE, SIZE), (16, 20, 28, 0))
@@ -456,7 +466,7 @@ def render_ios26_tinted(app: str) -> Image.Image:
     glass.putalpha(fetch_icons._alpha_scaled(mask, 0.78))
     out.alpha_composite(glass)
     ink = _gradient(_lighten(TINT, 1.1, 20), TINT)
-    ink.putalpha(vector_coverage(DRAWABLE_DIR / f"ios26_lg_{app}_mono.xml"))
+    ink.putalpha(vector_coverage(mono_file(f"ios26_lg_{app}")))
     out.alpha_composite(ink)
     out.alpha_composite(_glass_rim())
     return out

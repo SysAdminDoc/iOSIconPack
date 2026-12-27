@@ -24,13 +24,6 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Acceptance: The README and the Lawnchair apply notice tell Lawnchair 16 users to move "Themed icon pack" above "Supported apps". The steps are checked against a Lawnchair 16 build on an emulator.
   Complexity: S
 
-- [ ] P1 — Merge duplicate glyph and monochrome vectors
-  Why: 1,304 vector files hold 53 shapes each for glyph and mono. They use most of the 0.76 MiB left under the APK budget, repeat each glyph 11 times in the Glyph category, and make the home counts disagree.
-  Evidence: Hashing `pathData` gives 53 distinct shapes for each layer, and era copies differ only in a comment. The release APK stores 1,229 resource XML entries that are byte-for-byte copies of other entries (0.65 MiB compressed). The release APK is 12.24 MiB against a 13.0 MiB budget. The home summary says "1279 icons" and the card says "Browse 652 Icons".
-  Touches: scripts/gen_monochrome.py, scripts/gen_glyph_variants.py, scripts/icontool_lib/appfilter.py (rebuild), app/src/main/res/drawable/, app/src/main/res/values/ (aliases), app/src/main/res/xml/drawable.xml, app/src/main/assets/drawable.xml, app/src/main/res/xml/grayscale_icon_map.xml, app/src/main/res/values/home_setup.xml, README.md
-  Acceptance: One vector exists per distinct shape. Every old `glyph_*` and `*_mono` name still resolves through an alias, so saved launcher picks and the grayscale map keep working. The Glyph category lists each shape once. The home summary and the Browse card agree. The release APK shrinks by at least 0.5 MiB. `icontool check` and `preflight` pass.
-  Complexity: M
-
 - [ ] P1 — Make glyphs readable in the light theme
   Why: White glyphs disappear on the light dashboard background.
   Evidence: On an API 36 emulator, Appearance → Light leaves the Glyph category nearly invisible. Blueprint has no per-category background. iOS 26 Clear needed the same kind of fix.
