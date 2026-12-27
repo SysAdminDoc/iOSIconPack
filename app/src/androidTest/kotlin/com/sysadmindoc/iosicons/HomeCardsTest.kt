@@ -45,7 +45,9 @@ class HomeCardsTest {
         val launch = context.packageManager.getLaunchIntentForPackage(pkg)!!
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         context.startActivity(launch)
-        assertNotNull("the dashboard didn't open", device.wait(Until.findObject(By.res(pkg, "fab_btn")), TIMEOUT_MS))
+        // Not fab_btn: Blueprint shows the Apply FAB only when the default launcher takes icon packs.
+        val navigation = device.wait(Until.findObject(By.res(pkg, "bottom_navigation")), TIMEOUT_MS)
+        assertNotNull("the dashboard didn't open", navigation)
     }
 
     @After
