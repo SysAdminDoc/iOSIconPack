@@ -21,6 +21,7 @@ All notable changes to iOSIconPack will be documented in this file.
 - The iOS 26 Clear icons are readable on light wallpapers. Their white glyph sat on frosted glass that is also near white over a light wallpaper (about 1.05:1), so the set all but vanished there and in the gallery's light theme. The glyph now has a soft dark edge: at least 3.5:1 against the pixels around it on white, and 3.6:1 against the glass on dark. The 57 Clear icons grew by 288 KB.
 - The build no longer warns that it uses Gradle features Gradle 10 removes. The SVG conversion task read `Task.project` while running; it now records the project folder while it is configured.
 - The home screen no longer shows Share and Rate. Both pointed at a Google Play page the pack doesn't have, since it ships only through GitHub Releases.
+- The gallery and README no longer pass off unreleased icons as part of the download. GitHub Pages builds from master, so the gallery showed iOS 27, iOS 18 Dark and Tinted, and iOS 26 Clear and Tinted while v1.2.7 has none of them. The gallery now marks every set or icon the latest release's tag doesn't contain as "In the next release", worked out from that tag's files, and the README says what the current download has.
 
 ### Changed
 - `scripts/icontool.py` is now a short entry point, and its commands live in the `scripts/icontool_lib/` package, split into catalog editing, audits, request intake, release checks and the argument parser. Every command, option and help text is unchanged.

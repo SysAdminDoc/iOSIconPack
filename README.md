@@ -47,6 +47,8 @@
 
 ## What you get
 
+The current download, v1.2.7, has iOS 14 to 18 and iOS 26 Liquid Glass. iOS 27, iOS 18 Dark and Tinted, and iOS 26 Clear and Tinted are finished on master and come with the next release; the gallery marks them "In the next release". The counts below include them.
+
 - **Seven iOS eras.** Each era includes 57 matching icons. iOS 18 uses each app's current App Store art, and iOS 14 to 17 are color variations of it, from the warm, rich iOS 14 tones to the flatter iOS 17 look. iOS 26 Liquid Glass adds a frosted glass finish and stands furthest apart. iOS 27 builds on that glass with a darker edge, a brighter rim and softer art behind it.
 - **iOS 18 Dark and Tinted.** Two more sets of 57 in the looks iOS 18 added to the home screen. Dark puts each app's art on a near-black tile, and Tinted draws the app's glyph in amber on dark.
 - **iOS 26 Clear and Tinted.** Two more sets of 57 in iOS 26's home screen looks. Clear draws each glyph in frosted white on clear glass, and Tinted draws it in amber on dark glass.
@@ -96,7 +98,7 @@ SHA-256: DB:A1:AA:88:E3:7B:90:15:5F:CA:31:35:CA:3B:78:1D:E9:2C:22:51:07:E4:7C:98
 | Transparent glyphs | 652 | Alternate artwork for supported launchers and widgets |
 | Original wallpapers | 6 | Offline backgrounds matched to the eras |
 
-The [live gallery](https://sysadmindoc.github.io/iOSIconPack/) lists every shipped icon and makes it easy to compare eras before installing.
+The [live gallery](https://sysadmindoc.github.io/iOSIconPack/) lists every icon on master, marks the ones the current download doesn't have yet, and makes it easy to compare eras before installing.
 
 ## Privacy
 

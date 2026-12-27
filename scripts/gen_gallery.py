@@ -20,6 +20,7 @@ import argparse
 import html as html_lib
 import json
 import re
+import subprocess
 import sys
 import textwrap
 from collections import defaultdict
@@ -36,6 +37,7 @@ DYNAMIC_VARIANT_RE = re.compile(r"calendar_(?:[1-9]|[12][0-9]|3[01])$|_dynamic(?
 OUT_FILE = REPO_ROOT / "docs/index.html"
 RELEASE_CHANNEL_STATUS = REPO_ROOT / "docs/release-channel.json"
 GALLERY_EXCLUDED_CATEGORIES = {"Glyph"}
+NEXT_RELEASE_LABEL = "In the next release"
 
 RAW_BASE = (
     "https://raw.githubusercontent.com/SysAdminDoc/iOSIconPack/master"
@@ -184,6 +186,33 @@ def _release_channel_notice() -> str:
         <span>GitHub Releases latest is {latest_tag}, but this source tree expects {expected_tag} and {expected_asset}. Obtainium and manual installs may fetch an older APK until the signed release asset is published.</span>
         <span><a href="release-channel.json">View generated channel status</a>.</span>
       </aside>""")
+
+
+def _released_icon_names() -> tuple[str, set[str]] | None:
+    """Return (tag, icon names) for GitHub's latest release, read from the tag's tree.
+
+    Pages serves master, so the gallery marks what that release doesn't carry.
+    None means there's no release status to compare against.
+    """
+    try:
+        status = json.loads(RELEASE_CHANNEL_STATUS.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    tag = status.get("latest_release_tag")
+    if not tag:
+        return None
+    result = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "ls-tree", "-r", "--name-only", str(tag), "--",
+         PACK_DIR.relative_to(REPO_ROOT).as_posix()],
+        capture_output=True, text=True, encoding="utf-8", check=False,
+    )
+    if result.returncode != 0 or not result.stdout.strip():
+        raise SystemExit(
+            f"gen_gallery: can't list {tag}'s icons from git ({result.stderr.strip() or 'no files'}). "
+            "Run: git fetch --tags"
+        )
+    # Compare stems: older releases shipped PNG, newer ones WebP.
+    return str(tag), {Path(line).stem for line in result.stdout.splitlines()}
 
 
 # ---------------------------------------------------------------------------
@@ -516,6 +545,21 @@ def _css() -> str:
             padding: 0.1rem 0.3rem;
         }
 
+        .next-release {
+            color: var(--text);
+            background: var(--surface-elevated);
+            border: 1px dashed var(--muted);
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0;
+            padding: 0.1rem 0.4rem;
+            text-transform: none;
+            white-space: nowrap;
+        }
+        .icon-card .next-release { font-size: 0.55rem; margin-top: 0.3rem; }
+        .cmp-table thead th .next-release { display: block; margin-top: 0.2rem; font-size: 0.55rem; }
+
         .empty-state {
             display: none;
             background: var(--surface);
@@ -815,6 +859,7 @@ def _card_html(
     name: str,
     era: str,
     comp_count: int,
+    next_release: bool = False,
 ) -> str:
     colour = ERA_COLOURS.get(era, "#9CA3AF")
     short  = ERA_SHORT.get(era, "TP")
@@ -833,12 +878,15 @@ def _card_html(
         if comp_str else ""
     )
 
+    aria_next = ", in the next release" if next_release else ""
+    next_html = f'\n  <span class="next-release">{NEXT_RELEASE_LABEL}</span>' if next_release else ""
+
     return (
-        f'<div class="icon-card" role="listitem" aria-label="{label} icon, {era}" '
+        f'<div class="icon-card" role="listitem" aria-label="{label} icon, {era}{aria_next}" '
         f'data-name="{name.lower()}" data-era="{era_slug}">\n'
         f'  <span class="era-badge" style="{badge_style}" aria-label="{era}">{badge_label}</span>\n'
         f'  <img class="icon-img" src="{img_url}" alt="" aria-hidden="true" loading="lazy">\n'
-        f'  <span class="icon-name">{label}</span>\n'
+        f'  <span class="icon-name">{label}</span>{next_html}\n'
         f'  {comp_html}\n'
         f'</div>'
     )
@@ -854,14 +902,16 @@ def _base_app_names() -> list[str]:
     return names
 
 
-def _comparison_html() -> str:
+def _comparison_html(next_sets: set[str] = frozenset(), next_icons: set[str] = frozenset()) -> str:
     """Return HTML for the era-comparison grid section."""
     bases = _base_app_names()
 
     col_headers = "".join(
         f'<th scope="col" style="background:{ERA_COLOURS.get(label, "#9CA3AF")}15;'
         f'border-bottom:2px solid {ERA_COLOURS.get(label, "#9CA3AF")};">'
-        f'{short}</th>'
+        f'{short}'
+        + (f'<span class="next-release">{NEXT_RELEASE_LABEL}</span>' if label in next_sets else "")
+        + '</th>'
         for _, label in COMPARE_ERAS
         for short in [ERA_SHORT.get(label, label)]
     )
@@ -875,10 +925,11 @@ def _comparison_html() -> str:
             colour = ERA_COLOURS.get(label, "#9CA3AF")
             if exists:
                 img_url = f"{RAW_BASE}/{drawable}{ICON_SUFFIX}"
+                note = " (in the next release)" if drawable in next_icons and label not in next_sets else ""
                 cells += (
                     f'<td><img class="cmp-img" src="{img_url}" '
-                    f'alt="{drawable}" loading="lazy" '
-                    f'title="{drawable}" '
+                    f'alt="{drawable}{note}" loading="lazy" '
+                    f'title="{drawable}{note}" '
                     f'style="border-color:{colour}33"></td>'
                 )
             else:
@@ -911,6 +962,17 @@ def _generate_html() -> str:
     counts     = _parse_component_counts()
     total_icons = sum(len(icons) for _, icons in categories)
     release_notice = _release_channel_notice()
+    released = _released_icon_names()
+    next_icons = (
+        {icon for _, icons in categories for icon in icons if icon not in released[1]}
+        if released else set()
+    )
+    next_sets = {cat for cat, icons in categories if icons and all(icon in next_icons for icon in icons)}
+    next_note = (
+        f'<p class="header-copy">Looks marked <span class="next-release">{NEXT_RELEASE_LABEL}</span> '
+        f'are on master but not in {html_lib.escape(released[0])}, the current download.</p>'
+        if next_icons else ""
+    )
 
     filter_buttons = [
         '<button class="filter-btn active" type="button" data-era="all" '
@@ -929,12 +991,17 @@ def _generate_html() -> str:
     for cat, icons in categories:
         colour   = ERA_COLOURS.get(cat, "#9CA3AF")
         era_slug = cat.replace(" ", "-").replace(".", "").replace("/", "").replace("--", "-").lower()
-        cards    = "\n".join(_card_html(icon, cat, counts.get(icon, 0)) for icon in icons)
+        whole_set = cat in next_sets
+        cards    = "\n".join(
+            _card_html(icon, cat, counts.get(icon, 0), next_release=icon in next_icons and not whole_set)
+            for icon in icons
+        )
+        set_label = f'<span class="next-release">{NEXT_RELEASE_LABEL}</span>' if whole_set else ""
         sections_html.append(
             f'<section class="era-section" data-era="{era_slug}">\n'
             f'  <h2 class="era-heading">'
             f'<span class="era-dot" style="background:{colour}"></span>{cat}'
-            f'<span class="icon-count">{len(icons)}</span></h2>\n'
+            f'<span class="icon-count">{len(icons)}</span>{set_label}</h2>\n'
             f'  <div class="icon-grid" role="list">\n{cards}\n</div>\n</section>'
         )
 
@@ -968,6 +1035,7 @@ def _generate_html() -> str:
             </a>
           </div>
           <p class="header-copy">Browse every icon by era. Compare generations, then request anything that's missing.</p>
+          {next_note}
           {release_notice}
           <div class="search-wrap">
             <label class="sr-only" for="search">Search icons by drawable name</label>
@@ -996,7 +1064,7 @@ def _generate_html() -> str:
               Try another app name or <a href="requests.html">open the request queue</a>.
             </div>
           </div>
-          {_comparison_html()}
+          {_comparison_html(next_sets, next_icons)}
         </main>
 
         <footer>

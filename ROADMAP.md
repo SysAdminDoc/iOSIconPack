@@ -8,15 +8,6 @@ Evidence for every item is in RESEARCH.md (2026-12-24). Every item from that pas
 
 Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (2026-12-27).
 
-### P0
-
-- [ ] P0 — Mark the sets no release ships yet on the gallery and in the README
-  Why: Pages serves master, so the gallery and README show five sets (285 icons) that v1.2.7 doesn't contain. People who install from the README link don't get them.
-  Evidence: `git ls-tree v1.2.7` has 0 `ios27_` files. `docs/index.html` shows 57 icons each for iOS 27, iOS 18 Dark, iOS 18 Tinted, iOS 26 Clear and iOS 26 Tinted. The README says "seven visual eras". `gen_gallery.py` `_release_channel_notice()` only checks `release-channel.json`. RESEARCH.md Executive Summary 1.
-  Touches: scripts/gen_gallery.py, docs/index.html (generated), README.md, tests/test_docs_visual_smoke.py or a new gallery test
-  Acceptance: The gallery labels every set or icon missing from the latest release tag as "In the next release". The label is computed from the tag's tree, not kept by hand. The README says which looks the current release has. `gen_gallery.py --check` fails when the labels are stale. A test covers a set that exists on master but not in the tag.
-  Complexity: M
-
 ### P1
 
 - [ ] P1 — Grant read access explicitly when sharing the request ZIP

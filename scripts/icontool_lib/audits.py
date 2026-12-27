@@ -1874,7 +1874,7 @@ def _docs_visual_check_requests(page) -> list[str]:
     return errors
 
 
-DOCS_GALLERY_LABEL_SELECTORS = ".cmp-table thead th, .era-badge, .comp-badge, .cmp-missing"
+DOCS_GALLERY_LABEL_SELECTORS = ".cmp-table thead th, .era-badge, .comp-badge, .cmp-missing, .next-release"
 DOCS_MIN_TEXT_CONTRAST = 4.5
 
 _DOCS_CONTRAST_JS = """
