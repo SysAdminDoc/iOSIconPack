@@ -69,7 +69,7 @@ The default app mapping uses the iOS 18 set. You can still browse every era in t
 
 You need a launcher that accepts third-party icon packs. If you're picking one, start with Lawnchair or Kvaesitso. Both are free and open source, and both read the whole pack. Lawnchair keeps the icon list it read before you update the pack, so new icons and the live Clock won't show until you force-stop Lawnchair in your phone's app settings. Kvaesitso reads the pack again by itself after an update.
 
-Niagara, Smart Launcher, Action Launcher, Apex, ADW, OnePlus Launcher and Projectivy work too. Nova still applies the pack, though its original developer left the project in September 2025. Samsung phones apply packs through Theme Park, and you'll need to apply the pack there again after each update so new icons show up. Stock Pixel Launcher still has no third-party icon-pack picker (as of December 2026).
+Niagara, Smart Launcher, Action Launcher, Apex, ADW, OnePlus Launcher and Projectivy work too. Nova still applies the pack, though its original developer left the project in September 2025. Samsung phones apply packs through Theme Park, and you'll need to apply the pack there again after each update so new icons show up ([Samsung and Oppo phones](#samsung-and-oppo-phones) has the steps). Stock Pixel Launcher still has no third-party icon-pack picker (as of December 2026).
 
 ### Obtainium
 
@@ -86,6 +86,11 @@ Official APKs are signed with this certificate. The Obtainium link checks it for
 ```
 SHA-256: DB:A1:AA:88:E3:7B:90:15:5F:CA:31:35:CA:3B:78:1D:E9:2C:22:51:07:E4:7C:98:06:E7:5B:F8:80:55:FD:D8
 ```
+
+### Samsung and Oppo phones
+
+- **Samsung (One UI):** install Good Lock from the Galaxy Store and add its Theme Park module. In Theme Park, open Icon, tap Create New, choose the third-party icon pack option and pick iOS Icon Pack. Leave Shape unmodified and set Effects to None, because Theme Park's effects can skip some icons and wash out their colors. Save and apply, and apply the pack again after each update so new icons show up. Where Good Lock isn't offered, [One4Studio's guide](https://www.one4studio.com/blog/custom-packs-samsung-oneui) shows how to reach Theme Park through Fine Lock or NiceLock.
+- **Oppo (ColorOS):** if icons shuffle or show the wrong app after you apply the pack, clear the System Launcher's cache in Settings: App management > App list > System Launcher > Storage usage > Clear cache.
 
 ## Icon coverage
 

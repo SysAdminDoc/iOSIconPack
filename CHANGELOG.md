@@ -10,6 +10,7 @@ All notable changes to iOSIconPack will be documented in this file.
 - An iOS 27 era: 57 icons with the glass iOS 27 brought, which has a darker edge, a brighter rim and more blur behind the art than iOS 26 Liquid Glass. It gets its own category, gallery tab and shape preview, with monochrome, themed and glyph versions like the other eras.
 - Apps the pack has no icon for now sit at three-quarter size on a light tile in Kvaesitso, cropped to a squircle, so they line up with the pack's icons instead of showing as bare circles. Lawnchair ignores the tile and shows them as before.
 - An instrumented test taps the Preview Icon Shapes, Compare With Your Apps and Lawnchair cards the way you do, and fails if one opens a browser or app picker. Run it on an emulator with `./gradlew connectedDebugAndroidTest`, or add `--device` to `icontool.py preflight`.
+- The README has setup steps for Samsung and Oppo phones. Samsung users are told to leave Theme Park's Shape unmodified and set Effects to None, since its effects can skip icons and wash out their colours, with a guide for phones that don't offer Good Lock. Oppo users get the System Launcher cache fix for shuffled icons.
 
 ### Fixed
 - The Lawnchair card now tells you to force-stop Lawnchair after you update the pack. Lawnchair keeps the icon list it read before the update until it restarts, even if you pick the pack again, so new icons and the live Clock didn't show.

@@ -118,10 +118,3 @@ Items below come from the 2026-12-27 pass. Evidence for each is in RESEARCH.md (
   Touches: an upstream PR to jahirfiquitiva/Blueprint, then app/src/main/res/xml/drawable.xml
   Acceptance: An upstream PR adds an optional display name to drawable.xml items and categories. Once it's released, the pack sets the names and labels read "iOS 18 Dark · Amazon".
   Complexity: M
-
-- [ ] P3 — Expand the Samsung and ColorOS setup notes
-  Why: Samsung is the largest Android brand, and Theme Park has settings that spoil the icons.
-  Evidence: One4Studio's guide (updated 2026-12-14) covers the Fine Lock and NiceLock route where Theme Park isn't offered. liquidglassdesign.com (2026-12-19) reports that Theme Park's Glass effect skipped some icons, and Droplet's README says to keep "Shape unmodified and Effects set to None". Arcticons' troubleshooting page says to clear the System Launcher cache on Oppo/ColorOS when icons shuffle.
-  Touches: README.md, app/src/main/res/values/strings.xml (Samsung apply notice)
-  Acceptance: The README's Samsung steps say to set Effects to None and keep the shape unmodified, link One4Studio's guide for phones without Theme Park, and include the ColorOS cache fix.
-  Complexity: S
